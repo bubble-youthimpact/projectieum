@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>(function(){var b='/';try{b=localStorage.getItem('ieum-base')||'';}catch(e){}
-if(!b){var p=location.pathname.split('/').filter(Boolean);var top=['housing','health','work','support','about'];b=(/\.github\.io$/.test(location.hostname)&&p.length&&top.indexOf(p[0])<0)?'/'+p[0]+'/':'/';}
+if(!b){var p=location.pathname.split('/').filter(Boolean);var top=['housing','health','work','transportation','support','about'];b=(/\.github\.io$/.test(location.hostname)&&p.length&&top.indexOf(p[0])<0)?'/'+p[0]+'/':'/';}
 document.write('<base href="'+b+'">');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="ieum-mode" content="path">
@@ -679,6 +679,36 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,.lede,.btn,.chip{overflow-wrap:break-word}
 .sharefall label{display:grid;gap:6px;font-size:.84rem;color:var(--muted)}
 .sharefall input{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:500 .85rem/1.3 var(--f-mono,monospace);color:var(--ink);background:var(--sunk)}
 @media (max-width:560px){.sharebtn{padding:8px 13px 8px 11px}}
+/* ---- header: one Guides menu, a single column of categories ---- */
+.mi.mega .drop{width:min(380px,calc(100vw - 40px));padding:8px}
+.mlist{display:flex;flex-direction:column}
+.drop .mlist a.mrow{position:relative;display:flex;gap:14px;align-items:center;padding:12px;border-radius:12px}
+.mrow+.mrow::before{content:"";position:absolute;left:12px;right:12px;top:0;height:1px;background:var(--line)}
+.drop .mlist a.mrow:hover,.drop .mlist a.mrow:focus-visible{background:var(--sunk)}
+.mi.shut .drop{opacity:0!important;visibility:hidden!important;pointer-events:none}
+.mrow:hover::before,.mrow:hover+.mrow::before,.mrow:focus-visible::before,.mrow:focus-visible+.mrow::before{opacity:0}
+.mico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--badge-soft);color:var(--badge);display:grid;place-items:center}
+.mrow b{font-weight:700!important;font-size:.98rem!important}.mrow small{line-height:1.4}
+.mrow .mgo{margin-left:auto;color:var(--muted);flex:none}.mrow:hover .mgo{color:var(--sea)}
+/* ---- transportation ---- */
+:root{--rose:#D6336C;--rose-soft:#FDE8EF}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--rose:#F472A0;--rose-soft:#3A1626}}
+:root[data-theme="dark"]{--rose:#F472A0;--rose-soft:#3A1626}
+.c-transportation{--cat:var(--sea);--cat-soft:var(--sea-soft);--badge:var(--rose);--badge-soft:var(--rose-soft)}
+@media (min-width:721px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sit .flag.num{background:linear-gradient(135deg,var(--sea-2),var(--sea));color:#fff;font:600 .85rem var(--f-mono);box-shadow:0 6px 14px -6px rgb(2 132 199 / .7)}
+.hubhead{margin:0 0 14px}
+.rtable td b.tn{display:block;font-weight:600;color:var(--ink)}
+.illo{margin:0;max-width:340px;background:var(--solid);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 10px 12px}
+.illo svg{display:block;width:100%;height:auto}
+.illo figcaption{font-size:.88rem;color:var(--muted);margin:8px 4px 0}
+.il-bg{fill:var(--sunk)}.il-s{fill:var(--sea)}.il-s2{fill:var(--sea-2)}.il-ink{fill:var(--ink)}.il-w{fill:var(--solid)}.il-r{fill:var(--alert)}.il-dark{fill:#0D1B2A}.il-led{fill:#FBBF24}.il-wt{fill:#fff}.il-m{fill:var(--muted)}.il-n{fill:var(--tan)}
+.il-ln{fill:none;stroke:var(--sea);stroke-width:3;stroke-linecap:round}.il-gr{fill:none;stroke:var(--line);stroke-width:2}
+.paygrid .mini{background:var(--sunk)}
+.callout{margin-top:16px;padding:16px 18px;border-radius:var(--r-sm);background:var(--sea-soft);display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px}
+.callout svg{color:var(--sea);margin-top:3px}.callout b{display:block}.callout p{margin:3px 0 0;color:var(--muted)}
+.callout.warn{background:var(--tan-soft)}.callout.warn svg{color:var(--tan)}
+.blocklead{margin:0 0 14px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -736,6 +766,8 @@ const I = {
   heart:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5a5.5 5.5 0 0 0-10 3.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/></svg>',
   case:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
   flag:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+  bus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".6" fill="currentColor"/><circle cx="16" cy="14.5" r=".6" fill="currentColor"/></svg>',
+  globe:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
 };
 
 /* ---------- Content ---------- */
@@ -1338,6 +1370,244 @@ Object.assign(MSGS,{
 
 Object.assign(ROM,{'근로계약서':'geul-lo-gye-yak-seo','임금':'im-geum','급여':'geu-byeo','급여명세서':'geu-byeo-myeong-se-seo','공제':'gong-je','실수령액':'sil-su-ryeong-aek','지급일':'ji-geu-bil','체불임금':'che-bu-rim-geum','근로시간':'geul-lo-si-gan','외국인등록증':'oe-gu-gin-deung-nok-jeung','국민연금':'gung-min-nyeon-geum','장기요양보험':'jang-gi-yo-yang-bo-heom','고용보험':'go-yong-bo-heom','소득세':'so-deuk-se','지방소득세':'ji-bang-so-deuk-se','기본급':'gi-bon-geup','연장근로수당':'yeon-jang-geul-lo-su-dang'});
 
+/* ===== Transportation (content spec, Dec 2026) ===== */
+const TMONEY={label:'Tmoney', href:'https://www.tmoney.co.kr', official:true, org:true, note:'Official website · tmoney.co.kr ↗'};
+const EZL={label:'EZL (이즐)', href:'https://www.myezl.com', official:true, org:true, note:'Official website · myezl.com · 1644-0006 ↗'};
+const JEJUBIS={label:'Jeju Bus Information System', href:'https://bus.jeju.go.kr', official:true};
+const NAVERMAP={label:'Naver Map', href:'https://map.naver.com', official:true, org:true, note:'Official website · map.naver.com ↗'};
+const KAKAOMAP={label:'KakaoMap', href:'https://map.kakao.com', official:true, org:true, note:'Official website · map.kakao.com ↗'};
+const LOST112={label:'LOST112 — police lost & found', href:'https://www.lost112.go.kr', official:true};
+const SEOULMETRO={label:'Seoul Metro (English)', href:'https://www.seoulmetro.co.kr/en/', official:true, org:true, note:'Official website · seoulmetro.co.kr ↗'};
+const TOPIS={label:'Seoul subway guide (Seoul TOPIS)', href:'https://topis.seoul.go.kr/openEngSubway.do', official:true};
+const KORAIL={label:'Korail — trains and KTX', href:'https://www.letskorail.com', official:true, org:true, note:'Official website · letskorail.com · choose English at the top ↗'};
+const KOBUS={label:'Express bus tickets (KOBUS)', href:'https://www.kobus.co.kr', official:true, org:true, note:'Official website · kobus.co.kr ↗'};
+const TXBUS={label:'Intercity bus tickets (Tmoney Bus)', href:'https://txbus.t-money.co.kr', official:true, org:true, note:'Official website · txbus.t-money.co.kr ↗'};
+const KTO_TAXI={label:'Taxi apps for visitors (Korea Tourism Organization)', href:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=197907', official:true};
+const NAV_T={label:'Learn to use navigation apps', to:'transportation.directions'};
+const PROB={label:'Something went wrong?', to:'transportation.problems'};
+
+/* simple illustrations: no decoration, each shows one thing to look for */
+const ILLUS={
+ bus:['<svg viewBox="0 0 240 150" class="notr" role="img" aria-label="Front of a bus with the route number and direction"><rect class="il-bg" width="240" height="150" rx="12"/><rect class="il-s" x="62" y="12" width="116" height="122" rx="16"/><rect class="il-dark" x="72" y="20" width="96" height="24" rx="4"/><text x="80" y="37" class="il-led" font-size="14" font-weight="800">201</text><text x="111" y="37" class="il-led" font-size="11" font-weight="600">시청 방면</text><rect class="il-w" x="72" y="52" width="96" height="42" rx="6" opacity=".9"/><rect class="il-w" x="74" y="106" width="16" height="8" rx="3"/><rect class="il-w" x="150" y="106" width="16" height="8" rx="3"/><rect class="il-ink" x="76" y="134" width="18" height="9" rx="2"/><rect class="il-ink" x="146" y="134" width="18" height="9" rx="2"/><circle class="il-n" cx="56" cy="32" r="11"/><text x="56" y="36.5" text-anchor="middle" class="il-wt" font-size="12" font-weight="800">1</text><circle class="il-n" cx="190" cy="32" r="11"/><text x="190" y="36.5" text-anchor="middle" class="il-wt" font-size="12" font-weight="800">2</text></svg>',
+   '<b>1</b> The bus number. <b>2</b> The direction it is going: <span class="ko">방면</span> means “towards”. The same number can run in both directions.'],
+ stop:['<svg viewBox="0 0 240 150" class="notr" role="img" aria-label="A bus stop with a sign and an arrival screen"><rect class="il-bg" width="240" height="150" rx="12"/><path class="il-gr" d="M16 136h208"/><rect class="il-ink" x="45" y="40" width="5" height="96" rx="2"/><circle class="il-s" cx="47.5" cy="38" r="22"/><text x="47.5" y="43" text-anchor="middle" class="il-wt" font-size="13" font-weight="800">BUS</text><rect class="il-s" x="96" y="30" width="128" height="10" rx="4"/><rect class="il-m" x="102" y="40" width="4" height="96"/><rect class="il-m" x="214" y="40" width="4" height="96"/><rect class="il-dark" x="114" y="52" width="92" height="44" rx="5"/><text x="122" y="70" class="il-led" font-size="12" font-weight="700">201</text><text x="196" y="70" text-anchor="end" class="il-led" font-size="12" font-weight="700">3분</text><text x="122" y="88" class="il-led" font-size="12" font-weight="700">365</text><text x="196" y="88" text-anchor="end" class="il-led" font-size="12" font-weight="700">12분</text><rect class="il-s2" x="118" y="112" width="84" height="7" rx="3"/></svg>',
+   'Stops show the stop name (<span class="ko">정류장</span>) and the buses that stop there. Many screens show live arrival times: <span class="ko">3분</span> means 3 minutes.'],
+ reader:['<svg viewBox="0 0 240 150" class="notr" role="img" aria-label="A card held flat against a card reader"><rect class="il-bg" width="240" height="150" rx="12"/><rect class="il-m" x="112" y="90" width="12" height="52" rx="3"/><rect class="il-ink" x="82" y="30" width="72" height="64" rx="10"/><rect class="il-s" x="92" y="40" width="52" height="18" rx="3"/><text x="118" y="53" text-anchor="middle" class="il-wt" font-size="10" font-weight="700">₩ OK</text><circle class="il-s2" cx="118" cy="76" r="9"/><g transform="rotate(-12 186 64)"><rect class="il-n" x="152" y="46" width="66" height="42" rx="6"/><rect class="il-w" x="160" y="54" width="16" height="11" rx="2" opacity=".85"/></g><path class="il-ln" d="M62 50a26 26 0 0 0 0 36M52 42a38 38 0 0 0 0 52"/></svg>',
+   'Hold the card flat on the reader and wait for the beep or the on-screen message before you move.'],
+ button:['<svg viewBox="0 0 240 150" class="notr" role="img" aria-label="A red stop button on a pole inside a bus"><rect class="il-bg" width="240" height="150" rx="12"/><rect class="il-n" x="112" y="0" width="16" height="150" rx="4" opacity=".75"/><rect class="il-ink" x="94" y="52" width="52" height="46" rx="10"/><circle class="il-r" cx="120" cy="75" r="17"/><text x="120" y="79" text-anchor="middle" class="il-wt" font-size="10" font-weight="800">STOP</text><text x="120" y="118" text-anchor="middle" class="il-ink" font-size="14" font-weight="700">하차</text></svg>',
+   'Press the stop button (<span class="ko">하차</span>, “get off”) before your stop so the driver knows to stop.'],
+};
+
+Object.assign(P,{
+transportation:{type:'hub', cat:'transportation', title:'Transportation', kicker:'Choose your situation', h1:'Transportation', numbered:true,
+  lede:'Learn how to use public transportation in Korea, pay for your journey, and find your way around.',
+  sechead:'What do you need help with?',
+  items:['transportation.understand','transportation.card','transportation.jeju-bus','transportation.subway','transportation.intercity','transportation.taxi','transportation.directions','transportation.problems']},
+
+'transportation.understand':{type:'guide', cat:'transportation', title:'How does public transportation work in Korea?', sub:'Understand the different types of transportation and how to pay.',
+  lede:'Understand the different ways to travel and how to pay.',
+  blocks:[
+    {at:'top', label:'Types of transportation', html:()=>rtableInner({head:['Transportation','What is it?','How do I pay?'], rows:[
+      [{en:'City bus',ko:'시내버스'},'Buses that travel within a city or region','Transportation card. Other accepted methods vary by region.'],
+      [{en:'Subway',ko:'지하철'},'Urban rail in major cities','Transportation card or a single-journey ticket'],
+      [{en:'Intercity bus',ko:'시외버스'},'Buses connecting cities and towns','A ticket or another accepted payment method'],
+      [{en:'Express bus',ko:'고속버스'},'Longer-distance bus travel','Usually a ticket bought before boarding'],
+      [{en:'Train',ko:'기차'},'KTX, ITX and other passenger trains','A train ticket'],
+      [{en:'Taxi',ko:'택시'},'Takes you directly to your destination','Card, cash, or a supported app']]})
+      +`<div class="callout">${I.info}<div><b>Transportation in Jeju</b><p>Jeju Island does not have a subway or passenger railway. Buses and taxis are the main public transportation options.</p><p><a href="#transportation.jeju-bus" style="color:var(--sea);font-weight:700">How do I use buses in Jeju? →</a></p></div></div>`},
+    {at:'top', label:'How do I pay?', html:()=>`<div class="minicards paygrid">${[['Transportation card','교통카드','A prepaid card used to pay for many buses and subways.'],['Bank card','체크카드 / 신용카드','Some Korean bank cards can pay for transport, but not every card does.'],['Single-journey ticket','1회용 교통카드','A ticket for one subway journey, sold in some subway systems.'],['Reserved ticket','승차권','Used for trains and many long-distance buses.']].map(c=>`<div class="mini"><b>${c[0]}</b><span class="ko">${c[1]}${c[1].split(' / ').map(k=>rom(k)).join('')}</span><p>${c[2]}</p></div>`).join('')}</div>
+      <div class="callout warn">${I.warn}<div><b>A transportation card is not a train ticket.</b><p>A standard transportation card does not replace a reserved KTX or long-distance train ticket.</p></div></div>`}],
+  where:[{label:'Get a transportation card', to:'transportation.card', primary:true},{label:'Use buses in Jeju', to:'transportation.jeju-bus'},{label:'Use the subway', to:'transportation.subway'},{label:'Travel between cities', to:'transportation.intercity'}],
+  tips:[{w:1,t:'Check which payment methods are accepted before you travel.'},{t:'Fares and transfer rules can differ between regions.'},{t:'Some special transportation passes only work in certain areas.'},{t:'Check current fares and schedules with official sources.'}]},
+
+'transportation.card':{type:'guide', cat:'transportation', title:'How do I get and use a transportation card?', sub:'Learn where to buy a card, add money, and check your balance.',
+  lede:'Buy a card, add money, and use it to pay for buses and subways.',
+  steps:[
+    {t:'Buy a transportation card', d:'Go to a convenience store such as CU, GS25 or 7-Eleven and ask for a transportation card (교통카드). Widely used prepaid cards include:',
+      cards:[['Tmoney','티머니','A widely used prepaid transportation card.'],['EZL','이즐','A widely used prepaid transportation card, formerly called Cashbee.']],
+      phrases:[['교통카드 하나 주세요.','I’d like one transportation card, please.']]},
+    {t:'Add money to your card', d:'Ask the convenience store staff to add money (charge, 충전), or use a compatible recharge machine. Accepted payment methods for adding money vary. Some places only take cash.',
+      phrases:[['교통카드에 만 원 충전해 주세요.','Please add 10,000 won to my transportation card.']]},
+    {t:'Tap your card when you get on', d:'Hold the card flat against the card reader. Wait for the beep or message before you move.', illus:'reader'},
+    {t:'Tap again when you get off', d:'Tap your card when you get off the bus or go through the subway exit gate. This can affect your fare and whether you get a transfer discount.'},
+    {t:'Check your balance', d:'You can check how much money is left using:', checks:['The card reader when you tap','A compatible recharge machine','An authorised service point, such as a convenience store']}],
+  needs:['Money for the card itself','Money for the first balance on the card','A nearby convenience store or compatible recharge machine'],
+  needsLead:'Buying the card and adding money to it are separate costs. <span>The card price does not include any balance.</span>',
+  where:[{...TMONEY,primary:true},EZL],
+  whereNote:'Card prices, recharge methods and refund rules are set by each card company. Check their official websites for current details.',
+  tips:[{w:1,t:'Keep enough balance for your journey.',d:'Jeju city buses do not accept cash, so you can’t pay the difference in coins.'},{t:'Check the current refund rules before adding a large amount of money.'},{t:'Not every regional transportation pass works nationwide.'},{t:'Keep your card somewhere safe.',to:'transportation.problems.lost-card'}],
+  blocks:[{at:'end', label:'First journey checklist', prog:6, html:(r)=>jlist(r,['Buy a transportation card','Add money','Find my route','Check the correct direction','Tap when getting on','Tap when getting off'])}]},
+
+'transportation.jeju-bus':{type:'guide', cat:'transportation', title:'How do I use buses in Jeju?', sub:'Find bus routes, understand bus stops, and pay for your journey.',
+  lede:'Find the correct bus, pay your fare, and get off at your destination.',
+  steps:[
+    {t:'Find your destination', d:'Use a navigation app or the Jeju Bus Information System to find which bus to take.', link:NAV_T},
+    {t:'Check the bus number and direction', d:'The same bus number can go in two directions. Check both before you get on.', illus:'bus'},
+    {t:'Wait at the correct bus stop', d:'Make sure you are on the side of the road for your direction.', illus:'stop'},
+    {t:'Get on and tap your transportation card', d:'Tap on the reader next to the driver. Jeju city buses do not take cash.', illus:'reader'},
+    {t:'Watch or listen for your stop', d:'The next stop is usually shown on a screen and announced. Follow along in your navigation app if you can.'},
+    {t:'Press the stop button before your stop', illus:'button'},
+    {t:'Tap your card again when you get off', d:'This can affect your fare and any transfer discount.'}],
+  needs:['Transportation card with enough balance','Bus route number','Destination or bus stop name','Navigation app, if you have one'],
+  where:[{...JEJUBIS,label:'Check Jeju bus routes',primary:true},NAV_T],
+  phrases:[['이 버스가 제주시청에 가나요?','Does this bus go to Jeju City Hall?'],['이 정류장에서 내려야 하나요?','Should I get off at this stop?']],
+  phrasesNote:'Replace 제주시청 (Jeju City Hall) with your own destination, or show it on your phone.',
+  words:[['환승','Transfer','Changing from one bus to another. A transfer discount may apply under current Jeju rules if you tap your card each time.'],['막차','Last bus','The last scheduled bus of the day.'],['정류장','Bus stop','Where passengers wait for a bus.']],
+  tips:[{w:1,t:'Check the last bus time before you travel.',d:'This matters most when you travel to rural areas of Jeju, where buses can be far apart.'},{w:1,t:'Jeju city buses do not accept cash.',d:'Since 1 October 2024 you need a transportation card or another accepted method, such as the QR code on the bus.'},{t:'Tap your card when you get off.',d:'If you don’t, you may not get a transfer discount.'}]},
+
+'transportation.subway':{type:'guide', cat:'transportation', title:'How do I use the subway?', h1:'How do I use the subway in Korea?', sub:'Learn how to find subway lines, enter stations, transfer, and exit.',
+  lede:'Find your line, enter the station, transfer, and reach your destination.',
+  steps:[
+    {t:'Find your destination station', d:'Use a navigation app to find the subway station nearest to where you are going.', link:NAV_T},
+    {t:'Check the line', d:'Subway lines are shown by number, name and colour.'},
+    {t:'Find the correct direction', d:'Check the platform signs. Direction is shown by the name of the last station on the line.'},
+    {t:'Go in through the ticket gate', d:'Tap your transportation card, or use an accepted ticket.'},
+    {t:'Get on the train', d:'Check the direction again and listen for station announcements.'},
+    {t:'Change lines if you need to', d:'Follow the transfer signs:', cards:[['Transfer','환승','Signs in the colour of the line you are changing to.']]},
+    {t:'Go out through the ticket gate', d:'Tap your transportation card again when you leave.'},
+    {t:'Find the correct exit', d:'Subway exits are numbered (출구). Use the exit number your navigation app shows.'}],
+  blocks:[{at:'steps', label:'What if I don’t have a transportation card?', html:()=>`<p class="blocklead">Some subway systems sell single-journey tickets (<span class="ko">1회용 교통카드</span>) at ticket machines in the station. They usually cost more than paying with a transportation card.</p>
+      <h3 style="margin:0 0 10px">In Seoul</h3>${chainHTML(['Find a ticket machine','Choose English, then your destination','Pay the fare plus a ₩500 deposit','Tap the ticket at the gates','Return it to the deposit refund machine'])}
+      <div class="callout">${I.info}<div><b>Get your ₩500 back</b><p>The deposit is returned when you put the ticket into a deposit refund machine (<span class="ko">보증금 환급기</span>) at your destination. Fares change, so check the current fare on the machine.</p></div></div>
+      <p class="small">Other cities may use different tickets or tokens. Check with the subway operator in that city.</p>`}],
+  needs:['Transportation card or an accepted single-journey ticket','Destination station','Subway line and transfer information'],
+  where:[{...SEOULMETRO,primary:true},TOPIS,NAV_T],
+  whereNote:'Seoul Metro customer centre: 1577-1234.',
+  words:[['지하철','Subway',''],['노선','Line / route',''],['환승','Transfer',''],['승강장','Platform',''],['출구','Exit',''],['막차','Last train','']],
+  tips:[{w:1,t:'Check the train direction before you get on.'},{t:'Follow transfer signs when changing lines.'},{w:1,t:'Check the last train time.',d:'Last trains are usually around midnight, but it differs by line and city.'},{t:'Use the correct numbered exit.',d:'The wrong exit can leave you on the wrong side of a big road.'}]},
+
+'transportation.intercity':{type:'guide', cat:'transportation', title:'How do I travel between cities?', h1:'How do I travel between cities in Korea?', sub:'Understand trains, express buses, and intercity buses.',
+  lede:'Learn how to use trains, express buses and intercity buses.',
+  blocks:[
+    {at:'top', label:'Choose your transportation', html:()=>`<div class="minicards">${[['Train','기차','Travel between cities on KTX, ITX or other train services.'],['Express bus','고속버스','Travel longer distances from express bus terminals.'],['Intercity bus','시외버스','Travel between cities and towns on intercity bus services.']].map(c=>`<div class="mini"><b>${c[0]}</b><span class="ko">${c[1]}${rom(c[1])}</span><p>${c[2]}</p></div>`).join('')}</div>`},
+    {at:'steps', label:'Where do I board?', html:()=>rtableInner({head:['Type','Where to board','Ticket'], rows:[[{en:'Train',ko:'기차'},'Railway station','Train ticket'],[{en:'Express bus',ko:'고속버스'},'Express bus terminal','Bus ticket'],[{en:'Intercity bus',ko:'시외버스'},'Intercity bus terminal','Bus ticket']]})
+      +`<div class="callout">${I.info}<div><b>Travelling from Jeju?</b><p>To get from Jeju Island to mainland Korea you generally need a flight or a ferry first. After that you can use mainland trains and buses.</p></div></div>`}],
+  steps:[
+    {t:'Choose your destination'},
+    {t:'Find the right station or terminal', d:'Some cities have more than one bus terminal or railway station.'},
+    {t:'Check the departure time'},
+    {t:'Buy a ticket using an accepted method', d:'Online, in the app, or at the station or terminal.'},
+    {t:'Check the departure platform or boarding area'},
+    {t:'Arrive before departure'},
+    {t:'Get on the correct service', d:'Check the train or bus number and your seat on the ticket.'}],
+  where:[{...KORAIL,primary:true},KOBUS,TXBUS],
+  whereNote:'Phone booking help, in Korean: Korail 1544-7788 · Express buses 1644-9030 · Intercity buses 1644-3070.',
+  tips:[{w:1,t:'Check whether you need a reservation.',d:'Popular trains and buses can sell out, especially at weekends and holidays.'},{t:'Confirm which terminal you leave from.'},{t:'Keep your ticket where you can reach it.',d:'Staff may ask to see it.'},{t:'Check the cancellation and refund rules.',d:'Fees can be higher close to departure.'}]},
+
+'transportation.taxi':{type:'guide', cat:'transportation', title:'How do I use taxis?', h1:'How do I use taxis in Korea?', sub:'Learn how to find a taxi, check fares, and communicate your destination.',
+  lede:'Find a taxi, communicate your destination, and pay for your journey.',
+  steps:[
+    {t:'Find a taxi', d:'Use a taxi stand where there is one, or book through a supported taxi app.'},
+    {t:'Check the destination before you start', d:'Show the address in Korean if you need to.', phrases:[['이 주소로 가 주세요.','Please take me to this address.','Show this to the driver']]},
+    {t:'Check the meter or the app fare', d:'Make sure the meter is running, or check the fare shown in the app.'},
+    {t:'Pay with an accepted method', phrases:[['카드로 결제할 수 있나요?','Can I pay by card?','Show this to the driver']]},
+    {t:'Check for your belongings before you get out', d:'Keep your receipt or app trip record in case you leave something behind.', link:{label:'I left something in a taxi',to:'transportation.problems.left-item'}}],
+  needs:['Destination address, ideally in Korean','Payment method','Navigation or taxi app, if you have one'],
+  blocks:[{at:'needs', label:'Taxi apps', html:()=>`<div class="minicards">${[['Kakao T','카카오 T','Book a licensed taxi anywhere in Korea, including Jeju. Shows the driver’s name and plate number. Needs a Kakao account.'],['k.ride','','Kakao’s taxi app for foreign visitors. No KakaoTalk sign-up needed. In English, Japanese and Chinese.']].map(c=>`<div class="mini"><b>${c[0]}</b>${c[1]?`<span class="ko">${c[1]}</span>`:''}<p>${c[2]}</p></div>`).join('')}</div><p class="small">Available languages and payment options can change. Check in the app store before you rely on an app.</p>`}],
+  where:[{...KTO_TAXI,primary:true},NAV_T],
+  phrases:[['여기서 내려 주세요.','Please let me off here.','Show this to the driver']],
+  tips:[{t:'Fares can differ by region, time of day and type of taxi.'},{w:1,t:'Confirm any extra charges before you start.',d:'For example, tolls or a late-night surcharge.'},{t:'Keep your trip details.',d:'A receipt or app record helps if you need to report a lost item.',to:'transportation.problems.left-item'}]},
+
+'transportation.directions':{type:'guide', cat:'transportation', title:'How do I find directions in Korea?', sub:'Use navigation apps to plan your journey.',
+  lede:'Use navigation apps to find routes, travel times and transportation options.',
+  steps:[
+    {t:'Open a navigation app', cards:[['Naver Map','네이버 지도','Route planning, bus information, walking directions and place searches.'],['KakaoMap','카카오맵','Maps, public transportation information and navigation.']]},
+    {t:'Search for your destination', d:'Try the Korean name or address if the English name doesn’t work.'},
+    {t:'Choose how you want to travel', d:'Public transportation, walking, or another travel mode.'},
+    {t:'Compare the available routes', d:'Look at total time, number of transfers and walking distance.'},
+    {t:'Check the bus or subway number'},
+    {t:'Follow the directions to your destination'}],
+  needs:['Smartphone','Internet connection for live information','Destination name or address'],
+  where:[{...NAVERMAP,primary:true},KAKAOMAP,{...JEJUBIS,label:'Jeju Bus Information System'}],
+  tips:[{t:'Some places are easier to find by their Korean name.'},{w:1,t:'Check that the route is going in the correct direction.'},{t:'Live arrival estimates can change.'},{t:'Save important destination information before you travel.',d:'For example, a screenshot of the address in Korean.'}]},
+
+'transportation.problems':{type:'hub', cat:'transportation', title:'Something went wrong', kicker:'Transportation · Problems', numbered:true, q:'What should I do if something goes wrong?',
+  sub:'Get help with lost cards, missed stops, insufficient balance, or lost belongings.', h1:'What should I do if something goes wrong?',
+  lede:'Choose the situation that sounds most like your problem.',
+  items:['transportation.problems.lost-card','transportation.problems.low-balance','transportation.problems.missed-stop','transportation.problems.left-item','transportation.problems.where-am-i']},
+
+'transportation.problems.lost-card':{type:'guide', cat:'transportation', title:'I lost my transportation card', sub:'What to check and who to contact about a lost card.',
+  lede:'Whether you can get your balance back depends on the card company’s rules and whether your card was registered.',
+  steps:[
+    {t:'Check where you last used it', d:'Think about the last bus, station or shop where you tapped it.'},
+    {t:'Ask staff where you think you lost it', d:'Station staff or the bus company may have it.', phrases:[['교통카드를 잃어버렸어요.','I lost my transportation card.']]},
+    {t:'Check the card company’s official loss and refund policy', d:'Find out whether your card can be blocked, refunded or replaced.'},
+    {t:'Check the police lost & found', d:'Found items are often handed to the police.', link:LOST112},
+    {t:'Get a new card if you need to travel', link:{label:'How do I get and use a transportation card?',to:'transportation.card'}}],
+  needs:['Card number, if you know it','Card registration details, if you registered it','Identification','Receipt, if you have one'],
+  where:[{...TMONEY,label:'Tmoney — check the loss policy',primary:true},{...EZL,label:'EZL — check the loss policy'},LOST112],
+  tips:[{w:1,t:'The balance on an unregistered card may not be recoverable.',d:'Check the card company’s rules.'},{t:'If the card company lets you register a card, consider doing it for your next card.'}]},
+
+'transportation.problems.low-balance':{type:'guide', cat:'transportation', title:'My transportation card has insufficient balance', sub:'The reader says your balance is too low.',
+  lede:'Add money to your card, or ask staff what to do if you are already at the gate.',
+  steps:[
+    {t:'Check your balance', d:'The reader or a recharge machine shows the remaining balance.'},
+    {t:'Add money', d:'At a convenience store or a compatible recharge machine.', phrases:[['교통카드에 만 원 충전해 주세요.','Please add 10,000 won to my transportation card.']]},
+    {t:'At a subway exit gate', d:'Use the fare adjustment machine (정산기) near the gates, or ask station staff.'},
+    {t:'On a bus', d:'Jeju city buses do not accept cash. Tell the driver, and use another accepted payment method if you have one.', phrases:[['잔액이 부족해요. 어떻게 해야 하나요?','My card balance is too low. What should I do?']]}],
+  needs:['Your transportation card','Cash or another accepted way to add money'],
+  where:[{label:'How do I get and use a transportation card?',to:'transportation.card',primary:true},TMONEY,EZL],
+  tips:[{w:1,t:'Check your balance before long trips or late at night.',d:'Recharge points may be closed.'},{t:'Some places only accept cash for adding money.'}]},
+
+'transportation.problems.missed-stop':{type:'guide', cat:'transportation', title:'I missed my bus or subway stop', sub:'You went past the stop where you wanted to get off.',
+  lede:'Get off at the next stop, check where you are, and find a route back.',
+  steps:[
+    {t:'Get off at the next stop or station', d:'Stay calm. You can usually go back the way you came.'},
+    {t:'Check the name of the stop or station', d:'Signs show it in Korean and often in English.'},
+    {t:'Find a route back in your navigation app', d:'On a bus, the stop for the opposite direction is usually across the road. In the subway, check the platform for the opposite direction.', link:NAV_T},
+    {t:'Ask for directions if you’re unsure', phrases:[['내릴 곳을 지나쳤어요. 어떻게 돌아가나요?','I missed my stop. How do I go back?']]}],
+  needs:['Name of the stop or station where you are','Your destination name or address','Navigation app, if you have one'],
+  where:[{...NAV_T,primary:true},JEJUBIS],
+  tips:[{t:'In some subway stations you must leave the gates to reach the other platform.',d:'You may be charged again if you tap out and back in.'},{w:1,t:'Check the last bus or train time if it’s late.',d:'A taxi may be the only option.',to:'transportation.taxi'}]},
+
+'transportation.problems.left-item':{type:'guide', cat:'transportation', title:'I left something on a bus, subway or taxi', sub:'You left your belongings on public transportation.',
+  lede:'Act quickly, write down your journey details, and contact the transport operator or a lost-property service.',
+  steps:[
+    {t:'Write down your journey details', checks:['Bus number, train line or taxi details','Time and direction of travel','Where you got on and off','What the item looks like']},
+    {t:'Contact the transport operator', d:'Subway: station staff or the operator’s lost & found. Taxi: the taxi app trip record or the number on your receipt. Bus: the bus company for that route.'},
+    {t:'Check the police lost & found', d:'Items that are not collected are often moved to the police.', link:LOST112},
+    {t:'Bring identification to collect it', d:'You may need to prove the item is yours.'}],
+  needs:['Journey details','Taxi receipt or app trip record, if you have one','Identification','Description of the item'],
+  where:[{...LOST112,primary:true},{tel:'1577-1234',label:'Seoul Metro customer centre'},{tel:'1544-7788',label:'Korail customer centre (trains)'}],
+  phrases:[['물건을 놓고 내렸어요. 찾을 수 있을까요?','I left something behind. Can you help me find it?']],
+  tips:[{w:1,t:'Report it as soon as possible.',d:'Items are easier to find before they are moved to another office.'},{t:'Keep receipts and app trip records.',d:'They help the operator identify the vehicle.'}]},
+
+'transportation.problems.where-am-i':{type:'guide', cat:'transportation', title:'I don’t know where I am', sub:'You are lost and need to find your way.',
+  lede:'Find the name of where you are, check a map, and ask for help if you need it.',
+  steps:[
+    {t:'Find the name of the station or bus stop', d:'Look for signs. Station and stop names are shown on signs, often in Korean and English.'},
+    {t:'Check a map', d:'Open a navigation app and use your current location.', link:NAV_T},
+    {t:'Look for a landmark', d:'A large building, shop or school can help someone tell you where you are.'},
+    {t:'Ask for help', d:'Station staff, a bus driver or a shop worker can help. Show your destination in Korean.', phrases:[['여기가 어디예요?','Where am I?'],['이 주소로 가려면 어떻게 가요?','How do I get to this address?']]},
+    {t:'Call for language help if you need it', d:'1345 can help in your language.'}],
+  needs:['Your phone, if you have one','Your destination name or address','Name of the nearest station, stop or landmark'],
+  where:[{...NAV_T,primary:true},C1345,{call:'112',label:'Police — if you feel unsafe'}],
+  tips:[{w:1,t:'If you feel unsafe, call 112.'},{t:'Save your home address in Korean on your phone.',d:'You can show it to a taxi driver or someone helping you.'}]},
+});
+
+Object.assign(SHORT,{
+'transportation.understand':'Buses and taxis in Jeju; subways in big mainland cities; trains and long-distance buses between cities. A transportation card pays for most local buses and subways.',
+'transportation.card':'Buy a card at a convenience store, add money, and tap it when you get on and off.',
+'transportation.jeju-bus':'Check the number and direction, tap your card on and off, and press the stop button. Jeju buses don’t take cash.',
+'transportation.subway':'Find the line and direction, tap in, follow 환승 signs to change, tap out, and use the right numbered exit.',
+'transportation.intercity':'Pick train, express bus or intercity bus, buy a ticket, and confirm the station or terminal.',
+'transportation.taxi':'Show the address in Korean, check the meter, pay, and keep your receipt.',
+'transportation.directions':'Use Naver Map or KakaoMap, search in Korean if needed, and check the direction.',
+'transportation.problems.lost-card':'Ask where you last used it, check the card company’s policy, and search LOST112.',
+'transportation.problems.low-balance':'Recharge at a convenience store or machine. At a gate, use the fare adjustment machine or ask staff.',
+'transportation.problems.missed-stop':'Get off at the next stop, check its name, and find a route back in your map app.',
+'transportation.problems.left-item':'Note the vehicle, time and route, contact the operator, then check LOST112.',
+'transportation.problems.where-am-i':'Find the station or stop name, open a map, and ask someone for help.',
+});
+
+Object.assign(ROM,{'교통카드':'gyo-tong-ka-deu','티머니':'ti-meo-ni','이즐':'i-jeul','환승':'hwan-seung','막차':'mak-cha','정류장':'jeong-nyu-jang','지하철':'ji-ha-cheol','노선':'no-seon','승강장':'seung-gang-jang','출구':'chul-gu','시내버스':'si-nae-beo-seu','시외버스':'si-oe-beo-seu','고속버스':'go-sok-beo-seu','기차':'gi-cha','택시':'taek-si','1회용 교통카드':'il-hoe-yong gyo-tong-ka-deu','승차권':'seung-cha-gwon','체크카드':'che-keu-ka-deu','신용카드':'si-nyong-ka-deu','네이버 지도':'ne-i-beo ji-do','카카오맵':'ka-ka-o-maep','카카오 T':'ka-ka-o ti'});
+
+function jlist(r,items){
+  const key='jchk:'+r, done=store.get(key)||[];
+  return `<ul class="checks" data-key="${key}" data-prog="jprog">${items.map((n,i)=>`<li><label><input type="checkbox" id="j-${r}-${i}" data-i="${i}" ${done.includes(i)?'checked':''}><span>${n}</span></label></li>`).join('')}</ul><p class="small">Tick each step as you do it. Saved on this device.</p>`;
+}
+function jprogText(r,n){ const d=(store.get('jchk:'+r)||[]).length; return `${d}/${n} done`; }
+
 const SVC = [
  {name:'Danuri Helpline', num:'1577-1366', topics:['general','housing','health','work'], needs:['interpretation','contract','general','housing','treatment','violence','mental'], langs:['ko','en','zh','vi'], langText:'13 languages, including Korean, English, Chinese and Vietnamese',
   can:'Interpretation and multilingual guidance', who:'People seeking multilingual guidance. Confirm service scope directly.', location:'Phone service (nationwide)', hours:'Confirm on the official website', verifiedOn:'September 2026', site:'https://www.liveinkorea.kr',
@@ -1508,9 +1778,10 @@ document.addEventListener('pointerdown',e=>{ document.querySelectorAll('.sharefa
 function sosTiles(){return `<a class="sostile" href="tel:112"><small>Police</small><b>112</b></a><a class="sostile" href="tel:119"><small>Emergency / medical</small><b>119</b></a>`;}
 function linkItem(l){
   if(l.call) return `<a class="lnk sosl" href="tel:${l.call}"><span class="t">${l.label}<small>Call ${l.call}</small></span><b class="num" style="font:700 1.4rem var(--f-mono)">${l.call}</b></a>`;
+  if(l.tel) return `<a class="lnk" href="tel:${l.tel.replace(/-/g,'')}"><span class="gico">${I.phone}</span><span class="t">${l.label}<small>Call ${l.tel}</small></span></a>`;
   if(l.to) return `<a class="lnk${l.primary?' primary':''}" href="#${l.to}"><span class="t">${l.label}</span>${I.arrow}</a>`;
   if(l.pending) return `<div class="lnk pend" aria-disabled="true"><span class="gico">${I.gov}</span><span class="t">${l.label}<small>Official link being verified</small></span></div>`;
-  return `<a class="lnk${l.primary?' primary':''}${l.official?' off':''}" href="${l.href}" target="_blank" rel="noopener">${l.official?`<span class="gico">${I.gov}</span>`:''}<span class="t">${l.label}${l.official?'<small>Official government source ↗</small>':''}</span>${I.out}</a>`;
+  return `<a class="lnk${l.primary?' primary':''}${l.official?' off':''}" href="${l.href}" target="_blank" rel="noopener">${l.official?`<span class="gico">${l.org?I.globe:I.gov}</span>`:''}<span class="t">${l.label}${l.official?`<small>${l.note||'Official government source ↗'}</small>`:''}</span>${I.out}</a>`;
 }
 function siblings(r){
   const par=parentOf(r); const hub=P[par]; if(!hub||!hub.items) return null;
@@ -1536,7 +1807,7 @@ function aside(r, p){
 /* ---------- renderers ---------- */
 function rcell(c){ if(c==null) return ''; if(typeof c==='string') return c;
   if(c.to) return `<a class="tlink" href="#${c.to}">${c.label}<span aria-hidden="true">→</span></a>`;
-  if(c.ko) return `<span class="ko">${c.ko}</span>${c.ko.split(' / ').map(k=>rom(k)).join('')}`; return c.label||''; }
+  if(c.ko) return `${c.en?`<b class="tn">${c.en}</b>`:''}<span class="ko">${c.ko}</span>${c.ko.split(' / ').map(k=>rom(k)).join('')}`; return c.label||''; }
 function rtableInner(t){ return `<div class="rtable"><table><thead><tr>${t.head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-label="${t.head[i]}">${rcell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
 function chainHTML(items){ return `<ol class="chain">${items.map((x,i)=>`<li${i===items.length-1?' class="end"':''}>${x}</li>`).join('')}</ol>`; }
 function contractHTML(c){ return `<div class="contract"><div class="ch"><span class="ko">${c.ko}</span>${rom(c.ko)}<span class="mono">${c.en}</span></div><p>${c.d}</p><ul class="ticks">${c.items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`; }
@@ -1607,16 +1878,14 @@ R.home = () => `
   <section class="section" style="padding-top:8px">
     <div class="sechead"><h2>Where would you like to start?</h2></div>
     <div class="cats">
-      ${catCard('housing', I.house, 'Finding a home, understanding your contract, or problems with a landlord.')}
-      ${catCard('health', I.heart, 'Finding medical care, health insurance, costs and language support.')}
-      ${catCard('work', I.case, 'Finding a job, wages, problems at work, and residence paperwork.')}
+      ${CATS.map(([k,l,ico,d])=>catCard(k, I[ico], d)).join('')}
     </div>
   </section>
 
   <section class="section">
     <div class="sechead"><h2>Common questions</h2><p>Jump straight to a guide.</p></div>
     <div class="quick">
-      ${['housing.find','health.care','work.pay.unpaid','housing.contract.deposit','health.insurance','work.administration.stay','housing.contract.payments','health.language'].map(r=>`<a href="#${r}" class="c-${catOf(r)}"><span class="dot"></span><span class="q">${titleOf(r)}</span><span class="arr">${I.arrow}</span></a>`).join('')}
+      ${['housing.find','health.care','work.pay.unpaid','housing.contract.deposit','health.insurance','work.administration.stay','housing.contract.payments','health.language','transportation.jeju-bus','transportation.card'].map(r=>`<a href="#${r}" class="c-${catOf(r)}"><span class="dot"></span><span class="q">${titleOf(r)}</span><span class="arr">${I.arrow}</span></a>`).join('')}
     </div>
   </section>
 
@@ -1650,7 +1919,7 @@ function guidebookHTML(){
 function markGuidebook(){ const has=GUIDEBOOK.some(g=>g[0]===state.lang); const mine=has?state.lang:'en';
   document.querySelectorAll('.gb-l').forEach(a=>{const on=a.dataset.gl===mine; a.classList.toggle('btn-primary',on); a.classList.toggle('btn-ghost',!on);}); }
 /* ---------- guide search ---------- */
-const GS_SYN={salary:['wages','payslip'],wage:['wages'],paid:['wages','paid'],pay:['wages','pay'],money:['wages','deposit'],fired:['told to leave my job','job ended','leave my job'],dismissed:['told to leave my job','leave my job'],quit:['change jobs','leave my job'],boss:['employer'],employer:['employer'],doctor:['medical care','hospital'],sick:['medical care','hospital'],clinic:['medical care','clinic'],ill:['medical care'],emergency:['119','urgent'],pharmacy:['medicine','pharmacy'],medicine:['medicine','medical'],nhis:['insured','insurance'],insurance:['insured','insurance'],rent:['rent'],lease:['contract'],apartment:['home','housing'],house:['home','housing'],room:['home','housing'],flat:['home','housing'],landlord:['landlord'],repair:['repair'],broken:['repair'],visa:['period of stay','residence','change jobs'],arc:['residence card','registration'],immigration:['period of stay','immigration'],accident:['injured','injury','unsafe'],hurt:['injured','injury'],injury:['injured','injury'],harassment:['harassed','unfairly'],bullying:['harassed','unfairly'],interpreter:['interpretation','speak korean'],translator:['interpretation','speak korean'],translate:['interpretation','speak korean'],lawyer:['legal'],legal:['legal'],job:['job'],work:['work']};
+const GS_SYN={salary:['wages','payslip'],wage:['wages'],paid:['wages','paid'],pay:['wages','pay'],money:['wages','deposit'],fired:['told to leave my job','job ended','leave my job'],dismissed:['told to leave my job','leave my job'],quit:['change jobs','leave my job'],boss:['employer'],employer:['employer'],doctor:['medical care','hospital'],sick:['medical care','hospital'],clinic:['medical care','clinic'],ill:['medical care'],emergency:['119','urgent'],pharmacy:['medicine','pharmacy'],medicine:['medicine','medical'],nhis:['insured','insurance'],insurance:['insured','insurance'],rent:['rent'],lease:['contract'],apartment:['home','housing'],house:['home','housing'],room:['home','housing'],flat:['home','housing'],landlord:['landlord'],repair:['repair'],broken:['repair'],visa:['period of stay','residence','change jobs'],arc:['residence card','registration'],immigration:['period of stay','immigration'],accident:['injured','injury','unsafe'],hurt:['injured','injury'],injury:['injured','injury'],harassment:['harassed','unfairly'],bullying:['harassed','unfairly'],interpreter:['interpretation','speak korean'],translator:['interpretation','speak korean'],translate:['interpretation','speak korean'],lawyer:['legal'],legal:['legal'],job:['job'],work:['work'],bus:['bus'],buses:['bus'],subway:['subway'],metro:['subway'],train:['train','cities'],ktx:['train','cities'],taxi:['taxi'],cab:['taxi'],tmoney:['transportation card'],transport:['transportation'],transit:['transportation'],map:['directions','navigation'],directions:['directions'],lost:['lost','left something'],card:['card']};
 let GS_IDX=null, GS_LANG=null;
 function gsNorm(t){return (t||'').toLowerCase().normalize('NFKC').replace(/[’'".,:;!?()·\-–—/]+/g,' ').replace(/\s+/g,' ').trim();}
 function gsBuild(){
@@ -1675,7 +1944,7 @@ function gsSearch(q){
     return out.sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]);};
   const all=rank(true); return all.length||words.length===1?all:rank(false);
 }
-const GS_CAT={housing:'Housing',health:'Healthcare',work:'Work & admin',support:'Find support'};
+const GS_CAT={housing:'Housing',health:'Healthcare',work:'Work & admin',transportation:'Transportation',support:'Find support'};
 function gsRender(q){
   const box=$('#gsres'), clr=document.querySelector('.gs-clear'); if(!box) return;
   clr.hidden=!q; if(!q.trim()){box.hidden=true; box.innerHTML=''; $('#gsq').setAttribute('aria-expanded','false'); return;}
@@ -1706,10 +1975,10 @@ function sceneHTML(){
   return `<div class="heroimg" aria-hidden="true"><div class="halo"></div><img src="assets/logo-illustration.svg" alt=""></div>`;
 }
 
-R.hub = (r,p) => `<div class="wrap c-${p.cat}">${hero(r,p)}
-  <div class="situations">${p.items.map(i=>{const q=P[i]; const soon=q.type==='soon';
+R.hub = (r,p) => `<div class="wrap c-${p.cat}">${hero(r,p)}${p.sechead?`<h2 class="hubhead">${p.sechead}</h2>`:''}
+  <div class="situations">${p.items.map((i,n)=>{const q=P[i]; const soon=q.type==='soon';
     const count = q.items? `${q.items.length} guides` : soon? 'Coming soon' : q.type==='services'?'Directory':q.type==='find'?'3 options':'Guide';
-    return `<a class="sit${soon?' is-soon':''}" href="#${i}"><span class="flag">${I.flag}</span><div><h3>${titleOf(i)}</h3>${q.sub?`<p>${q.sub}</p>`:''}</div><span class="meta">${count} →</span></a>`}).join('')}</div>
+    return `<a class="sit${soon?' is-soon':''}" href="#${i}">${p.numbered?`<span class="flag num">${String(n+1).padStart(2,'0')}</span>`:`<span class="flag">${I.flag}</span>`}<div><h3>${titleOf(i)}</h3>${q.sub?`<p>${q.sub}</p>`:''}</div><span class="meta">${count} →</span></a>`}).join('')}</div>
   <a class="sit" href="#${p.cat==='health'?'health.support':p.cat==='housing'?'housing.support':p.cat==='work'?'work.support':'support'}" style="margin-top:12px;background:var(--sea-soft)"><span class="flag" style="background:var(--solid)">${I.phone}</span><div><h3>Where can I get more support?</h3><p>Phone numbers, offices and websites of verified organisations.</p></div><span class="meta">Find support →</span></a>
   ${(p.tables||[]).map(t=>`<section class="htable"><h2>${t.title}</h2><div class="block">${rtableInner(t)}</div></section>`).join('')}
   ${p.note?`<p class="foot-note">${p.note}</p>`:''}
@@ -1717,29 +1986,39 @@ R.hub = (r,p) => `<div class="wrap c-${p.cat}">${hero(r,p)}
 
 R.guide = (r,p) => {
   const done = store.get('chk:'+r) || []; let wSeen=0; const tips=p.tips.map(t=>({...t,w:t.w&&(p.urgent||!wSeen++)?1:0}));
-  const steps = p.steps.map((s,i)=>`<li><span class="n">${i+1}</span><div><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}
+  const phr=(list,src,s)=>list.map((ph,k)=>`<div class="phrase"><span class="mono">${ph[2]||'Show this to staff'}</span><p class="kr">${ph[0].replace('\n','<br>')}</p><p class="en">${ph[1].replace('\n','<br>')}</p><button class="btn btn-ghost" data-show="${k}" data-r="${r}" data-s="${s}">Show full screen</button></div>`).join('');
+  const steps = (p.steps||[]).map((s,i)=>`<li><span class="n">${i+1}</span><div><h3>${s.t}</h3>${s.d?`<p>${s.d}</p>`:''}
     ${s.call?`<div class="extra"><a class="btn btn-primary" href="tel:119" style="background:var(--alert);box-shadow:none">${I.phone} Call 119</a>${s.small?`<p class="small" style="margin-top:8px">${s.small}</p>`:''}</div>`:''}
     ${s.sos?`<div class="extra sosgrid">${sosTiles()}</div>`:''}
     ${s.checks?`<ul class="extra bul">${s.checks.map(c=>`<li>${c}</li>`).join('')}</ul>`:''}
     ${s.cards?`<div class="extra minicards">${s.cards.map(c=>`<div class="mini"><b>${c[0]}</b>${c[1]?`<span class="ko">${c[1]}${rom(c[1])}</span>`:''}<p>${c[2]}</p></div>`).join('')}</div>`:''}
+    ${s.illus&&ILLUS[s.illus]?`<figure class="extra illo">${ILLUS[s.illus][0]}<figcaption>${ILLUS[s.illus][1]}</figcaption></figure>`:''}
     ${s.dept?deptBlock():''}
     ${s.table?`<div class="extra">${rtableInner(s.table)}</div>`:''}
     ${s.contract?`<div class="extra">${contractHTML(s.contract)}</div>`:''}
     ${s.chain?`<div class="extra">${chainHTML(s.chain)}</div>`:''}
     ${s.payslip?`<div class="extra">${payslipHTML()}</div>`:''}
-    ${s.phrases?`<div class="extra phrases">${s.phrases.map((ph,k)=>`<div class="phrase"><span class="mono">Show this to staff</span><p class="kr">${ph[0].replace('\n','<br>')}</p><p class="en">${ph[1].replace('\n','<br>')}</p><button class="btn btn-ghost" data-show="${k}" data-r="${r}" data-s="${i}">Show full screen</button></div>`).join('')}</div>`:''}
+    ${s.phrases?`<div class="extra phrases">${phr(s.phrases,'step',i)}</div>`:''}
     ${s.link?`<div class="extra">${linkItem(s.link)}</div>`:''}</div></li>`).join('');
+  const B=at=>(p.blocks||[]).filter(b=>(b.at||'steps')===at).map(b=>`<section class="block"><header><span class="mono lbl">${b.label}</span>${b.prog?`<span class="progress" id="jprog">${jprogText(r,b.prog)}</span>`:''}</header>${typeof b.html==='function'?b.html(r,p):b.html}</section>`).join('');
+  const words = !p.words? '' : p.words.some(w=>w[2])
+    ? `<section class="block"><header><span class="mono lbl">Words you may see</span></header><div class="minicards">${p.words.map(w=>`<div class="mini"><span class="ko" style="color:var(--ink);font-size:1.05rem">${w[0]}</span>${rom(w[0])}<b style="margin-top:4px">${w[1]}</b><p>${w[2]}</p></div>`).join('')}</div></section>`
+    : `<section class="block"><header><span class="mono lbl">Words you may see</span></header>${rtableInner({head:['Korean','English'], rows:p.words.map(w=>[{ko:w[0]},w[1]])})}</section>`;
   return `<div class="wrap c-${p.cat}">${hero(r,p)}${inShort(r)}
   <div class="guide"><div>
-    <section class="block"><header><span class="mono lbl">${p.stepsLabel||'What to do'}</span></header><ol class="trail">${steps}</ol></section>
+    ${B('top')}
+    ${p.steps?`<section class="block"><header><span class="mono lbl">${p.stepsLabel||'What to do'}</span></header><ol class="trail">${steps}</ol></section>`:''}
+    ${B('steps')}
     ${p.flow?`<section class="block"><header><span class="mono lbl">${p.flow.title}</span></header>${chainHTML(p.flow.items)}</section>`:''}
-    <section class="block"><header><span class="mono lbl">${p.needsTitle||'What you may need'}</span><span class="progress" id="prog">${done.length}/${p.needs.length} ready</span></header>
+    ${p.needs?`<section class="block"><header><span class="mono lbl">${p.needsTitle||'What you may need'}</span><span class="progress" id="prog">${done.length}/${p.needs.length} ready</span></header>
       ${p.needsLead?`<div class="key" style="margin:0 0 14px;background:var(--sea-soft)"><b class="lead">${p.needsLead}</b></div>`:''}<ul class="checks">${p.needs.map((n,i)=>`<li><label><input type="checkbox" id="chk-${r}-${i}" data-i="${i}" ${done.includes(i)?'checked':''}><span>${n}</span></label></li>`).join('')}</ul>
-      <p class="small">${p.needsNote||'Tick items off as you gather them. Your list is saved on this device.'}</p></section>
+      <p class="small">${p.needsNote||'Tick items off as you gather them. Your list is saved on this device.'}</p></section>`:''}
+    ${B('needs')}
     <section class="block"><header><span class="mono lbl">Where to go</span></header><div class="links">${p.where.map(linkItem).join('')}</div>${p.whereNote?`<p class="small">${p.whereNote}</p>`:''}
       ${p.alert?`<div class="key" style="margin-top:16px"><b>${p.alert.t}</b><p><a href="#${p.alert.to}" style="color:var(--sea);font-weight:700">${p.alert.label} →</a></p></div>`:''}</section>
-    ${msgBlock(r)}${logBlock(r)}<section class="block"><header><span class="mono lbl">Tips &amp; warnings</span></header><div class="tips">${tips.map(t=>`<div class="tip${t.w?' warn':''}">${t.w?I.warn:I.info}<div><b>${t.t}</b>${t.d?`<p>${t.d}</p>`:''}${t.to?`<p><a href="#${t.to}" style="color:var(--sea);font-weight:700">${titleOf(t.to)} →</a></p>`:''}</div></div>`).join('')}</div></section>
-    ${videoBlock(r)}${nextPrev(r)}${feedback(r)}
+    ${p.phrases?`<section class="block"><header><span class="mono lbl">Korean you can show</span></header><div class="phrases">${phr(p.phrases,'page','page')}</div>${p.phrasesNote?`<p class="small">${p.phrasesNote}</p>`:''}</section>`:''}
+    ${B('where')}${msgBlock(r)}${logBlock(r)}${words}<section class="block"><header><span class="mono lbl">Tips &amp; warnings</span></header><div class="tips">${tips.map(t=>`<div class="tip${t.w?' warn':''}">${t.w?I.warn:I.info}<div><b>${t.t}</b>${t.d?`<p>${t.d}</p>`:''}${t.to?`<p><a href="#${t.to}" style="color:var(--sea);font-weight:700">${titleOf(t.to)} →</a></p>`:''}</div></div>`).join('')}</div></section>
+    ${B('end')}${videoBlock(r)}${nextPrev(r)}${feedback(r)}
   </div>${aside(r,p)}</div></div>`;
 };
 /* explainer videos shown at the bottom of guides (spoken language: Korean) */
@@ -1942,7 +2221,7 @@ function drawServices(){
 
 R.notfound = (r,p) => `<div class="wrap"><div class="hero" style="padding-top:56px"><div class="kicker mono">Error 404</div><h1>We can’t find that page.</h1>
   <p class="lede">The address may be wrong, or the page may have moved. Start again from one of these:</p></div>
-  <div class="situations" style="max-width:760px">${[['housing',I.house,'Housing','Finding a home, contracts, deposits and landlords'],['health',I.heart,'Healthcare','Medical care, insurance, costs and language support'],['work',I.case,'Work & admin','Wages, labour issues and paperwork'],['support',I.phone,'Find support','Phone numbers and offices of verified organisations']].map(([k,ic,t,d])=>`<a class="sit" href="#${k}"><span class="flag">${ic}</span><div><h3>${t}</h3><p>${d}</p></div><span class="meta">→</span></a>`).join('')}</div>
+  <div class="situations" style="max-width:760px">${[['housing',I.house,'Housing','Finding a home, contracts, deposits and landlords'],['health',I.heart,'Healthcare','Medical care, insurance, costs and language support'],['work',I.case,'Work & admin','Wages, labour issues and paperwork'],['transportation',I.bus,'Transportation','Buses, cards, subways, taxis and directions'],['support',I.phone,'Find support','Phone numbers and offices of verified organisations']].map(([k,ic,t,d])=>`<a class="sit" href="#${k}"><span class="flag">${ic}</span><div><h3>${t}</h3><p>${d}</p></div><span class="meta">→</span></a>`).join('')}</div>
   <p style="margin:28px 0 40px"><a class="btn btn-primary" href="#home">Go to the home page ${I.arrow}</a></p></div>`;
 
 R.soon = (r,p) => `<div class="wrap c-${p.cat}">${hero(r,{...p,h1:p.title,lede:p.sub})}
@@ -1962,12 +2241,18 @@ R.about = (r,p) => `<div class="wrap">${crumbs(r)}
 
 
 /* ---------- header + footer ---------- */
-const NAVS=[['housing','Housing'],['health','Healthcare'],['work','Work & admin']];
+/* every guide category, in menu order. Add a new category here and it appears in the Guides menu, mobile menu, footer and home page. */
+const CATS=[
+  ['housing','Housing','house','Finding a home, understanding your contract, or problems with a landlord.'],
+  ['health','Healthcare','heart','Finding medical care, health insurance, costs and language support.'],
+  ['work','Work & admin','case','Finding a job, wages, problems at work, and residence paperwork.'],
+  ['transportation','Transportation','bus','Jeju buses, transportation cards, subways, taxis and travel between cities.']];
+const CATKEYS=CATS.map(c=>c[0]);
 const chev='<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 function buildChrome(){
-  $('#menu').innerHTML = `<div class="mi" data-k="about"><a href="#about">About IEUM</a></div>` + NAVS.map(([k,l])=>`<div class="mi" data-k="${k}"><button aria-expanded="false" aria-haspopup="true">${l}${chev}</button>
-    <div class="drop">${P[k].items.map(i=>`<a href="#${i}"><b>${titleOf(i)}</b>${P[i].sub?`<small>${P[i].sub}</small>`:''}</a>`).join('')}<a class="all" href="#${k}">All ${l.toLowerCase()} situations →</a></div></div>`).join('')
-    + `<div class="mi" data-k="support"><a href="#support">Find support</a></div>`;
+  $('#menu').innerHTML = `<div class="mi mega" data-k="guides"><button aria-expanded="false" aria-haspopup="true">Guides${chev}</button>
+    <div class="drop"><div class="mlist">${CATS.map(([k,l,ico,d])=>`<a class="mrow c-${k}" href="#${k}"><span class="mico">${I[ico]}</span><span><b>${l}</b><small>${d}</small></span><span class="mgo">${I.arrow}</span></a>`).join('')}</div></div></div>
+    <div class="mi" data-k="support"><a href="#support">Find support</a></div><div class="mi" data-k="about"><a href="#about">About IEUM</a></div>`;
   const arrow='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const check='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   $('#mnav').innerHTML = `<div class="dhead">
@@ -1976,9 +2261,9 @@ function buildChrome(){
     </div>
     <div class="dlist">
       <div class="dsec dtop"><span class="mono">Language</span><div class="dseg" role="group" aria-label="Language">${UILANGS.map(([k,v])=>`<button data-lang="${k}" aria-pressed="false">${v}</button>`).join('')}</div></div>
-      <nav aria-label="Mobile">${[['home','Home'],['housing','Housing'],['health','Healthcare'],['work','Work & admin'],['support','Find support'],['about','About IEUM']].map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}${arrow}</a>`).join('')}</nav>
+      <nav aria-label="Mobile">${[['home','Home'],...CATS.map(c=>[c[0],c[1]]),['support','Find support'],['about','About IEUM']].map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}${arrow}</a>`).join('')}</nav>
     </div>`;
-  $('#fcols').innerHTML = `<h5>Explore</h5><nav class="flinks" aria-label="Footer">${[['housing','All housing situations'],['health','All healthcare situations'],['work','All work & admin situations'],['support','Find support'],['about','About IEUM']].map(([k,l])=>`<a href="#${k}">${l} <span aria-hidden="true">→</span></a>`).join('')}</nav>`;
+  $('#fcols').innerHTML = `<h5>Explore</h5><nav class="flinks" aria-label="Footer">${[...CATS.map(c=>[c[0],`All ${c[1].toLowerCase()} situations`]),['support','Find support'],['about','About IEUM']].map(([k,l])=>`<a href="#${k}">${l} <span aria-hidden="true">→</span></a>`).join('')}</nav>`;
 }
 function closeMenus(){ document.querySelectorAll('.mi[data-open]').forEach(m=>{m.removeAttribute('data-open');m.querySelector('button')?.setAttribute('aria-expanded','false')});
   closeDrawer(); }
@@ -2076,7 +2361,7 @@ function render(){
   const p=P[r];
   $('#app').innerHTML=`<div class="fade">${R[p.type](r,p)}</div>`;
   $('#sos').innerHTML = catOf(r)==='health' ? `<div class="sos"><div class="wrap"><strong>Need urgent medical help?</strong><span>If you think you need urgent medical help, call 119.</span><a href="tel:119">${I.phone} Call 119</a></div></div>` : p.urgent ? `<div class="sos"><div class="wrap"><strong>In immediate danger?</strong><span>Call police on 112, or 119 for emergency or medical help.</span><a href="tel:112">${I.phone} Call 112</a></div></div>`:'';
-  document.querySelectorAll('.mi').forEach(m=>m.toggleAttribute('data-on', (r!=='home'&&(catOf(r)===m.dataset.k||r.split('.')[0]===m.dataset.k))));
+  document.querySelectorAll('.mi').forEach(m=>m.toggleAttribute('data-on', r!=='home'&&(m.dataset.k==='guides'?CATKEYS.includes(catOf(r)):(catOf(r)===m.dataset.k||r.split('.')[0]===m.dataset.k))));
   closeMenus();
   document.title = r==='home'?'Project IEUM':`${p.title} · Project IEUM`;
   if(p.type==='services') drawServices();
@@ -2108,13 +2393,14 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#burger')){ $('#mnav').hidden?openDrawer():closeDrawer(); return;}
   if(e.target.closest('[data-closemenu]')){closeDrawer(); return;}
   if(e.target.closest('[data-dlang]')){const m=$('#dlangmenu'); m.hidden=!m.hidden; e.target.closest('[data-dlang]').setAttribute('aria-expanded',String(!m.hidden)); return;}
-  const mb=e.target.closest('.mi>button'); if(mb){const mi=mb.parentElement; const open=!mi.hasAttribute('data-open'); closeMenus(); if(open){mi.setAttribute('data-open',''); mb.setAttribute('aria-expanded','true');} return;}
+  const mb=e.target.closest('.mi>button'); if(mb){const mi=mb.parentElement; const open=!mi.hasAttribute('data-open')||mi.classList.contains('shut'); closeMenus(); mi.classList.remove('shut'); if(open){mi.setAttribute('data-open',''); mb.setAttribute('aria-expanded','true');} return;}
+  const dl=e.target.closest('.drop a'); if(dl){const mi=dl.closest('.mi'); mi.classList.add('shut'); mi.removeAttribute('data-open'); mi.querySelector('button')?.setAttribute('aria-expanded','false'); dl.blur();}
   if(!e.target.closest('.mi')) document.querySelectorAll('.mi[data-open]').forEach(m=>m.removeAttribute('data-open'));
   if(e.target.closest('#langbtn')){const m=$('#langmenu'); m.hidden=!m.hidden; $('#langbtn').setAttribute('aria-expanded',String(!m.hidden)); return;}
   const lb=e.target.closest('[data-lang]'); if(lb){state.lang=lb.dataset.lang; store.set('lang',state.lang); syncLang(); $('#langmenu').hidden=true; $('#langbtn').setAttribute('aria-expanded','false'); return;}
   if(!e.target.closest('#langdd')){$('#langmenu').hidden=true; $('#langbtn').setAttribute('aria-expanded','false');}
-  const sh=e.target.closest('[data-show]'); if(sh){const ph=P[sh.dataset.r].steps[sh.dataset.s].phrases[sh.dataset.show];
-    const d=document.createElement('div'); d.className='full'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Phrase for medical staff');
+  const sh=e.target.closest('[data-show]'); if(sh){const pg=P[sh.dataset.r]; const ph=(sh.dataset.s==='page'?pg.phrases:pg.steps[sh.dataset.s].phrases)[sh.dataset.show];
+    const d=document.createElement('div'); d.className='full'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Korean phrase to show');
     d.innerHTML=`<button class="btn btn-ghost" data-close>Close</button><p class="kr">${ph[0].replace('\n','<br>')}</p><p class="en">${ph[1].replace('\n','<br>')}</p>`;
     document.body.appendChild(d); d.querySelector('button').focus(); return;}
   if(e.target.closest('[data-close]')){e.target.closest('.full').remove(); return;}
@@ -2129,15 +2415,19 @@ document.addEventListener('click',e=>{
     box.innerHTML = fb.dataset.fb==='yes' ? `<b>Thanks — glad it helped.</b>` : `<b>Thanks for telling us.</b><p class="msg">We’ll use this to improve the guide. If you still need help now, <a href="#support">talk to a support organisation</a>.</p>`;}
 });
 document.addEventListener('change',e=>{
-  if(e.target.matches('.checks input')){const r=curRoute();
-    const done=[...document.querySelectorAll('.checks input')].filter(x=>x.checked).map(x=>+x.dataset.i);
-    store.set('chk:'+r,done); const pr=$('#prog'); if(pr) pr.textContent=`${done.length}/${document.querySelectorAll('.checks input').length} ready`;}
+  if(e.target.matches('.checks input')){const r=curRoute(); const ul=e.target.closest('.checks');
+    if(ul&&ul.dataset.key){const ins=[...ul.querySelectorAll('input')]; const d=ins.filter(x=>x.checked).map(x=>+x.dataset.i); store.set(ul.dataset.key,d); const jp=document.getElementById(ul.dataset.prog); if(jp) jp.textContent=`${d.length}/${ins.length} done`; return;}
+    const done=[...document.querySelectorAll('.checks:not([data-key]) input')].filter(x=>x.checked).map(x=>+x.dataset.i);
+    store.set('chk:'+r,done); const pr=$('#prog'); if(pr) pr.textContent=`${done.length}/${document.querySelectorAll('.checks:not([data-key]) input').length} ready`;}
   if(e.target.matches('#f-lang,#f-need,#f-loc')) drawServices();
 });
 function selectEl(el){const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r);}
 function logType(){ return document.querySelector('table.log')?.dataset.type||'landlord'; }
 function readLog(){return [...document.querySelectorAll('table.log tbody tr')].map(tr=>{const o={}; tr.querySelectorAll('input[data-f]').forEach(inp=>o[inp.dataset.f]=inp.value); return o;});}
 document.addEventListener('input',e=>{if(e.target.closest('table.log')) store.set('log:'+logType(),readLog());});
+/* a menu closed by choosing a link stays closed until the pointer leaves it */
+document.addEventListener('pointermove',e=>{document.querySelectorAll('.mi.shut').forEach(m=>{if(!m.contains(e.target)) m.classList.remove('shut');});},{passive:true});
+document.addEventListener('focusin',e=>{const m=e.target.closest&&e.target.closest('.mi.shut'); if(m&&e.target.matches('.mi>button')) m.classList.remove('shut');});
 addEventListener("keydown",e=>{if(e.key==="Escape"){document.querySelector(".full")?.remove();closeMenus();}});
 addEventListener("hashchange",()=>{ if(PATHMODE){ const h=location.hash.slice(1); if(P[h]||ALIAS[h]) go(h,true); return; } render(); scrollTo(0,0); $('#app').focus({preventScroll:true});});
 addEventListener("popstate",()=>{ if(PATHMODE){ render(); $('#app').focus({preventScroll:true}); } });
