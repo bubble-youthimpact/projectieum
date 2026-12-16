@@ -1403,7 +1403,7 @@ Object.assign(MSGS,{
 'work.problem.job-ended':[['안녕하세요. 근무를 그만두라고 하신 이유와 마지막 근무일을\n문자나 서면으로 알려주실 수 있을까요?','Hello. Could you tell me in writing the reason I was asked to stop working,\nand my last working day?']],
 });
 
-Object.assign(ROM,{'근로계약서':'geul-lo-gye-yak-seo','임금':'im-geum','급여':'geu-byeo','급여명세서':'geu-byeo-myeong-se-seo','공제':'gong-je','실수령액':'sil-su-ryeong-aek','지급일':'ji-geu-bil','체불임금':'che-bu-rim-geum','근로시간':'geul-lo-si-gan','외국인등록증':'oe-gu-gin-deung-nok-jeung','국민연금':'gung-min-nyeon-geum','장기요양보험':'jang-gi-yo-yang-bo-heom','고용보험':'go-yong-bo-heom','소득세':'so-deuk-se','지방소득세':'ji-bang-so-deuk-se','기본급':'gi-bon-geup','연장근로수당':'yeon-jang-geul-lo-su-dang'});
+Object.assign(ROM,{'급행버스':'geu-paeng-beo-seu','간선버스':'gan-seon-beo-seu','지선버스':'ji-seon-beo-seu','공항리무진':'gong-hang-ri-mu-jin','렌터카':'ren-teo-ka','완전자차':'wan-jeon-ja-cha','자기부담금':'ja-gi-bu-dam-geum','반납':'ban-nap','국제운전면허증':'guk-je-un-jeon-myeon-heo-jeung','한국 운전면허증':'han-guk un-jeon-myeon-heo-jeung','해외 운전면허증':'hae-oe un-jeon-myeon-heo-jeung','항공':'hang-gong','여객선':'yeo-gaek-seon','버스':'beo-seu','택시':'taek-si','카카오 T':'ka-ka-o ti','근로계약서':'geul-lo-gye-yak-seo','임금':'im-geum','급여':'geu-byeo','급여명세서':'geu-byeo-myeong-se-seo','공제':'gong-je','실수령액':'sil-su-ryeong-aek','지급일':'ji-geu-bil','체불임금':'che-bu-rim-geum','근로시간':'geul-lo-si-gan','외국인등록증':'oe-gu-gin-deung-nok-jeung','국민연금':'gung-min-nyeon-geum','장기요양보험':'jang-gi-yo-yang-bo-heom','고용보험':'go-yong-bo-heom','소득세':'so-deuk-se','지방소득세':'ji-bang-so-deuk-se','기본급':'gi-bon-geup','연장근로수당':'yeon-jang-geul-lo-su-dang'});
 
 /* ===== Transportation (content spec, Dec 2026) ===== */
 const TMONEY={label:'Tmoney', href:'https://www.tmoney.co.kr', official:true, org:true, note:'Official website · tmoney.co.kr ↗'};
@@ -1422,141 +1422,133 @@ const NAV_T={label:'Learn to use navigation apps', to:'transportation.directions
 const PROB={label:'Something went wrong?', to:'transportation.problems'};
 
 /* simple illustrations: no decoration, each shows one thing to look for */
-const ILLUS={
- bus:['<svg viewBox="0 0 240 150" class="notr" role="img" aria-label="Front of a bus with the route number and direction"><rect class="il-bg" width="240" height="150" rx="12"/><rect class="il-s" x="62" y="12" width="116" height="122" rx="16"/><rect class="il-dark" x="72" y="20" width="96" height="24" rx="4"/><text x="80" y="37" class="il-led" font-size="14" font-weight="800">201</text><text x="111" y="37" class="il-led" font-size="11" font-weight="600">시청 방면</text><rect class="il-w" x="72" y="52" width="96" height="42" rx="6" opacity=".9"/><rect class="il-w" x="74" y="106" width="16" height="8" rx="3"/><rect class="il-w" x="150" y="106" width="16" height="8" rx="3"/><rect class="il-ink" x="76" y="134" width="18" height="9" rx="2"/><rect class="il-ink" x="146" y="134" width="18" height="9" rx="2"/><circle class="il-n" cx="56" cy="32" r="11"/><text x="56" y="36.5" text-anchor="middle" class="il-wt" font-size="12" font-weight="800">1</text><circle class="il-n" cx="190" cy="32" r="11"/><text x="190" y="36.5" text-anchor="middle" class="il-wt" font-size="12" font-weight="800">2</text></svg>',
-   '<b>1</b> The bus number. <b>2</b> The direction it is going: <span class="ko">방면</span> means “towards”. The same number can run in both directions.'],
- stop:['<svg viewBox="0 0 240 150" class="notr" role="img" aria-label="A bus stop with a sign and an arrival screen"><rect class="il-bg" width="240" height="150" rx="12"/><path class="il-gr" d="M16 136h208"/><rect class="il-ink" x="45" y="40" width="5" height="96" rx="2"/><circle class="il-s" cx="47.5" cy="38" r="22"/><text x="47.5" y="43" text-anchor="middle" class="il-wt" font-size="13" font-weight="800">BUS</text><rect class="il-s" x="96" y="30" width="128" height="10" rx="4"/><rect class="il-m" x="102" y="40" width="4" height="96"/><rect class="il-m" x="214" y="40" width="4" height="96"/><rect class="il-dark" x="114" y="52" width="92" height="44" rx="5"/><text x="122" y="70" class="il-led" font-size="12" font-weight="700">201</text><text x="196" y="70" text-anchor="end" class="il-led" font-size="12" font-weight="700">3분</text><text x="122" y="88" class="il-led" font-size="12" font-weight="700">365</text><text x="196" y="88" text-anchor="end" class="il-led" font-size="12" font-weight="700">12분</text><rect class="il-s2" x="118" y="112" width="84" height="7" rx="3"/></svg>',
-   'Stops show the stop name (<span class="ko">정류장</span>) and the buses that stop there. Many screens show live arrival times: <span class="ko">3분</span> means 3 minutes.'],
- reader:['<svg viewBox="0 0 240 150" class="notr" role="img" aria-label="A card held flat against a card reader"><rect class="il-bg" width="240" height="150" rx="12"/><rect class="il-m" x="112" y="90" width="12" height="52" rx="3"/><rect class="il-ink" x="82" y="30" width="72" height="64" rx="10"/><rect class="il-s" x="92" y="40" width="52" height="18" rx="3"/><text x="118" y="53" text-anchor="middle" class="il-wt" font-size="10" font-weight="700">₩ OK</text><circle class="il-s2" cx="118" cy="76" r="9"/><g transform="rotate(-12 186 64)"><rect class="il-n" x="152" y="46" width="66" height="42" rx="6"/><rect class="il-w" x="160" y="54" width="16" height="11" rx="2" opacity=".85"/></g><path class="il-ln" d="M62 50a26 26 0 0 0 0 36M52 42a38 38 0 0 0 0 52"/></svg>',
-   'Hold the card flat on the reader and wait for the beep or the on-screen message before you move.'],
- button:['<svg viewBox="0 0 240 150" class="notr" role="img" aria-label="A red stop button on a pole inside a bus"><rect class="il-bg" width="240" height="150" rx="12"/><rect class="il-n" x="112" y="0" width="16" height="150" rx="4" opacity=".75"/><rect class="il-ink" x="94" y="52" width="52" height="46" rx="10"/><circle class="il-r" cx="120" cy="75" r="17"/><text x="120" y="79" text-anchor="middle" class="il-wt" font-size="10" font-weight="800">STOP</text><text x="120" y="118" text-anchor="middle" class="il-ink" font-size="14" font-weight="700">하차</text></svg>',
-   'Press the stop button (<span class="ko">하차</span>, “get off”) before your stop so the driver knows to stop.'],
-};
+const ILLUS={};
 
+const KAKAOT={label:'Kakao T — taxi app', href:'https://www.kakaomobility.com', official:true, org:true, note:'Official website · kakaomobility.com ↗'};
+const SAFEDRIVING={label:'Driver’s licences for foreigners (Korea Road Traffic Authority)', href:'https://www.safedriving.or.kr', official:true};
+const FERRY={label:'Ferry tickets (가보고싶은섬)', href:'https://island.haewoon.co.kr', official:true, org:true, note:'Official booking site · island.haewoon.co.kr ↗'};
+const CJUAIR={label:'Jeju International Airport', href:'https://www.airport.co.kr/jeju/', official:true, org:true, note:'Official website · airport.co.kr/jeju ↗'};
+const C120={call:'120', label:'Jeju 120 call centre — bus and city services'};
 Object.assign(P,{
-transportation:{type:'hub', cat:'transportation', title:'Transportation', kicker:'Choose your situation', h1:'Transportation', numbered:true,
-  lede:'Learn how to use public transportation in Korea, pay for your journey, and find your way around.',
-  sechead:'What do you need help with?',
-  items:['transportation.understand','transportation.card','transportation.jeju-bus','transportation.subway','transportation.intercity','transportation.taxi','transportation.directions','transportation.problems']},
+transportation:{type:'hub', cat:'transportation', title:'Transportation', kicker:'Transportation',
+  h1:'What do you need help with?', lede:'Getting around Jeju mostly means buses, taxis or a car. Pick the question closest to your situation.',
+  items:['transportation.understand','transportation.jeju-bus','transportation.card','transportation.taxi','transportation.rental-car','transportation.directions','transportation.intercity','transportation.problems']},
 
-'transportation.understand':{type:'guide', cat:'transportation', title:'How does public transportation work in Korea?', sub:'Understand the different types of transportation and how to pay.',
-  lede:'Understand the different ways to travel and how to pay.',
+'transportation.understand':{type:'guide', cat:'transportation', title:'How do people get around in Jeju?', sub:'Buses, taxis and cars — what each is good for and how to pay.',
+  lede:'Jeju has no subway or trains. Most people use buses, taxis or a car.',
   blocks:[
-    {at:'top', label:'Types of transportation', html:()=>rtableInner({head:['Transportation','What is it?','How do I pay?'], rows:[
-      [{en:'City bus',ko:'시내버스'},'Buses that travel within a city or region','Transportation card. Other accepted methods vary by region.'],
-      [{en:'Subway',ko:'지하철'},'Urban rail in major cities','Transportation card or a single-journey ticket'],
-      [{en:'Intercity bus',ko:'시외버스'},'Buses connecting cities and towns','A ticket or another accepted payment method'],
-      [{en:'Express bus',ko:'고속버스'},'Longer-distance bus travel','Usually a ticket bought before boarding'],
-      [{en:'Train',ko:'기차'},'KTX, ITX and other passenger trains','A train ticket'],
-      [{en:'Taxi',ko:'택시'},'Takes you directly to your destination','Card, cash, or a supported app']]})
-      +`<div class="callout">${I.info}<div><b>Transportation in Jeju</b><p>Jeju Island does not have a subway or passenger railway. Buses and taxis are the main public transportation options.</p><p><a href="#transportation.jeju-bus" style="color:var(--sea);font-weight:700">How do I use buses in Jeju? →</a></p></div></div>`},
-    {at:'top', label:'How do I pay?', html:()=>`<div class="minicards paygrid">${[['Transportation card','교통카드','A prepaid card used to pay for many buses and subways.'],['Bank card','체크카드 / 신용카드','Some Korean bank cards can pay for transport, but not every card does.'],['Single-journey ticket','1회용 교통카드','A ticket for one subway journey, sold in some subway systems.'],['Reserved ticket','승차권','Used for trains and many long-distance buses.']].map(c=>`<div class="mini"><b>${c[0]}</b><span class="ko">${c[1]}${c[1].split(' / ').map(k=>rom(k)).join('')}</span><p>${c[2]}</p></div>`).join('')}</div>
-      <div class="callout warn">${I.warn}<div><b>A transportation card is not a train ticket.</b><p>A standard transportation card does not replace a reserved KTX or long-distance train ticket.</p></div></div>`}],
-  where:[{label:'Get a transportation card', to:'transportation.card', primary:true},{label:'Use buses in Jeju', to:'transportation.jeju-bus'},{label:'Use the subway', to:'transportation.subway'},{label:'Travel between cities', to:'transportation.intercity'}],
-  tips:[{w:1,t:'Check which payment methods are accepted before you travel.'},{t:'Fares and transfer rules can differ between regions.'},{t:'Some special transportation passes only work in certain areas.'},{t:'Check current fares and schedules with official sources.'}]},
+    {at:'top', label:'Ways to get around Jeju', html:()=>rtableInner({head:['Transportation','Good for','How do I pay?'], rows:[
+      [{en:'Bus',ko:'버스'},'Everyday trips in Jeju City, Seogwipo and most towns. Cheap, but rural buses can be far apart.','Transportation card or a card with a transit function. No cash.'],
+      [{en:'Express bus',ko:'급행버스'},'Faster trips across the island, such as Jeju City to Seogwipo.','Transportation card or a card with a transit function. No cash.'],
+      [{en:'Taxi',ko:'택시'},'Door-to-door trips, late nights and places buses don’t reach well.','Card, cash or a taxi app'],
+      [{en:'Rental car',ko:'렌터카'},'Exploring the island, rural areas and trips with luggage or children.','Rental fee, insurance and fuel or charging'],
+      [{en:'Flight or ferry',ko:'항공 / 여객선'},'Travelling between Jeju and the mainland.','A ticket booked in advance']]})
+      +`<div class="callout">${I.info}<div><b>Living outside Jeju City or Seogwipo?</b><p>Buses can run every 30 minutes or less often in rural areas, and taxis rarely pass by. Many residents book taxis by app or use a car.</p></div></div>`}],
+  where:[{label:'Use buses in Jeju', to:'transportation.jeju-bus', primary:true},{label:'Get or book a taxi', to:'transportation.taxi'},{label:'Rent a car', to:'transportation.rental-car'},{label:'Travel to the mainland', to:'transportation.intercity'}],
+  tips:[{w:1,t:'Jeju buses do not accept cash.',d:'Get a transportation card before your first trip.',to:'transportation.card'},{t:'Check the last bus before you travel, especially to rural areas.'},{t:'Check current fares and timetables on the Jeju Bus Information System.'}]},
 
 'transportation.card':{type:'guide', cat:'transportation', title:'How do I get and use a transportation card?', sub:'Learn where to buy a card, add money, and check your balance.',
-  lede:'Buy a card, add money, and use it to pay for buses and subways.',
+  lede:'You need a transportation card or a card with a transit function to ride Jeju buses.',
   steps:[
-    {t:'Buy a transportation card', d:'Go to a convenience store such as CU, GS25 or 7-Eleven and ask for a transportation card (교통카드). Widely used prepaid cards include:',
+    {t:'Buy a transportation card', d:'Go to a convenience store such as CU, GS25 or 7-Eleven and ask for a transportation card (교통카드). These cards work on Jeju buses and across Korea:',
       cards:[['Tmoney','티머니','A widely used prepaid transportation card.'],['EZL','이즐','A widely used prepaid transportation card, formerly called Cashbee.']],
       phrases:[['교통카드 하나 주세요.','I’d like one transportation card, please.']]},
-    {t:'Add money to your card', d:'Ask the convenience store staff to add money (charge, 충전), or use a compatible recharge machine. Accepted payment methods for adding money vary. Some places only take cash.',
+    {t:'Add money to your card', d:'Ask the convenience store staff to add money (charge, 충전). Accepted payment methods for adding money vary. Some places only take cash.',
       phrases:[['교통카드에 만 원 충전해 주세요.','Please add 10,000 won to my transportation card.']]},
-    {t:'Tap your card when you get on', d:'Hold the card flat against the card reader. Wait for the beep or message before you move.', illus:'reader'},
-    {t:'Tap again when you get off', d:'Tap your card when you get off the bus or go through the subway exit gate. This can affect your fare and whether you get a transfer discount.'},
-    {t:'Check your balance', d:'You can check how much money is left using:', checks:['The card reader when you tap','A compatible recharge machine','An authorised service point, such as a convenience store']}],
-  needs:['Money for the card itself','Money for the first balance on the card','A nearby convenience store or compatible recharge machine'],
+    {t:'Or use a bank card with a transit function', d:'Many Korean credit and check cards can pay bus fares directly (후불교통). Ask your bank whether your card has this function.'},
+    {t:'Tap your card when you get on', d:'Hold the card flat against the reader next to the driver. Wait for the beep or message before you move.'},
+    {t:'Tap again when you get off', d:'Use the reader by the back door. This is how you get transfer discounts, and on express buses it can affect your fare.'},
+    {t:'Check your balance', d:'You can check how much money is left using:', checks:['The card reader when you tap','A convenience store that sells the card','The card company’s app or website']}],
+  needs:['Money for the card itself','Money for the first balance on the card','A nearby convenience store'],
   needsLead:'Buying the card and adding money to it are separate costs. <span>The card price does not include any balance.</span>',
   where:[{...TMONEY,primary:true},EZL],
   whereNote:'Card prices, recharge methods and refund rules are set by each card company. Check their official websites for current details.',
-  tips:[{w:1,t:'Keep enough balance for your journey.',d:'Jeju city buses do not accept cash, so you can’t pay the difference in coins.'},{t:'Check the current refund rules before adding a large amount of money.'},{t:'Not every regional transportation pass works nationwide.'},{t:'Keep your card somewhere safe.',to:'transportation.problems.lost-card'}],
-  blocks:[{at:'end', label:'First journey checklist', prog:6, html:(r)=>jlist(r,['Buy a transportation card','Add money','Find my route','Check the correct direction','Tap when getting on','Tap when getting off'])}]},
+  tips:[{w:1,t:'Keep enough balance for your journey.',d:'Jeju buses do not accept cash, so you can’t pay the difference in coins.'},{t:'Register your card’s age group to get youth or child fares.',d:'Without registering, the adult fare is charged.'},{t:'Check the current refund rules before adding a large amount of money.'},{t:'Keep your card somewhere safe.',to:'transportation.problems.lost-card'}],
+  blocks:[{at:'end', label:'First journey checklist', prog:5, html:(r)=>jlist(r,['Buy a transportation card','Add money','Find my bus route','Check the correct direction','Tap when getting on and off'])}]},
 
 'transportation.jeju-bus':{type:'guide', cat:'transportation', title:'How do I use buses in Jeju?', sub:'Find bus routes, understand bus stops, and pay for your journey.',
   lede:'Find the correct bus, pay your fare, and get off at your destination.',
+  blocks:[{at:'top', label:'Types of buses in Jeju', html:()=>`<div class="minicards">${[['Express bus','급행버스','Red buses with numbers starting with 1. Fewer stops, higher fare.'],['Trunk bus','간선버스','Blue buses on main roads between towns and city centres.'],['Branch bus','지선버스','Green buses on local roads within towns and villages.'],['Airport limousine','공항리무진','Buses between Jeju Airport, Jungmun and Seogwipo.']].map(c=>`<div class="mini"><b>${c[0]}</b><span class="ko">${c[1]}${rom(c[1])}</span><p>${c[2]}</p></div>`).join('')}</div><p class="small">Fares depend on the type of bus and, on express buses, the distance. Check current fares on the Jeju Bus Information System.</p>`}],
   steps:[
     {t:'Find your destination', d:'Use a navigation app or the Jeju Bus Information System to find which bus to take.', link:NAV_T},
-    {t:'Check the bus number and direction', d:'The same bus number can go in two directions. Check both before you get on.', illus:'bus'},
-    {t:'Wait at the correct bus stop', d:'Make sure you are on the side of the road for your direction.', illus:'stop'},
-    {t:'Get on and tap your transportation card', d:'Tap on the reader next to the driver. Jeju city buses do not take cash.', illus:'reader'},
+    {t:'Check the bus number and direction', d:'The same bus number can go in two directions. The sign on the front shows the number and where it is going (방면 means “towards”).'},
+    {t:'Wait at the correct bus stop', d:'Make sure you are on the side of the road for your direction. Screens at many stops show live arrival times (3분 means 3 minutes).'},
+    {t:'Get on and tap your transportation card', d:'Tap on the reader next to the driver. Jeju buses do not take cash.'},
     {t:'Watch or listen for your stop', d:'The next stop is usually shown on a screen and announced. Follow along in your navigation app if you can.'},
-    {t:'Press the stop button before your stop', illus:'button'},
-    {t:'Tap your card again when you get off', d:'This can affect your fare and any transfer discount.'}],
+    {t:'Press the stop button before your stop', d:'Press the button (하차, “get off”) so the driver knows to stop.'},
+    {t:'Tap your card again when you get off', d:'If you change buses within 40 minutes, you can get a transfer discount.'}],
   needs:['Transportation card with enough balance','Bus route number','Destination or bus stop name','Navigation app, if you have one'],
   where:[{...JEJUBIS,label:'Check Jeju bus routes',primary:true},NAV_T],
   phrases:[['이 버스가 제주시청에 가나요?','Does this bus go to Jeju City Hall?'],['이 정류장에서 내려야 하나요?','Should I get off at this stop?']],
   phrasesNote:'Replace 제주시청 (Jeju City Hall) with your own destination, or show it on your phone.',
-  words:[['환승','Transfer','Changing from one bus to another. A transfer discount may apply under current Jeju rules if you tap your card each time.'],['막차','Last bus','The last scheduled bus of the day.'],['정류장','Bus stop','Where passengers wait for a bus.']],
-  tips:[{w:1,t:'Check the last bus time before you travel.',d:'This matters most when you travel to rural areas of Jeju, where buses can be far apart.'},{w:1,t:'Jeju city buses do not accept cash.',d:'Since 1 October 2024 you need a transportation card or another accepted method, such as the QR code on the bus.'},{t:'Tap your card when you get off.',d:'If you don’t, you may not get a transfer discount.'}]},
+  words:[['환승','Transfer','Changing from one bus to another. Tap off and on again within 40 minutes to get a discount.'],['막차','Last bus','The last scheduled bus of the day.'],['정류장','Bus stop','Where passengers wait for a bus.']],
+  tips:[{w:1,t:'Check the last bus time before you travel.',d:'This matters most when you travel to rural areas of Jeju, where buses can be far apart.'},{w:1,t:'Jeju buses do not accept cash.',d:'Since 1 October 2024 you need a transportation card or a card with a transit function.'},{t:'Tap your card when you get off.',d:'If you don’t, you may not get a transfer discount.'}]},
 
-'transportation.subway':{type:'guide', cat:'transportation', title:'How do I use the subway?', h1:'How do I use the subway in Korea?', sub:'Learn how to find subway lines, enter stations, transfer, and exit.',
-  lede:'Find your line, enter the station, transfer, and reach your destination.',
+'transportation.taxi':{type:'guide', cat:'transportation', title:'How do I get or book a taxi in Jeju?', sub:'Find a taxi, book one by app or phone, and pay for your trip.',
+  lede:'In the city you can usually find a taxi on the street. In rural areas, book one in advance.',
   steps:[
-    {t:'Find your destination station', d:'Use a navigation app to find the subway station nearest to where you are going.', link:NAV_T},
-    {t:'Check the line', d:'Subway lines are shown by number, name and colour.'},
-    {t:'Find the correct direction', d:'Check the platform signs. Direction is shown by the name of the last station on the line.'},
-    {t:'Go in through the ticket gate', d:'Tap your transportation card, or use an accepted ticket.'},
-    {t:'Get on the train', d:'Check the direction again and listen for station announcements.'},
-    {t:'Change lines if you need to', d:'Follow the transfer signs:', cards:[['Transfer','환승','Signs in the colour of the line you are changing to.']]},
-    {t:'Go out through the ticket gate', d:'Tap your transportation card again when you leave.'},
-    {t:'Find the correct exit', d:'Subway exits are numbered (출구). Use the exit number your navigation app shows.'}],
-  blocks:[{at:'steps', label:'What if I don’t have a transportation card?', html:()=>`<p class="blocklead">Some subway systems sell single-journey tickets (<span class="ko">1회용 교통카드</span>) at ticket machines in the station. They usually cost more than paying with a transportation card.</p>
-      <h3 style="margin:0 0 10px">In Seoul</h3>${chainHTML(['Find a ticket machine','Choose English, then your destination','Pay the fare plus a ₩500 deposit','Tap the ticket at the gates','Return it to the deposit refund machine'])}
-      <div class="callout">${I.info}<div><b>Get your ₩500 back</b><p>The deposit is returned when you put the ticket into a deposit refund machine (<span class="ko">보증금 환급기</span>) at your destination. Fares change, so check the current fare on the machine.</p></div></div>
-      <p class="small">Other cities may use different tickets or tokens. Check with the subway operator in that city.</p>`}],
-  needs:['Transportation card or an accepted single-journey ticket','Destination station','Subway line and transfer information'],
-  where:[{...SEOULMETRO,primary:true},TOPIS,NAV_T],
-  whereNote:'Seoul Metro customer centre: 1577-1234.',
-  words:[['지하철','Subway',''],['노선','Line / route',''],['환승','Transfer',''],['승강장','Platform',''],['출구','Exit',''],['막차','Last train','']],
-  tips:[{w:1,t:'Check the train direction before you get on.'},{t:'Follow transfer signs when changing lines.'},{w:1,t:'Check the last train time.',d:'Last trains are usually around midnight, but it differs by line and city.'},{t:'Use the correct numbered exit.',d:'The wrong exit can leave you on the wrong side of a big road.'}]},
-
-'transportation.intercity':{type:'guide', cat:'transportation', title:'How do I travel between cities?', h1:'How do I travel between cities in Korea?', sub:'Understand trains, express buses, and intercity buses.',
-  lede:'Learn how to use trains, express buses and intercity buses.',
-  blocks:[
-    {at:'top', label:'Choose your transportation', html:()=>`<div class="minicards">${[['Train','기차','Travel between cities on KTX, ITX or other train services.'],['Express bus','고속버스','Travel longer distances from express bus terminals.'],['Intercity bus','시외버스','Travel between cities and towns on intercity bus services.']].map(c=>`<div class="mini"><b>${c[0]}</b><span class="ko">${c[1]}${rom(c[1])}</span><p>${c[2]}</p></div>`).join('')}</div>`},
-    {at:'steps', label:'Where do I board?', html:()=>rtableInner({head:['Type','Where to board','Ticket'], rows:[[{en:'Train',ko:'기차'},'Railway station','Train ticket'],[{en:'Express bus',ko:'고속버스'},'Express bus terminal','Bus ticket'],[{en:'Intercity bus',ko:'시외버스'},'Intercity bus terminal','Bus ticket']]})
-      +`<div class="callout">${I.info}<div><b>Travelling from Jeju?</b><p>To get from Jeju Island to mainland Korea you generally need a flight or a ferry first. After that you can use mainland trains and buses.</p></div></div>`}],
-  steps:[
-    {t:'Choose your destination'},
-    {t:'Find the right station or terminal', d:'Some cities have more than one bus terminal or railway station.'},
-    {t:'Check the departure time'},
-    {t:'Buy a ticket using an accepted method', d:'Online, in the app, or at the station or terminal.'},
-    {t:'Check the departure platform or boarding area'},
-    {t:'Arrive before departure'},
-    {t:'Get on the correct service', d:'Check the train or bus number and your seat on the ticket.'}],
-  where:[{...KORAIL,primary:true},KOBUS,TXBUS],
-  whereNote:'Phone booking help, in Korean: Korail 1544-7788 · Express buses 1644-9030 · Intercity buses 1644-3070.',
-  tips:[{w:1,t:'Check whether you need a reservation.',d:'Popular trains and buses can sell out, especially at weekends and holidays.'},{t:'Confirm which terminal you leave from.'},{t:'Keep your ticket where you can reach it.',d:'Staff may ask to see it.'},{t:'Check the cancellation and refund rules.',d:'Fees can be higher close to departure.'}]},
-
-'transportation.taxi':{type:'guide', cat:'transportation', title:'How do I use taxis?', h1:'How do I use taxis in Korea?', sub:'Learn how to find a taxi, check fares, and communicate your destination.',
-  lede:'Find a taxi, communicate your destination, and pay for your journey.',
-  steps:[
-    {t:'Find a taxi', d:'Use a taxi stand where there is one, or book through a supported taxi app.'},
-    {t:'Check the destination before you start', d:'Show the address in Korean if you need to.', phrases:[['이 주소로 가 주세요.','Please take me to this address.','Show this to the driver']]},
-    {t:'Check the meter or the app fare', d:'Make sure the meter is running, or check the fare shown in the app.'},
-    {t:'Pay with an accepted method', phrases:[['카드로 결제할 수 있나요?','Can I pay by card?','Show this to the driver']]},
-    {t:'Check for your belongings before you get out', d:'Keep your receipt or app trip record in case you leave something behind.', link:{label:'I left something in a taxi',to:'transportation.problems.left-item'}}],
-  needs:['Destination address, ideally in Korean','Payment method','Navigation or taxi app, if you have one'],
-  blocks:[{at:'needs', label:'Taxi apps', html:()=>`<div class="minicards">${[['Kakao T','카카오 T','Book a licensed taxi anywhere in Korea, including Jeju. Shows the driver’s name and plate number. Needs a Kakao account.'],['k.ride','','Kakao’s taxi app for foreign visitors. No KakaoTalk sign-up needed. In English, Japanese and Chinese.']].map(c=>`<div class="mini"><b>${c[0]}</b>${c[1]?`<span class="ko">${c[1]}</span>`:''}<p>${c[2]}</p></div>`).join('')}</div><p class="small">Available languages and payment options can change. Check in the app store before you rely on an app.</p>`}],
-  where:[{...KTO_TAXI,primary:true},NAV_T],
+    {t:'Find a taxi in the city', d:'In Jeju City and central Seogwipo you can wave a taxi down or go to a taxi stand, such as at Jeju Airport, the bus terminals or Jeju Port.'},
+    {t:'Book a taxi with an app', d:'This is the easiest way outside the city centre.', cards:[['Kakao T','카카오 T','Book a licensed taxi anywhere in Jeju. Shows the driver, car and plate number. Needs a Kakao account.'],['k.ride','','Kakao’s taxi app for foreign phone numbers. No KakaoTalk sign-up needed. In English, Japanese and Chinese.']]},
+    {t:'Or ask someone to call a taxi for you', d:'Your accommodation, workplace or a shop can call a local call taxi.', phrases:[['택시 한 대 불러 주세요.','Could you call a taxi for me, please?']]},
+    {t:'Show your destination in Korean', phrases:[['이 주소로 가 주세요.','Please take me to this address.','Show this to the driver']]},
+    {t:'Check the meter or the app fare', d:'Make sure the meter is running, or check the fare shown in the app. Late-night trips cost more.'},
+    {t:'Pay with an accepted method', d:'Most Jeju taxis take cards. Keep your receipt or app trip record.', phrases:[['카드로 결제할 수 있나요?','Can I pay by card?','Show this to the driver']]},
+    {t:'Check for your belongings before you get out', link:{label:'I left something in a taxi',to:'transportation.problems.left-item'}}],
+  needs:['Destination address, ideally in Korean','Payment method','Taxi app, if you have one'],
+  where:[{...KTO_TAXI,primary:true},KAKAOT,NAV_T],
   phrases:[['여기서 내려 주세요.','Please let me off here.','Show this to the driver']],
-  tips:[{t:'Fares can differ by region, time of day and type of taxi.'},{w:1,t:'Confirm any extra charges before you start.',d:'For example, tolls or a late-night surcharge.'},{t:'Keep your trip details.',d:'A receipt or app record helps if you need to report a lost item.',to:'transportation.problems.left-item'}]},
+  tips:[{w:1,t:'Going somewhere rural? Plan your return trip.',d:'Taxis can be hard to find in the countryside. Book your return before you go, or ask the driver if you can call them.'},{t:'Some drivers offer day hire for sightseeing.',d:'Ask about a taxi tour (택시 투어) and agree on the price before you start.'},{t:'Keep your trip details.',d:'A receipt or app record helps if you need to report a lost item.',to:'transportation.problems.left-item'}]},
 
-'transportation.directions':{type:'guide', cat:'transportation', title:'How do I find directions in Korea?', sub:'Use navigation apps to plan your journey.',
-  lede:'Use navigation apps to find routes, travel times and transportation options.',
+'transportation.rental-car':{type:'guide', cat:'transportation', title:'How do I rent a car in Jeju?', sub:'Check your licence, book a car, pick it up and return it.',
+  lede:'A rental car is the easiest way to reach rural Jeju. Check your licence first.',
+  blocks:[{at:'top', label:'Can I drive with my licence?', html:()=>rtableInner({head:['Your licence','Can I drive in Korea?'], rows:[
+      [{en:'International Driving Permit',ko:'국제운전면허증'},'Yes, for up to 1 year from the date you entered Korea. Bring your home licence too.'],
+      [{en:'Korean driver’s licence',ko:'한국 운전면허증'},'Yes'],
+      [{en:'Home country licence only',ko:'해외 운전면허증'},'Usually not. You need an International Driving Permit or a Korean licence.']]})
+      +`<div class="callout warn">${I.warn}<div><b>Living in Jeju for more than a year?</b><p>An International Driving Permit stops being valid in Korea 1 year after your entry date. To keep driving, exchange your licence for a Korean one at a driver’s licence test centre (운전면허시험장).</p></div></div>`}],
   steps:[
-    {t:'Open a navigation app', cards:[['Naver Map','네이버 지도','Route planning, bus information, walking directions and place searches.'],['KakaoMap','카카오맵','Maps, public transportation information and navigation.']]},
+    {t:'Check what the rental company needs', d:'Companies set their own rules for age and driving experience. Check before you book.', checks:['Your licence (and your home licence with an International Driving Permit)','Passport or residence card','A credit card in the driver’s name']},
+    {t:'Book in advance', d:'Compare prices on the rental company’s website or a booking app. Cars can sell out in holidays and summer.'},
+    {t:'Choose your insurance', d:'Basic insurance does not always cover damage to the rental car. Ask about full cover (완전자차) and how much you would still have to pay (자기부담금).'},
+    {t:'Pick up the car', d:'At Jeju Airport, most companies pick you up by shuttle from the rental car area (렌터카하우스) outside arrivals. Check your booking for the exact zone.'},
+    {t:'Check the car before you drive', d:'Take photos or a video of any scratches and the fuel or battery level, together with staff.'},
+    {t:'Drive carefully', d:'Speed cameras are common in Jeju. Use the car’s navigation or a Korean map app.', link:NAV_T},
+    {t:'Return the car', d:'Refuel or charge it as agreed, return it on time, and check for your belongings.'}],
+  needs:['Driver’s licence','Passport or residence card','Credit card in the driver’s name','Booking confirmation'],
+  where:[{...SAFEDRIVING,primary:true},NAVERMAP,KAKAOMAP],
+  whereNote:'In an accident, call the rental company and their insurance first. If someone is hurt, call 119. For police, call 112.',
+  words:[['렌터카','Rental car',''],['완전자차','Full damage cover','Insurance that covers most damage to the rental car.'],['자기부담금','Excess','The amount you still pay yourself after an accident.'],['반납','Return','Giving the car back to the company.']],
+  tips:[{w:1,t:'Never drink and drive.',d:'Korea has strict drink-driving laws and penalties.'},{t:'Many rental cars in Jeju are electric.',d:'Ask how to charge it and how much charge to return it with.'},{t:'Read what the insurance doesn’t cover.',d:'Tyres, wheels and key loss are often excluded.'}]},
+
+'transportation.directions':{type:'guide', cat:'transportation', title:'How do I find directions in Jeju?', sub:'Use navigation apps to plan your journey.',
+  lede:'Use Korean navigation apps to find bus routes, travel times and driving directions.',
+  steps:[
+    {t:'Open a Korean navigation app', d:'Google Maps does not give full directions in Korea.', cards:[['Naver Map','네이버 지도','Bus routes, live arrival times, walking and driving directions.'],['KakaoMap','카카오맵','Maps, bus information and navigation.']]},
     {t:'Search for your destination', d:'Try the Korean name or address if the English name doesn’t work.'},
-    {t:'Choose how you want to travel', d:'Public transportation, walking, or another travel mode.'},
+    {t:'Choose how you want to travel', d:'Bus, walking, taxi or car.'},
     {t:'Compare the available routes', d:'Look at total time, number of transfers and walking distance.'},
-    {t:'Check the bus or subway number'},
+    {t:'Check the bus number and direction'},
     {t:'Follow the directions to your destination'}],
   needs:['Smartphone','Internet connection for live information','Destination name or address'],
   where:[{...NAVERMAP,primary:true},KAKAOMAP,{...JEJUBIS,label:'Jeju Bus Information System'}],
-  tips:[{t:'Some places are easier to find by their Korean name.'},{w:1,t:'Check that the route is going in the correct direction.'},{t:'Live arrival estimates can change.'},{t:'Save important destination information before you travel.',d:'For example, a screenshot of the address in Korean.'}]},
+  tips:[{t:'Some places are easier to find by their Korean name.'},{w:1,t:'Check that the bus is going in the correct direction.'},{t:'Live arrival estimates can change.'},{t:'Save important destination information before you travel.',d:'For example, a screenshot of the address in Korean.'}]},
 
-'transportation.problems':{type:'hub', cat:'transportation', title:'Something went wrong', kicker:'Transportation · Problems', numbered:true, q:'What should I do if something goes wrong?',
+'transportation.intercity':{type:'guide', cat:'transportation', title:'How do I travel between Jeju and the mainland?', sub:'Flights, ferries, and onward trains and buses.',
+  lede:'To leave the island you need a flight or a ferry. After that you can use mainland trains and buses.',
+  blocks:[
+    {at:'top', label:'Choose your transportation', html:()=>`<div class="minicards">${[['Flight','항공','The fastest way. Many daily flights from Jeju International Airport to Seoul (Gimpo), Busan and other cities.'],['Ferry','여객선','Ferries from Jeju Port to mainland ports such as Mokpo, Wando, Yeosu and Busan. Many can also carry your car.']].map(c=>`<div class="mini"><b>${c[0]}</b><span class="ko">${c[1]}${rom(c[1])}</span><p>${c[2]}</p></div>`).join('')}</div>`},
+    {at:'steps', label:'On the mainland', html:()=>`<p class="blocklead">From the mainland airport or port, you can continue by train, express bus or intercity bus. Big cities such as Seoul and Busan also have subways.</p>`+rtableInner({head:['Type','Where to board','Ticket'], rows:[[{en:'Train',ko:'기차'},'Railway station','Train ticket'],[{en:'Express bus',ko:'고속버스'},'Express bus terminal','Bus ticket'],[{en:'Intercity bus',ko:'시외버스'},'Intercity bus terminal','Bus ticket']]})}],
+  steps:[
+    {t:'Choose a flight or a ferry', d:'Flights are quicker. Ferries take several hours but let you bring a car.'},
+    {t:'Book your ticket', d:'Book flights with the airline. Book ferries online or at the ferry terminal.'},
+    {t:'Bring your ID', d:'Domestic flights and ferries check ID. Bring your passport or residence card.'},
+    {t:'Arrive early', d:'Give yourself time for check-in and security, especially at busy times.'},
+    {t:'Continue your journey on the mainland', d:'Use a navigation app to find trains, buses or subways from the airport or port.', link:NAV_T}],
+  where:[{...CJUAIR,primary:true},FERRY,KORAIL,KOBUS],
+  whereNote:'Phone booking help, in Korean: Korail 1544-7788 · Express buses 1644-9030.',
+  tips:[{w:1,t:'Ferries can be cancelled in bad weather.',d:'Check the sailing status on the day you travel.'},{w:1,t:'Book early around public holidays.',d:'Flights and ferries sell out around Seollal, Chuseok and summer.'},{t:'Check the cancellation and refund rules.',d:'Fees can be higher close to departure.'}]},
+
+'transportation.problems':{type:'hub', cat:'transportation', title:'Something went wrong', kicker:'Transportation · Problems', q:'What should I do if something goes wrong?',
   sub:'Get help with lost cards, missed stops, insufficient balance, or lost belongings.', h1:'What should I do if something goes wrong?',
   lede:'Choose the situation that sounds most like your problem.',
   items:['transportation.problems.lost-card','transportation.problems.low-balance','transportation.problems.missed-stop','transportation.problems.left-item','transportation.problems.where-am-i']},
@@ -1564,8 +1556,8 @@ transportation:{type:'hub', cat:'transportation', title:'Transportation', kicker
 'transportation.problems.lost-card':{type:'guide', cat:'transportation', title:'I lost my transportation card', sub:'What to check and who to contact about a lost card.',
   lede:'Whether you can get your balance back depends on the card company’s rules and whether your card was registered.',
   steps:[
-    {t:'Check where you last used it', d:'Think about the last bus, station or shop where you tapped it.'},
-    {t:'Ask staff where you think you lost it', d:'Station staff or the bus company may have it.', phrases:[['교통카드를 잃어버렸어요.','I lost my transportation card.']]},
+    {t:'Check where you last used it', d:'Think about the last bus or shop where you tapped it.'},
+    {t:'Contact the bus company', d:'If you think you lost it on a bus, call the bus company for that route or Jeju 120.', phrases:[['교통카드를 잃어버렸어요.','I lost my transportation card.']]},
     {t:'Check the card company’s official loss and refund policy', d:'Find out whether your card can be blocked, refunded or replaced.'},
     {t:'Check the police lost & found', d:'Found items are often handed to the police.', link:LOST112},
     {t:'Get a new card if you need to travel', link:{label:'How do I get and use a transportation card?',to:'transportation.card'}}],
@@ -1574,65 +1566,64 @@ transportation:{type:'hub', cat:'transportation', title:'Transportation', kicker
   tips:[{w:1,t:'The balance on an unregistered card may not be recoverable.',d:'Check the card company’s rules.'},{t:'If the card company lets you register a card, consider doing it for your next card.'}]},
 
 'transportation.problems.low-balance':{type:'guide', cat:'transportation', title:'My transportation card has insufficient balance', sub:'The reader says your balance is too low.',
-  lede:'Add money to your card, or ask staff what to do if you are already at the gate.',
+  lede:'Add money to your card before you get on. Jeju buses don’t take cash.',
   steps:[
-    {t:'Check your balance', d:'The reader or a recharge machine shows the remaining balance.'},
-    {t:'Add money', d:'At a convenience store or a compatible recharge machine.', phrases:[['교통카드에 만 원 충전해 주세요.','Please add 10,000 won to my transportation card.']]},
-    {t:'At a subway exit gate', d:'Use the fare adjustment machine (정산기) near the gates, or ask station staff.'},
-    {t:'On a bus', d:'Jeju city buses do not accept cash. Tell the driver, and use another accepted payment method if you have one.', phrases:[['잔액이 부족해요. 어떻게 해야 하나요?','My card balance is too low. What should I do?']]}],
+    {t:'Check your balance', d:'The reader or a convenience store can show the remaining balance.'},
+    {t:'Add money', d:'At a convenience store that sells transportation cards.', phrases:[['교통카드에 만 원 충전해 주세요.','Please add 10,000 won to my transportation card.']]},
+    {t:'If you are already on the bus', d:'Tell the driver, and use another accepted payment method if you have one, such as a card with a transit function.', phrases:[['잔액이 부족해요. 어떻게 해야 하나요?','My card balance is too low. What should I do?']]}],
   needs:['Your transportation card','Cash or another accepted way to add money'],
   where:[{label:'How do I get and use a transportation card?',to:'transportation.card',primary:true},TMONEY,EZL],
-  tips:[{w:1,t:'Check your balance before long trips or late at night.',d:'Recharge points may be closed.'},{t:'Some places only accept cash for adding money.'}]},
+  tips:[{w:1,t:'Check your balance before long trips or late at night.',d:'Convenience stores in rural areas may be far away or closed.'},{t:'Some places only accept cash for adding money.'}]},
 
-'transportation.problems.missed-stop':{type:'guide', cat:'transportation', title:'I missed my bus or subway stop', sub:'You went past the stop where you wanted to get off.',
+'transportation.problems.missed-stop':{type:'guide', cat:'transportation', title:'I missed my bus stop', sub:'You went past the stop where you wanted to get off.',
   lede:'Get off at the next stop, check where you are, and find a route back.',
   steps:[
-    {t:'Get off at the next stop or station', d:'Stay calm. You can usually go back the way you came.'},
-    {t:'Check the name of the stop or station', d:'Signs show it in Korean and often in English.'},
-    {t:'Find a route back in your navigation app', d:'On a bus, the stop for the opposite direction is usually across the road. In the subway, check the platform for the opposite direction.', link:NAV_T},
+    {t:'Get off at the next stop', d:'Stay calm. You can usually go back the way you came.'},
+    {t:'Check the name of the stop', d:'Signs show it in Korean and often in English.'},
+    {t:'Find a route back in your navigation app', d:'The stop for the opposite direction is usually across the road.', link:NAV_T},
     {t:'Ask for directions if you’re unsure', phrases:[['내릴 곳을 지나쳤어요. 어떻게 돌아가나요?','I missed my stop. How do I go back?']]}],
-  needs:['Name of the stop or station where you are','Your destination name or address','Navigation app, if you have one'],
+  needs:['Name of the stop where you are','Your destination name or address','Navigation app, if you have one'],
   where:[{...NAV_T,primary:true},JEJUBIS],
-  tips:[{t:'In some subway stations you must leave the gates to reach the other platform.',d:'You may be charged again if you tap out and back in.'},{w:1,t:'Check the last bus or train time if it’s late.',d:'A taxi may be the only option.',to:'transportation.taxi'}]},
+  tips:[{t:'Tap your card when you get off.',d:'You may get a transfer discount on the bus back.'},{w:1,t:'Check the last bus time if it’s late.',d:'A taxi may be the only option.',to:'transportation.taxi'}]},
 
-'transportation.problems.left-item':{type:'guide', cat:'transportation', title:'I left something on a bus, subway or taxi', sub:'You left your belongings on public transportation.',
-  lede:'Act quickly, write down your journey details, and contact the transport operator or a lost-property service.',
+'transportation.problems.left-item':{type:'guide', cat:'transportation', title:'I left something on a bus or in a taxi', sub:'You left your belongings on public transportation.',
+  lede:'Act quickly, write down your journey details, and contact the bus company, taxi or a lost-property service.',
   steps:[
-    {t:'Write down your journey details', checks:['Bus number, train line or taxi details','Time and direction of travel','Where you got on and off','What the item looks like']},
-    {t:'Contact the transport operator', d:'Subway: station staff or the operator’s lost & found. Taxi: the taxi app trip record or the number on your receipt. Bus: the bus company for that route.'},
+    {t:'Write down your journey details', checks:['Bus number or taxi details','Time and direction of travel','Where you got on and off','What the item looks like']},
+    {t:'Contact the transport operator', d:'Bus: the bus company for that route, or Jeju 120. Taxi: the taxi app trip record or the number on your receipt.'},
     {t:'Check the police lost & found', d:'Items that are not collected are often moved to the police.', link:LOST112},
     {t:'Bring identification to collect it', d:'You may need to prove the item is yours.'}],
   needs:['Journey details','Taxi receipt or app trip record, if you have one','Identification','Description of the item'],
-  where:[{...LOST112,primary:true},{tel:'1577-1234',label:'Seoul Metro customer centre'},{tel:'1544-7788',label:'Korail customer centre (trains)'}],
+  where:[{...LOST112,primary:true},C120],
   phrases:[['물건을 놓고 내렸어요. 찾을 수 있을까요?','I left something behind. Can you help me find it?']],
   tips:[{w:1,t:'Report it as soon as possible.',d:'Items are easier to find before they are moved to another office.'},{t:'Keep receipts and app trip records.',d:'They help the operator identify the vehicle.'}]},
 
 'transportation.problems.where-am-i':{type:'guide', cat:'transportation', title:'I don’t know where I am', sub:'You are lost and need to find your way.',
   lede:'Find the name of where you are, check a map, and ask for help if you need it.',
   steps:[
-    {t:'Find the name of the station or bus stop', d:'Look for signs. Station and stop names are shown on signs, often in Korean and English.'},
+    {t:'Find the name of the bus stop or a nearby place', d:'Bus stop names are shown on signs, often in Korean and English.'},
     {t:'Check a map', d:'Open a navigation app and use your current location.', link:NAV_T},
     {t:'Look for a landmark', d:'A large building, shop or school can help someone tell you where you are.'},
-    {t:'Ask for help', d:'Station staff, a bus driver or a shop worker can help. Show your destination in Korean.', phrases:[['여기가 어디예요?','Where am I?'],['이 주소로 가려면 어떻게 가요?','How do I get to this address?']]},
+    {t:'Ask for help', d:'A bus driver, shop worker or someone nearby can help. Show your destination in Korean.', phrases:[['여기가 어디예요?','Where am I?'],['이 주소로 가려면 어떻게 가요?','How do I get to this address?']]},
     {t:'Call for language help if you need it', d:'1345 can help in your language.'}],
-  needs:['Your phone, if you have one','Your destination name or address','Name of the nearest station, stop or landmark'],
+  needs:['Your phone, if you have one','Your destination name or address','Name of the nearest bus stop or landmark'],
   where:[{...NAV_T,primary:true},C1345,{call:'112',label:'Police — if you feel unsafe'}],
   tips:[{w:1,t:'If you feel unsafe, call 112.'},{t:'Save your home address in Korean on your phone.',d:'You can show it to a taxi driver or someone helping you.'}]},
 });
 
 Object.assign(SHORT,{
-'transportation.understand':'Buses and taxis in Jeju; subways in big mainland cities; trains and long-distance buses between cities. A transportation card pays for most local buses and subways.',
+'transportation.understand':'Jeju has no subway or trains. Use buses for everyday trips, taxis for door-to-door, and a car for rural areas.',
 'transportation.card':'Buy a card at a convenience store, add money, and tap it when you get on and off.',
 'transportation.jeju-bus':'Check the number and direction, tap your card on and off, and press the stop button. Jeju buses don’t take cash.',
-'transportation.subway':'Find the line and direction, tap in, follow 환승 signs to change, tap out, and use the right numbered exit.',
-'transportation.intercity':'Pick train, express bus or intercity bus, buy a ticket, and confirm the station or terminal.',
-'transportation.taxi':'Show the address in Korean, check the meter, pay, and keep your receipt.',
+'transportation.taxi':'Wave one down in the city, book by app in rural areas, show the address in Korean, and keep your receipt.',
+'transportation.rental-car':'Check your licence, book with full cover, check the car at pickup, and return it on time.',
+'transportation.intercity':'Fly or take a ferry to the mainland, bring your ID, then continue by train or bus.',
 'transportation.directions':'Use Naver Map or KakaoMap, search in Korean if needed, and check the direction.',
 'transportation.problems.lost-card':'Ask where you last used it, check the card company’s policy, and search LOST112.',
-'transportation.problems.low-balance':'Recharge at a convenience store or machine. At a gate, use the fare adjustment machine or ask staff.',
+'transportation.problems.low-balance':'Recharge at a convenience store before you ride. Jeju buses don’t take cash.',
 'transportation.problems.missed-stop':'Get off at the next stop, check its name, and find a route back in your map app.',
-'transportation.problems.left-item':'Note the vehicle, time and route, contact the operator, then check LOST112.',
-'transportation.problems.where-am-i':'Find the station or stop name, open a map, and ask someone for help.',
+'transportation.problems.left-item':'Note the bus or taxi, time and route, contact the operator, then check LOST112.',
+'transportation.problems.where-am-i':'Find the stop name or a landmark, open a map, and ask someone for help.',
 });
 
 Object.assign(ROM,{'교통카드':'gyo-tong-ka-deu','티머니':'ti-meo-ni','이즐':'i-jeul','환승':'hwan-seung','막차':'mak-cha','정류장':'jeong-nyu-jang','지하철':'ji-ha-cheol','노선':'no-seon','승강장':'seung-gang-jang','출구':'chul-gu','시내버스':'si-nae-beo-seu','시외버스':'si-oe-beo-seu','고속버스':'go-sok-beo-seu','기차':'gi-cha','택시':'taek-si','1회용 교통카드':'il-hoe-yong gyo-tong-ka-deu','승차권':'seung-cha-gwon','체크카드':'che-keu-ka-deu','신용카드':'si-nyong-ka-deu','네이버 지도':'ne-i-beo ji-do','카카오맵':'ka-ka-o-maep','카카오 T':'ka-ka-o ti'});
@@ -2286,7 +2277,7 @@ function drawServices(){
 
 R.notfound = (r,p) => `<div class="wrap"><div class="hero" style="padding-top:56px"><div class="kicker mono">Error 404</div><h1>We can’t find that page.</h1>
   <p class="lede">The address may be wrong, or the page may have moved. Start again from one of these:</p></div>
-  <div class="situations" style="max-width:760px">${[['housing',I.house,'Housing','Finding a home, contracts, deposits and landlords'],['health',I.heart,'Healthcare','Medical care, insurance, costs and language support'],['work',I.case,'Work & admin','Wages, labour issues and paperwork'],['transportation',I.bus,'Transportation','Buses, cards, subways, taxis and directions'],['support',I.phone,'Find support','Phone numbers and offices of verified organisations']].map(([k,ic,t,d])=>`<a class="sit" href="#${k}"><span class="flag">${ic}</span><div><h3>${t}</h3><p>${d}</p></div><span class="meta">→</span></a>`).join('')}</div>
+  <div class="situations" style="max-width:760px">${[['housing',I.house,'Housing','Finding a home, contracts, deposits and landlords'],['health',I.heart,'Healthcare','Medical care, insurance, costs and language support'],['work',I.case,'Work & admin','Wages, labour issues and paperwork'],['transportation',I.bus,'Transportation','Buses, taxis, rental cars and directions'],['support',I.phone,'Find support','Phone numbers and offices of verified organisations']].map(([k,ic,t,d])=>`<a class="sit" href="#${k}"><span class="flag">${ic}</span><div><h3>${t}</h3><p>${d}</p></div><span class="meta">→</span></a>`).join('')}</div>
   <p style="margin:28px 0 40px"><a class="btn btn-primary" href="#home">Go to the home page ${I.arrow}</a></p></div>`;
 
 R.soon = (r,p) => `<div class="wrap c-${p.cat}">${hero(r,{...p,h1:p.title,lede:p.sub})}
@@ -2311,7 +2302,7 @@ const CATS=[
   ['housing','Housing','house','Finding a home, understanding your contract, or problems with a landlord.'],
   ['health','Healthcare','heart','Finding medical care, health insurance, costs and language support.'],
   ['work','Work & admin','case','Finding a job, wages, problems at work, and residence paperwork.'],
-  ['transportation','Transportation','bus','Jeju buses, transportation cards, subways, taxis and travel between cities.']];
+  ['transportation','Transportation','bus','Jeju buses, transportation cards, taxis, rental cars and travel to the mainland.']];
 const CATKEYS=CATS.map(c=>c[0]);
 const chev='<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 function buildChrome(){
