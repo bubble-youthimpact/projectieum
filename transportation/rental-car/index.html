@@ -13,7 +13,7 @@
 <meta property="og:image" content="assets/logo-mark.png">
 <title>Project IEUM</title>
 <script>try{var t=localStorage.getItem("ieum-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=m1215a"><\/script>');}}catch(e){}</script>
+<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=t1216a"><\/script>');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -2361,7 +2361,7 @@ let I_SHOW='en'; /* language currently on screen; only changes once its dictiona
 function loadLang(l){
   if(l==='en'||I18N[l]) return Promise.resolve();
   if(I18N_WAIT[l]) return I18N_WAIT[l];
-  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=m1215a'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
+  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=t1216a'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
 }
 const I_PATS=[
  [/^Call (\+?[\d\-*]+)$/, (m,t)=>t.call&&t.call.replace('{0}',m[1])],
@@ -2400,7 +2400,7 @@ function applyLang(root){
   I_ON=true;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement; if(!p||p.closest('script,style,[data-lang],.notr')) return 2; return n.nodeValue.trim()?1:2;}});
   let n; while(n=w.nextNode()) trNode(n,en);
-  root.querySelectorAll('[aria-label],[placeholder],[title],[alt]').forEach(el=>{ if(el.closest('[data-lang]')&&!el.matches('[data-lang]')) return; ['aria-label','placeholder','title','alt'].forEach(a=>{ if(el.hasAttribute(a)&&!el.matches('[data-lang]')) trAttr(el,a,en);});});
+  root.querySelectorAll('[aria-label],[placeholder],[title],[alt],[data-label]').forEach(el=>{ if(el.closest('[data-lang]')&&!el.matches('[data-lang]')) return; ['aria-label','placeholder','title','alt','data-label'].forEach(a=>{ if(el.hasAttribute(a)&&!el.matches('[data-lang]')) trAttr(el,a,en);});});
   if(!document.__ttl||document.title!==document.__ttl.out){document.__ttl={src:document.title,out:document.title};}
   const tt=en?document.__ttl.src:(trStr(document.__ttl.src)??document.__ttl.src); document.__ttl.out=tt; if(document.title!==tt) document.title=tt;
   I_ON=false; I_MO.takeRecords();
