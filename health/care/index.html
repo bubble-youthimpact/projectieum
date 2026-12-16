@@ -13,7 +13,7 @@
 <meta property="og:image" content="assets/logo-mark.png">
 <title>Project IEUM</title>
 <script>try{var t=localStorage.getItem("ieum-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=t1216a"><\/script>');}}catch(e){}</script>
+<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=t1216a"><\/script>');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -743,6 +743,259 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,.lede,.btn,.chip{overflow-wrap:break-word}
 .mm-body img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 4px 14px -6px rgb(0 0 0 / .25)}
 @media (max-width:760px){.mcard{grid-template-columns:1fr;gap:22px;padding:24px 20px}.mbook{width:88px;margin-left:6px}.mb-title{font-size:.62rem;margin-top:12px}.mb-rule{width:16px;height:3px;margin-top:6px}.mb-bars i{height:3px;width:18px}.mb-bars i:nth-child(2){width:6px}.mb-bars i:nth-child(3){width:9px}.mb-logo{width:34px;height:28px;margin-top:8px}.mb-logo img{width:27px}.mb-top{font-size:.34rem;margin-top:6px}.mb-face{padding:12px 10px 0}.mc-acts .btn{flex:1 1 100%;justify-content:center}}
 @media (max-width:640px){.mm{padding:0}.mm-panel{border-radius:0;height:100%}.mm-head{padding:10px 10px 10px 16px}.mm-head b{font-size:.92rem}.mm-body{padding:10px;gap:10px}}
+/* ---------- My IEUM: account, saved, history, reminders, reports ---------- */
+.acctbtn{text-decoration:none}
+.acctbtn.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.acctbtn .ini{font:700 .95rem var(--f-display)}
+.pgacts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.savebtn[aria-pressed="true"]{border-color:var(--sea);color:var(--sea)}
+.mdot{width:10px;height:10px;border-radius:50%;background:var(--badge,var(--sea));flex:none;display:inline-block}
+.my .myhero{padding-top:14px}
+.mytabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-top:16px}
+.mytabs::-webkit-scrollbar{display:none}
+.mytabs a{display:inline-flex;align-items:center;gap:7px;flex:none;padding:9px 14px;border-radius:10px;text-decoration:none;font:600 .9rem var(--f-body);color:var(--muted);white-space:nowrap}
+.mytabs a:hover{color:var(--ink)}
+.mytabs a[aria-current]{background:var(--solid);color:var(--sea);box-shadow:0 1px 3px rgb(2 60 110 / .15)}
+.syncline{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);margin:0 0 16px}
+.whoami .syncline{margin:2px 0 0}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--leaf);flex:none}
+.sdot.busy{background:var(--sea);animation:pulse 1s ease-in-out infinite alternate}
+.sdot.off{background:var(--tan)}
+@keyframes pulse{to{opacity:.3}}
+.nudge{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--r-sm);background:var(--sea-soft);border:1px solid var(--line);margin-bottom:18px;color:var(--sea)}
+.nudge p{margin:0;flex:1;color:var(--ink);font-size:.92rem}
+.nudge p span{color:var(--muted)}
+.nudge .btn{flex:none;padding:8px 14px;font-size:.88rem}
+@media (max-width:560px){.nudge{flex-wrap:wrap}.nudge .btn{width:100%;justify-content:center}}
+.mylist{list-style:none;margin:0;padding:0}
+.mylist li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.mylist li:last-child{border-bottom:0}
+.mylist a{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:14px 4px;text-decoration:none;color:var(--ink)}
+.mylist a:hover b{text-decoration:underline}
+.mylist .t{flex:1;min-width:0;display:grid;gap:2px}
+.mylist .t b{font-weight:600;line-height:1.35}
+.mylist .t small{color:var(--muted);font-size:.82rem;display:flex;align-items:center;gap:10px}
+.mylist a>svg{color:var(--muted);flex:none}
+.mylist time{font-size:.78rem;color:var(--muted);flex:none}
+.mylist.compact a{padding:12px 2px}
+.pbar{display:inline-block;width:90px;height:6px;border-radius:9px;background:var(--sunk);overflow:hidden;border:1px solid var(--line)}
+.pbar i{display:block;height:100%;background:var(--leaf);border-radius:9px}
+.iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid transparent;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn:hover{border-color:var(--line);color:var(--alert);background:var(--solid)}
+.myempty{padding:6px 0 2px}
+.myempty>b{display:block;font-size:1rem;margin-bottom:4px}
+.myempty p{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.myempty .btn{padding:9px 16px;font-size:.9rem}
+.orgcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.orgc{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--solid);padding:18px;display:flex;flex-direction:column;gap:8px}
+.orgc header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.orgc h3{margin:0;font-size:1.02rem;line-height:1.35;display:grid;gap:2px}
+.orgc p{margin:0;font-size:.88rem;color:var(--muted)}
+.orgc .oaddr .ko{color:var(--ink)}
+.orgc .ohrs b{color:var(--ink);font-weight:600;margin-right:4px}
+.orgc .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.orgc .acts .btn{padding:8px 13px;font-size:.85rem}
+.lnkw{display:flex;align-items:stretch;gap:8px}
+.lnkw>.lnk{flex:1;min-width:0}
+.lsave{flex:none;width:50px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--solid);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.lsave:hover{border-color:var(--sea);color:var(--sea)}
+.lsave[aria-pressed="true"],.osave[aria-pressed="true"]{color:var(--sea);border-color:var(--sea)}
+.histbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.histbar .btn{padding:8px 14px;font-size:.88rem}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:.92rem}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .sw{width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;flex:none;border:1px solid var(--line)}
+.switch .sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0 / .25);transition:transform .2s}
+.switch input:checked+.sw{background:var(--sea)}
+.switch input:checked+.sw::after{transform:translateX(18px)}
+.switch input:focus-visible+.sw{outline:3px solid var(--sea);outline-offset:2px}
+.hday{padding-top:22px;padding-bottom:14px}
+/* forms */
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld>span{font-size:.86rem;font-weight:600;color:var(--ink)}
+.fld i{font-style:normal;font-weight:400;color:var(--muted)}
+.fld input,.fld textarea,.fld select{font:inherit;font-size:1rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--solid);color:var(--ink);width:100%;min-width:0;box-sizing:border-box}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid var(--sea);outline-offset:0;border-color:transparent}
+.fld textarea{resize:vertical;min-height:80px}
+.fld .hint{color:var(--muted);font-size:.8rem}
+.fld2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:420px){.fld2{grid-template-columns:1fr}}
+.pwrow{position:relative;display:block}
+.pwrow input{padding-right:70px}
+.pwshow{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--sunk);color:var(--ink);font:600 .8rem var(--f-body);padding:7px 10px;border-radius:8px;cursor:pointer}
+.err{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--alert-soft);color:var(--alert);font-size:.9rem;font-weight:600}
+.ok{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--leaf-soft);color:var(--leaf);font-size:.9rem;font-weight:600}
+.btn.wide{width:100%;justify-content:center}
+.linkbtn{border:0;background:none;padding:0;color:var(--sea);font:600 .9rem var(--f-body);cursor:pointer;text-decoration:none}
+.linkbtn:hover{color:var(--ink)}
+#auth-form .linkbtn{display:block;margin:14px auto 0}
+.danger{color:var(--alert)!important}
+.btn.danger:hover{border-color:var(--alert)}
+.dangerfill{background:var(--alert)!important;box-shadow:none!important}
+/* auth */
+.authwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:start;padding:28px 0 8px}
+@media (max-width:880px){.authwrap{grid-template-columns:1fr;gap:20px}}
+.authintro h1{font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px}
+.authintro .lede{margin:0 0 22px}
+.perks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.perks li{display:flex;align-items:center;gap:12px;font-weight:500}
+.perks li>span{width:36px;height:36px;border-radius:11px;background:var(--sea-soft);color:var(--sea);display:grid;place-items:center;flex:none}
+@media (max-width:880px){.perks{display:none}}
+.authcard{margin:0}
+.authtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--sunk);border:1px solid var(--line);margin-bottom:20px}
+.authtabs button{border:0;background:none;border-radius:10px;padding:10px;font:600 .95rem var(--f-body);color:var(--muted);cursor:pointer}
+.authtabs button[aria-selected="true"]{background:var(--solid);color:var(--ink);box-shadow:0 1px 3px rgb(2 60 110 / .15)}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:.82rem}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.gbtn{gap:10px}
+.pvnote{margin:16px 0 0;padding:12px 16px;border-radius:12px;border:1.5px dashed var(--tan);background:var(--tan-soft);color:var(--ink);font-size:.88rem}
+.pvnote b{color:var(--tan);margin-right:6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.whoami{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.whoami b{font-weight:600}
+.ava{width:52px;height:52px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font:700 1.3rem var(--f-display);flex:none}
+.mytiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media (max-width:820px){.mytiles{grid-template-columns:1fr 1fr}}
+.mytile{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i n" "b b" "s s";gap:4px 10px;align-items:center;padding:18px;border-radius:var(--r-sm);background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s}
+.mytile:hover{transform:translateY(-2px)}
+.mt-ico{grid-area:i;width:38px;height:38px;border-radius:12px;background:var(--sea-soft);color:var(--sea);display:grid;place-items:center}
+.mt-n{grid-area:n;justify-self:end;font:700 1.6rem var(--f-display)}
+.mytile b{grid-area:b;margin-top:8px}
+.mytile small{grid-area:s;color:var(--muted);font-size:.82rem}
+.prefs h3{margin:6px 0 6px;font-size:1.02rem}
+.prefs h3+.small{margin-bottom:12px}
+.prefs .langgrid{margin-bottom:22px}
+.langgrid{display:flex;flex-wrap:wrap;gap:8px}
+.langgrid button{border:1px solid var(--line);background:var(--solid);color:var(--ink);border-radius:999px;padding:9px 15px;font:600 .92rem var(--f-body);cursor:pointer}
+.langgrid button:hover{border-color:var(--sea)}
+.langgrid button[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.topics{display:flex;flex-wrap:wrap;gap:8px}
+.topic{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--solid);color:var(--ink);border-radius:999px;padding:8px 15px 8px 10px;font:600 .92rem var(--f-body);cursor:pointer}
+.topic svg{width:18px;height:18px;color:var(--badge)}
+.topic:hover{border-color:var(--badge)}
+.topic[aria-pressed="true"]{background:var(--badge-soft);border-color:var(--badge)}
+.topic[aria-pressed="true"]::after{content:"✓";font-size:.85rem;color:var(--badge);margin-left:2px}
+.acctacts{display:flex;gap:10px;flex-wrap:wrap}
+.delconf{margin-top:16px;padding:16px;border-radius:12px;background:var(--alert-soft)}
+.delconf p{margin:0 0 12px;font-size:.92rem}
+.delconf .err{margin:12px 0 0;background:var(--solid)}
+/* reminders */
+.remgrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:880px){.remgrid{grid-template-columns:1fr}}
+.remform .btn{width:100%;justify-content:center}
+.remlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--solid)}
+@media (max-width:560px){.rem{grid-template-columns:1fr;gap:8px}}
+.rem.near{border-color:var(--tan);box-shadow:inset 4px 0 0 var(--tan)}
+.rdate{display:grid;gap:2px;align-content:start}
+.rdate b{font:700 1rem var(--f-display)}
+.rdate span{font-size:.82rem;color:var(--muted)}
+.rem.near .rdate span{color:var(--tan);font-weight:600}
+.rbody .rt{display:block;font-size:1.02rem;line-height:1.35}
+.rbody p{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+.rlink{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:.88rem;font-weight:600;color:var(--sea);text-decoration:none}
+.racts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:999px;padding:6px 11px;font:600 .8rem var(--f-body);cursor:pointer;text-decoration:none}
+.chipbtn:hover{border-color:var(--sea);color:var(--sea)}
+.chipbtn.danger:hover{border-color:var(--alert)}
+.remlist.past .rem{opacity:.7}
+.rem.done .rt{text-decoration:line-through;text-decoration-color:var(--muted)}
+/* home */
+.minesec{padding-bottom:0}
+.remstrip{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:var(--r-sm);background:var(--tan-soft);border:1px solid var(--line);text-decoration:none;color:var(--ink);margin-bottom:16px}
+.remstrip>svg:first-child{color:var(--tan);flex:none}
+.remstrip span{flex:1;min-width:0;display:grid;gap:2px}
+.remstrip small{color:var(--muted);font-size:.85rem}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.minecol{background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px 8px;box-shadow:var(--shadow)}
+.minehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.minehead h2{font-size:1.1rem;margin:0}
+.minehead a{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:var(--sea);text-decoration:none}
+.pickrow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:-4px 0 18px}
+.pickrow>span{font-size:.9rem;color:var(--muted);font-weight:500}
+.pickrow .topic{padding:6px 13px 6px 9px;font-size:.86rem}
+.pickrow .linkbtn{font-size:.86rem}
+.morecats{margin-top:14px}
+/* report */
+.repline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-12px 0 28px;font-size:.88rem;color:var(--muted)}
+.repline svg{color:var(--muted)}
+.rep-panel{width:min(560px,100%)}
+.rep-body{padding:20px 22px 22px;overflow-y:auto}
+.reppage{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:10px 12px;border-radius:10px;background:var(--sunk);font-weight:600;font-size:.92rem}
+.repkinds{border:0;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.repkinds legend{font-size:.86rem;font-weight:600;margin-bottom:8px;padding:0}
+.repkinds label{cursor:pointer}
+.repkinds input{position:absolute;opacity:0;width:1px;height:1px}
+.repkinds span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:.88rem;font-weight:600;background:var(--solid)}
+.repkinds input:checked+span{background:var(--sea);border-color:var(--sea);color:#fff}
+.repkinds input:focus-visible+span{outline:3px solid var(--sea);outline-offset:2px}
+.repdone{text-align:center;padding:18px 6px 6px;color:var(--leaf)}
+.repdone h3{color:var(--ink);margin:10px 0 6px}
+.repdone p{color:var(--muted);margin:0 0 18px}
+@media (max-width:640px){.mm .rep-panel{border-radius:0;height:100%}}
+.svc .osave span{white-space:nowrap}
+/* toast */
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:var(--paper2);padding:12px 18px;border-radius:999px;font-weight:600;font-size:.9rem;box-shadow:0 12px 30px -10px rgb(0 0 0 / .4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:2000;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:380px){.actions .acctbtn{display:none}}
+.morecats summary{cursor:pointer;font-weight:600;color:var(--sea);padding:6px 0;list-style:none;display:inline-flex;align-items:center;gap:8px}
+.morecats summary::-webkit-details-marker{display:none}
+.morecats summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--solid);font-weight:700}
+.morecats[open] summary::before{content:"–"}
+.my .myhero{padding-bottom:6px}
+.my .pvnote{margin:16px 0}
+.minesec{padding-bottom:12px}
+/* My IEUM tabs as separate pills, like the rest of the site */
+.mytabs{background:none;border:0;padding:0;gap:8px;border-radius:0;width:auto}
+.mytabs a{border:1px solid var(--line);background:var(--solid);color:var(--ink);border-radius:999px;padding:9px 16px 9px 13px;box-shadow:var(--shadow)}
+.mytabs a:hover{border-color:var(--sea);color:var(--sea)}
+.mytabs a[aria-current]{background:var(--sea);border-color:var(--sea);color:#fff;box-shadow:0 8px 20px -10px rgb(2 132 199 / .7)}
+.mytabs{padding:2px 2px 10px;margin-bottom:-8px}
+/* even spacing on My IEUM pages */
+.my .myhero{padding-bottom:0}
+.my .myhero .lede{margin-bottom:0}
+.my .nudge,.my .syncline,.my .pvnote{margin:24px 0}
+.my .histbar{margin:0 0 24px}
+.authwrap{padding-bottom:0}
+.authwrap+.prefs{margin-top:32px}
+.mytile .mt-n{font-size:1.6rem}
+/* one smooth page background everywhere (fixed backgrounds break on phones and in previews) */
+html{background:var(--paper2)}
+body{background:transparent!important}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--glow),linear-gradient(180deg,var(--paper),var(--paper2) 60%)}
+.prefs .langgrid{margin-bottom:0}
+.my .whoami .syncline{margin:4px 0 0}
+.whoami{margin:24px 0}
+.mytabs a[aria-current]{box-shadow:none}
+.profgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;align-items:start}
+@media (max-width:820px){.profgrid{grid-template-columns:1fr}}
+.profgrid h3{margin:0 0 12px;font-size:1.02rem}
+.profgrid .btn{padding:10px 18px}
+
+/* consistent form rhythm: fields 18px apart, a clear gap before buttons */
+.fld{margin-bottom:18px}
+.fld .hint{margin-top:-1px}
+form .err,form .ok{margin:0 0 18px}
+form>.btn,form .acctacts{margin-top:8px}
+#auth-form .linkbtn{margin:18px auto 0}
+.or{margin:22px 0}
+.remform .small,.rep-body .small,.authcard>.small{margin-top:16px}
+@media (max-width:820px){.home-hero{grid-template-columns:minmax(0,1fr)}}
+.mytabs{flex-wrap:wrap;overflow:visible}
+.dacct{display:inline-flex;align-items:center;gap:12px}.dlist a .dacct svg{color:var(--sea)}
+.profgrid{gap:18px;margin-bottom:18px}
+.profgrid>.block{margin:0}
+.orgcards{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:900px){.orgcards{grid-template-columns:minmax(0,1fr)}}
+/* initials: optically centred in the circle for any letter */
+.acctbtn .ini,.ava{line-height:1;text-transform:uppercase}
+.acctbtn .ini{display:block;text-box:trim-both cap alphabetic}
+.ava{text-box:trim-both cap alphabetic}
+.acctbtn{padding:0}
+.ava>span{display:block;line-height:1;text-box:trim-both cap alphabetic}
+.profgrid{grid-template-columns:minmax(0,1fr)}.profgrid form{max-width:520px}
+.profgrid form{max-width:none}
+.minesec{padding-bottom:0}.minesec+.section{padding-top:56px!important}
+.minesec+.section{padding-top:80px!important}
+.flinks{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important}
 </style>
 </head>
 <body>
@@ -768,6 +1021,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,.lede,.btn,.chip{overflow-wrap:break-word}
           <button data-lang="mn" aria-pressed="false">Монгол</button>
         </div>
       </div>
+      <a class="themebtn acctbtn" id="acctbtn" href="#account" aria-label="Sign in" title="Sign in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
       <button class="themebtn" id="themebtn" aria-label="Switch to dark mode" title="Switch theme">
         <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -788,7 +1042,7 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,.lede,.btn,.chip{overflow-wrap:break-word}
   <p class="fdisc" style="margin:24px 0 0;font-size:.78rem;line-height:1.5;color:var(--muted)">Information may change or contain errors. Please confirm important details with the official office — Project IEUM does not take responsibility for decisions based on this guide.</p>
   <div class="fbottom"><span>Connecting information. Connecting people. Connecting Jeju.</span><span class="mono" style="font-size:.7rem">Information last reviewed · Sep 2026</span></div>
 </div></footer>
-
+<script src="assets/firebase-config.js"></script>
 <script>
 const I = {
   gov:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10 12 3l10 7z"/></svg>',
@@ -1764,7 +2018,7 @@ const LANGNAMES = {ko:'한국어', en:'English', zh:'中文', vi:'Tiếng Việt
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
-const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} if(window.ACCT_HOOK) window.ACCT_HOOK(k);}};
 const catOf = r => (P[r]&&P[r].cat) || r.split('.')[0];
 const titleOf = r => P[r] ? (P[r].q || P[r].title) : r;
 function parentOf(r){ const p=r.split('.'); p.pop(); return p.length? p.join('.') : null; }
@@ -1778,8 +2032,8 @@ function crumbs(r){
 }
 function hero(r, p, extra=''){
   const kick = p.kicker || P[catOf(r)]?.title || '';
-  const sh=['guide','find','services'].includes(P[r]?.type);
-  return `${sh?`<div class="crumbrow">${crumbs(r)}${shareBtn()}</div>`:crumbs(r)}<div class="hero"><div class="kicker mono">${kick}</div><h1>${p.h1||p.q||p.title}</h1>${p.lede?`<p class="lede">${p.lede}</p>`:''}${p.term?`<div class="term"><span class="ko">${p.term[0]}</span>${rom(p.term[0])}<span>${p.term[1]}</span></div>`:''}${extra}</div>`;
+  const sh=['guide','find','services','prepare','htype','insurance'].includes(P[r]?.type);
+  return `${sh?`<div class="crumbrow">${crumbs(r)}<div class="pgacts">${saveBtn(r)}${shareBtn()}</div></div>`:crumbs(r)}<div class="hero"><div class="kicker mono">${kick}</div><h1>${p.h1||p.q||p.title}</h1>${p.lede?`<p class="lede">${p.lede}</p>`:''}${p.term?`<div class="term"><span class="ko">${p.term[0]}</span>${rom(p.term[0])}<span>${p.term[1]}</span></div>`:''}${extra}</div>`;
 }
 /* ---------- share a page: phone share sheet on touch devices, copy link on computers ---------- */
 const SHARE_NATIVE=()=>!!navigator.share&&matchMedia('(pointer:coarse)').matches;
@@ -1795,7 +2049,7 @@ async function copyLink(b,url){
   try{ const t=document.createElement('textarea'); t.value=url; t.setAttribute('readonly',''); t.style.cssText='position:fixed;opacity:0;top:0'; document.body.appendChild(t); t.select(); const ok=document.execCommand('copy'); t.remove(); if(ok){ shareDone(b); return; } }catch(e){}
   shareFallback(b,url);
 }
-document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('.sharebtn'); if(!b) return;
+document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('.sharebtn:not(.savebtn)'); if(!b) return;
   const url=location.href.split('#')[0]+(PATHMODE?'':location.hash);
   if(b.dataset.mode==='share'){ const t=(document.querySelector('.hero h1')||{}).textContent||document.title;
     try{ await navigator.share({title:t, text:t+' · Project IEUM', url}); return; }catch(err){ if(err&&err.name==='AbortError') return; } }
@@ -1815,7 +2069,7 @@ function siblings(r){
 }
 function feedback(r){
   return `<div class="feedback" data-r="${r}"><b>Did this page help?</b>
-    <button class="btn btn-ghost" data-fb="yes">Yes</button><button class="btn btn-ghost" data-fb="no">No</button></div>`;
+    <button class="btn btn-ghost" data-fb="yes">Yes</button><button class="btn btn-ghost" data-fb="no">No</button></div>${reportLine(r)}`;
 }
 function nextPrev(r){
   const s=siblings(r); if(!s) return '';
@@ -1900,18 +2154,16 @@ R.home = () => `
     </div>
     ${sceneHTML()}
   </section>
+  ${homeMine()}
 
   <section class="section" style="padding-top:8px">
-    <div class="sechead"><h2>Where would you like to start?</h2></div>
-    <div class="cats">
-      ${CATS.map(([k,l,ico,d])=>catCard(k, I[ico], d)).join('')}
-    </div>
+    ${homeCats()}
   </section>
 
   <section class="section">
     <div class="sechead"><h2>Common questions</h2><p>Jump straight to a guide.</p></div>
     <div class="quick">
-      ${['housing.find','health.care','work.pay.unpaid','housing.contract.deposit','health.insurance','work.administration.stay','housing.contract.payments','health.language','transportation.jeju-bus','transportation.card'].map(r=>`<a href="#${r}" class="c-${catOf(r)}"><span class="dot"></span><span class="q">${titleOf(r)}</span><span class="arr">${I.arrow}</span></a>`).join('')}
+      ${['housing.find','health.care','work.pay.unpaid','housing.contract.deposit','health.insurance','work.administration.stay','housing.contract.payments','health.language','transportation.jeju-bus','transportation.card'].filter(r=>!MYCATS().length||MYCATS().includes(catOf(r))).map(r=>`<a href="#${r}" class="c-${catOf(r)}"><span class="dot"></span><span class="q">${titleOf(r)}</span><span class="arr">${I.arrow}</span></a>`).join('')}
     </div>
   </section>
 
@@ -1926,6 +2178,11 @@ R.home = () => `
     </div>
   </section>
 </div>`;
+function homeCats(){ const my=MYCATS(), show=my.length?CATS.filter(c=>my.includes(c[0])):CATS, rest=my.length?CATS.filter(c=>!my.includes(c[0])):[];
+  return `<div class="sechead"><h2>${my.length?'Your topics':'Where would you like to start?'}</h2></div>
+    <div class="pickrow"><span>Show me guides about:</span>${topicPicker()}${my.length?`<button type="button" class="linkbtn" data-catsall>Show everything</button>`:''}</div>
+    <div class="cats">${show.map(([k,l,ico,d])=>catCard(k, I[ico], d)).join('')}</div>
+    ${rest.length?`<details class="morecats"><summary>Other topics</summary><div class="cats" style="margin-top:12px">${rest.map(([k,l,ico,d])=>catCard(k, I[ico], d)).join('')}</div></details>`:''}`; }
 const GUIDEBOOK=[['en','English',2],['ko','한국어',1],['zh','中文',3],['vi','Tiếng Việt',4],['id','Bahasa Indonesia',5]];
 function guidebookHTML(){
   return `<div class="gbook">
@@ -1980,7 +2237,7 @@ let GS_IDX=null, GS_LANG=null;
 function gsNorm(t){return (t||'').toLowerCase().normalize('NFKC').replace(/[’'".,:;!?()·\-–—/]+/g,' ').replace(/\s+/g,' ').trim();}
 function gsBuild(){
   const tr=x=>{const t=x&&trStr(x); return t&&t!==x?' '+t:'';};
-  GS_IDX=Object.entries(P).filter(([r,p])=>r!=='home'&&r!=='notfound'&&p.title&&p.type!=='soon').map(([r,p])=>{
+  GS_IDX=Object.entries(P).filter(([r,p])=>r!=='home'&&r!=='notfound'&&p.title&&p.type!=='soon'&&!p.mine).map(([r,p])=>{
     const steps=(p.steps||[]).map(x=>x.t).filter(Boolean), tips=(p.tips||[]).map(x=>x.t).filter(Boolean);
     const f=(arr)=>gsNorm(arr.map(x=>x+tr(x)).join(' '));
     return {r,p,cat:catOf(r),t:f([p.title]),s:f([p.sub||'',p.q||'']),l:f([p.lede||'']),b:f([...steps,...tips])};
@@ -2070,7 +2327,7 @@ R.guide = (r,p) => {
       ${p.needsLead?`<div class="key" style="margin:0 0 14px;background:var(--sea-soft)"><b class="lead">${p.needsLead}</b></div>`:''}<ul class="checks">${p.needs.map((n,i)=>`<li><label><input type="checkbox" id="chk-${r}-${i}" data-i="${i}" ${done.includes(i)?'checked':''}><span>${n}</span></label></li>`).join('')}</ul>
       <p class="small">${p.needsNote||'Tick items off as you gather them. Your list is saved on this device.'}</p></section>`:''}
     ${B('needs')}
-    <section class="block"><header><span class="mono lbl">Where to go</span></header><div class="links">${p.where.map(linkItem).join('')}</div>${p.whereNote?`<p class="small">${p.whereNote}</p>`:''}
+    <section class="block"><header><span class="mono lbl">Where to go</span></header><div class="links">${p.where.map(whereItem).join('')}</div>${p.whereNote?`<p class="small">${p.whereNote}</p>`:''}
       ${p.alert?`<div class="key" style="margin-top:16px"><b>${p.alert.t}</b><p><a href="#${p.alert.to}" style="color:var(--sea);font-weight:700">${p.alert.label} →</a></p></div>`:''}</section>
     ${p.phrases?`<section class="block"><header><span class="mono lbl">Korean you can show</span></header><div class="phrases">${phr(p.phrases,'page','page')}</div>${p.phrasesNote?`<p class="small">${p.phrasesNote}</p>`:''}</section>`:''}
     ${B('where')}${msgBlock(r)}${logBlock(r)}${words}<section class="block"><header><span class="mono lbl">Tips &amp; warnings</span></header><div class="tips">${tips.map(t=>`<div class="tip${t.w?' warn':''}">${t.w?I.warn:I.info}<div><b>${t.t}</b>${t.d?`<p>${t.d}</p>`:''}${t.to?`<p><a href="#${t.to}" style="color:var(--sea);font-weight:700">${titleOf(t.to)} →</a></p>`:''}</div></div>`).join('')}</div></section>
@@ -2271,7 +2528,7 @@ function drawServices(){
     <dl><div><dt>Can help with</dt><dd>${s.can}</dd></div><div><dt>Languages</dt><dd>${s.langText}</dd></div>
     <div><dt>Who can use it</dt><dd>${s.who}</dd></div><div><dt>Location</dt><dd>${s.location}${s.address?`<br><span class="ko" style="user-select:all">${s.address}</span><br><small style="color:var(--muted)">${s.addrEn}</small>`:''}</dd></div>
     <div><dt>Hours</dt><dd>${s.hours}</dd></div><div><dt>Contact</dt><dd><span class="num">${s.num}</span>${s.alt?`<br><small style="color:var(--muted)">Also: ${s.alt}</small>`:''}</dd></div></dl>${s.how?`<div class="how"><b>How to use it</b> ${s.how}</div>`:''}
-    <div class="acts"><a class="btn btn-primary" href="tel:${s.num.replace(/-/g,'')}">${I.phone} Call ${s.num}</a>${s.address?`<a class="btn btn-ghost" href="https://map.naver.com/p/search/${encodeURIComponent(s.address)}" target="_blank" rel="noopener">Directions ${I.out}</a>`:''}${s.site?`<a class="btn btn-ghost" href="${s.site}" target="_blank" rel="noopener">Website ${I.out}</a>`:''}</div></article>`).join('')
+    <div class="acts"><a class="btn btn-primary" href="tel:${s.num.replace(/-/g,'')}">${I.phone} Call ${s.num}</a>${s.address?`<a class="btn btn-ghost" href="https://map.naver.com/p/search/${encodeURIComponent(s.address)}" target="_blank" rel="noopener">Directions ${I.out}</a>`:''}${s.site?`<a class="btn btn-ghost" href="${s.site}" target="_blank" rel="noopener">Website ${I.out}</a>`:''}${orgSaveBtn(svcOrg(s),true)}</div></article>`).join('')
     : `<div class="placeholder"><h3>${em.t}</h3><p>${em.d}</p>${em.link?`<div style="max-width:420px">${linkItem(em.link)}</div>`:''}</div>`;
 }
 
@@ -2317,9 +2574,10 @@ function buildChrome(){
     </div>
     <div class="dlist">
       <div class="dsec dtop"><span class="mono">Language</span><div class="dseg" role="group" aria-label="Language">${UILANGS.map(([k,v])=>`<button data-lang="${k}" aria-pressed="false">${v}</button>`).join('')}</div></div>
-      <nav aria-label="Mobile">${[['home','Home'],...CATS.map(c=>[c[0],c[1]]),['support','Find support'],['about','About IEUM']].map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}${arrow}</a>`).join('')}</nav>
+      <nav aria-label="Mobile">${[['about','About IEUM'],...CATS.map(c=>[c[0],c[1]]),['support','Find support'],['account','My account']].map(([k,l])=>`<a href="#${k}" data-k="${k}">${k==='account'?`<span class="dacct">${svg(IC.user,0,24)}<span>${l}</span></span>`:l}${arrow}</a>`).join('')}</nav>
     </div>`;
-  $('#fcols').innerHTML = `<h5>Explore</h5><nav class="flinks" aria-label="Footer">${[...CATS.map(c=>[c[0],`All ${c[1].toLowerCase()} situations`]),['support','Find support'],['about','About IEUM']].map(([k,l])=>`<a href="#${k}">${l} <span aria-hidden="true">→</span></a>`).join('')}</nav>`;
+  $('#fcols').innerHTML = `<h5>Explore</h5><nav class="flinks" aria-label="Footer">${[...CATS.map(c=>[c[0],`All ${c[1].toLowerCase()} situations`]),['support','Find support'],['about','About IEUM']].map(([k,l])=>`<a href="#${k}">${l}&nbsp;<span aria-hidden="true">→</span></a>`).join('')}</nav>
+    <h5 style="margin-top:22px">My IEUM</h5><nav class="flinks" aria-label="My IEUM">${MYNAV.map(([k,l])=>`<a href="#${k}">${l}&nbsp;<span aria-hidden="true">→</span></a>`).join('')}<a href="#" data-report="">Report outdated information&nbsp;<span aria-hidden="true">→</span></a></nav>`;
 }
 function closeMenus(){ document.querySelectorAll('.mi[data-open]').forEach(m=>{m.removeAttribute('data-open');m.querySelector('button')?.setAttribute('aria-expanded','false')});
   closeDrawer(); }
@@ -2409,18 +2667,22 @@ function applyLang(root){
 const I_MO=new MutationObserver(()=>{ if(I_ON||I_SHOW==='en') return; applyLang(); });
 I_MO.observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 
-const state={lang: (s=>UILANGS.some(x=>x[0]===s)?s:'en')(store.get('lang'))};
+function detectLang(){ try{ for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''])){ const b=String(l).toLowerCase(), m=/^(fil|tl)/.test(b)?'fil':b.split('-')[0]; if(m==='en') return 'en'; if(UILANGS.some(x=>x[0]===m)) return m; } }catch(e){} return 'en'; }
+/* a saved choice always wins; on a first visit, open in the browser's language if IEUM has it */
+const state={lang: (s=>UILANGS.some(x=>x[0]===s)?s:detectLang())(store.get('lang'))};
 function render(){
   let r=curRoute();
   if(ALIAS[r]){PRESET=ALIAS[r]; go('support',true); return;}
   if(!P[r]) r=PATHMODE?'notfound':'home';
   const p=P[r];
+  if(HIST_TYPES.includes(p.type)) histAdd(r);
   $('#app').innerHTML=`<div class="fade">${R[p.type](r,p)}</div>`;
   $('#sos').innerHTML = catOf(r)==='health' ? `<div class="sos"><div class="wrap"><strong>Need urgent medical help?</strong><span>If you think you need urgent medical help, call 119.</span><a href="tel:119">${I.phone} Call 119</a></div></div>` : p.urgent ? `<div class="sos"><div class="wrap"><strong>In immediate danger?</strong><span>Call police on 112, or 119 for emergency or medical help.</span><a href="tel:112">${I.phone} Call 112</a></div></div>`:'';
   document.querySelectorAll('.mi').forEach(m=>m.toggleAttribute('data-on', r!=='home'&&(m.dataset.k==='guides'?CATKEYS.includes(catOf(r)):(catOf(r)===m.dataset.k||r.split('.')[0]===m.dataset.k))));
   closeMenus();
   document.title = r==='home'?'Project IEUM':`${p.title} · Project IEUM`;
   if(p.type==='services') drawServices();
+  const ab=$('#acctbtn'); if(ab) ab.toggleAttribute('aria-current', !!p.mine); if(p.mine) inkCenter();
   fixLinks(document);
   syncLang();
 }
@@ -2495,6 +2757,410 @@ document.addEventListener('click',e=>{
   e.preventDefault(); if(u.pathname===location.pathname){ scrollTo(0,0); closeMenus(); return; }
   history.pushState(null,'',u.pathname); render(); scrollTo(0,0); $('#app').focus({preventScroll:true});
 });
+/* ================= My IEUM: optional accounts, saved items, history, reminders, reports =================
+   Everything works without an account (saved in this browser). Signing in syncs the same data to Firebase.
+   Without a Firebase config (assets/firebase-config.js) the site runs in "preview mode": accounts live only in this browser. */
+const FBCFG=(window.IEUM_FIREBASE&&window.IEUM_FIREBASE.apiKey)?window.IEUM_FIREBASE:null, FBV='10.12.2';
+const SYNCK=k=>/^(chk:|jchk:|log:)/.test(k)||['lang','ieum:bm','ieum:orgs','ieum:hist','ieum:rem','ieum:cats','ieum:histoff'].includes(k);
+const LISTK={'ieum:bm':'r','ieum:orgs':'id','ieum:rem':'id','ieum:hist':'r'};
+const ACCT={mode:FBCFG?'firebase':'preview', user:null, status:'', q:{}, t:null, last:0, unwatch:null, booting:false};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const mtGet=()=>{try{return JSON.parse(lsGet('ieum-mt'))||{}}catch(e){return {}}}, mtSet=m=>lsSet('ieum-mt',JSON.stringify(m));
+let ACCT_APPLY=false;
+window.ACCT_HOOK=(k)=>{ if(ACCT_APPLY||!SYNCK(k)) return; const m=mtGet(); m[k]=Date.now(); mtSet(m);
+  if(ACCT.user){ ACCT.q[k]=1; clearTimeout(ACCT.t); ACCT.t=setTimeout(acctFlush,700); } };
+function localSnapshot(){ const o={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(SYNCK(k)) o[k]=localStorage.getItem(k); } }catch(e){} return o; }
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- backends ---------- */
+function loadScript(src){ return new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>no(new Error('network')); document.head.appendChild(s); }); }
+let FBP=null;
+function fbLoad(){ if(FBP) return FBP; const b=`https://cdn.jsdelivr.net/npm/firebase@${FBV}/`;
+  FBP=loadScript(b+'firebase-app-compat.js').then(()=>Promise.all([loadScript(b+'firebase-auth-compat.js'),loadScript(b+'firebase-firestore-compat.js')]))
+    .then(()=>{ if(!firebase.apps.length) firebase.initializeApp(FBCFG); return {auth:firebase.auth(), db:firebase.firestore()}; });
+  FBP.catch(()=>{FBP=null}); return FBP; }
+const fbU=x=>x?{uid:x.uid,email:x.email||'',name:x.displayName||'',pw:(x.providerData||[]).some(p=>p&&p.providerId==='password')}:null;
+const FB={
+  async init(){ const {auth}=await fbLoad(); return new Promise(ok=>{ const un=auth.onAuthStateChanged(x=>{ un(); ok(fbU(x)); }); }); },
+  async signUp(name,email,pw){ const {auth}=await fbLoad(); const c=await auth.createUserWithEmailAndPassword(email,pw); if(name) await c.user.updateProfile({displayName:name}); return {...fbU(c.user),name,pw:true}; },
+  async signIn(email,pw){ const {auth}=await fbLoad(); return fbU((await auth.signInWithEmailAndPassword(email,pw)).user); },
+  async google(){ const {auth}=await fbLoad(); return fbU((await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())).user); },
+  async reset(email){ const {auth}=await fbLoad(); await auth.sendPasswordResetEmail(email); },
+  async updateName(n){ const {auth}=await fbLoad(); await auth.currentUser.updateProfile({displayName:n}); },
+  async changePw(cur,nw){ const {auth}=await fbLoad(); const u=auth.currentUser; await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,cur)); await u.updatePassword(nw); },
+  async signOut(){ const {auth}=await fbLoad(); await auth.signOut(); },
+  async del(u){ const {auth,db}=await fbLoad(); await db.collection('users').doc(u.uid).delete(); try{ await auth.currentUser.delete(); }catch(e){ await FB.save(u,{v:localSnapshot(),mt:mtGet()}); throw e; } },
+  async load(u){ const {db}=await fbLoad(); const s=await db.collection('users').doc(u.uid).get(); return s.exists?s.data():{}; },
+  async save(u,d){ const {db}=await fbLoad(); await db.collection('users').doc(u.uid).set({...d,at:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}); },
+  watch(u,cb){ let un=()=>{}, dead=false; fbLoad().then(({db})=>{ if(dead) return; un=db.collection('users').doc(u.uid).onSnapshot(s=>{ if(s.exists&&!s.metadata.hasPendingWrites) cb(s.data()); },()=>{}); }); return ()=>{dead=true; un();}; },
+  async report(o){ const {db}=await fbLoad(); await db.collection('reports').add({...o,at:firebase.firestore.FieldValue.serverTimestamp()}); }
+};
+/* preview mode: a pretend account service that lives in this browser, so the flow can be tried before Firebase is connected */
+const PVJ=k=>{try{return JSON.parse(lsGet(k))}catch(e){return null}}, PVS=(k,v)=>lsSet(k,JSON.stringify(v));
+const pvErr=c=>{const e=new Error(c); e.code=c; return e;}, pvHash=s=>{let h=5381; for(const ch of s) h=(h*33^ch.charCodeAt(0))>>>0; return h.toString(36);};
+const PV={
+  async init(){ const id=lsGet('ieum-pv-session'); const us=PVJ('ieum-pv-users')||{}; const u=Object.values(us).find(x=>x.uid===id); return u?{uid:u.uid,email:u.email,name:u.name,pw:u.pw!=='-'}:null; },
+  async signUp(name,email,pw){ const us=PVJ('ieum-pv-users')||{}; const k=email.toLowerCase(); if(us[k]) throw pvErr('auth/email-already-in-use');
+    const u={uid:'pv_'+uid(),email,name,pw:pvHash(pw)}; us[k]=u; PVS('ieum-pv-users',us); lsSet('ieum-pv-session',u.uid); return {uid:u.uid,email,name,pw:true}; },
+  async signIn(email,pw){ const u=(PVJ('ieum-pv-users')||{})[email.toLowerCase()]; if(!u||u.pw!==pvHash(pw)) throw pvErr('auth/invalid-credential'); lsSet('ieum-pv-session',u.uid); return {uid:u.uid,email:u.email,name:u.name,pw:true}; },
+  async google(){ const us=PVJ('ieum-pv-users')||{}; const k='google.preview@gmail.com'; if(!us[k]){ us[k]={uid:'pv_google',email:k,name:'Google user',pw:'-'}; PVS('ieum-pv-users',us);} lsSet('ieum-pv-session','pv_google'); return {uid:'pv_google',email:k,name:'Google user'}; },
+  async reset(){ },
+  async updateName(n){ const us=PVJ('ieum-pv-users')||{}; Object.values(us).forEach(x=>{ if(x.uid===ACCT.user.uid) x.name=n; }); PVS('ieum-pv-users',us); },
+  async changePw(cur,nw){ const us=PVJ('ieum-pv-users')||{}; const u=Object.values(us).find(x=>x.uid===ACCT.user.uid); if(!u||u.pw!==pvHash(cur)) throw pvErr('auth/wrong-password'); u.pw=pvHash(nw); PVS('ieum-pv-users',us); },
+  async signOut(){ lsSet('ieum-pv-session',null); },
+  async del(u){ const us=PVJ('ieum-pv-users')||{}; Object.keys(us).forEach(k=>{ if(us[k].uid===u.uid) delete us[k]; }); PVS('ieum-pv-users',us); lsSet('ieum-pv-doc:'+u.uid,null); lsSet('ieum-pv-session',null); },
+  async load(u){ return PVJ('ieum-pv-doc:'+u.uid)||{}; },
+  async save(u,d){ const o=PVJ('ieum-pv-doc:'+u.uid)||{v:{},mt:{}}; Object.assign(o.v||(o.v={}),d.v); Object.assign(o.mt||(o.mt={}),d.mt); PVS('ieum-pv-doc:'+u.uid,o); },
+  watch(){ return ()=>{}; },
+  async report(o){ const l=PVJ('ieum-pv-reports')||[]; l.push({...o,at:new Date().toISOString()}); PVS('ieum-pv-reports',l.slice(-50)); }
+};
+const BK=FBCFG?FB:PV;
+
+/* ---------- sync ---------- */
+function unionList(k,a,b){ const id=LISTK[k], m=new Map();
+  [...(Array.isArray(b)?b:[]),...(Array.isArray(a)?a:[])].forEach(x=>{ if(!x||x[id]==null) return; const o=m.get(x[id]); if(!o||(x.t||0)>=(o.t||0)) m.set(x[id],x); });
+  let out=[...m.values()]; if(k==='ieum:hist') out=out.sort((x,y)=>y.t-x.t).slice(0,60); return out; }
+function applyCloud(d,merge){ const v=(d&&d.v)||{}, cmt=(d&&d.mt)||{}, lmt=mtGet(), loc=localSnapshot(), up={v:{},mt:{}}, now=Date.now(); let changed=[];
+  ACCT_APPLY=true;
+  new Set([...Object.keys(v),...Object.keys(loc)]).forEach(k=>{ if(!SYNCK(k)) return;
+    const lv=k in loc?loc[k]:null, cv=k in v?v[k]:null, lt=lmt[k]||0, ct=cmt[k]||0; let out=lv;
+    if(merge&&lv!=null&&cv!=null&&lv!==cv&&(LISTK[k]||/^j?chk:/.test(k))){
+      let a,b; try{a=JSON.parse(lv); b=JSON.parse(cv);}catch(e){a=b=null}
+      out=JSON.stringify(LISTK[k]?unionList(k,a,b):[...new Set([...(a||[]),...(b||[])])].sort((x,y)=>x-y)); up.v[k]=out; up.mt[k]=now; lmt[k]=now;
+    } else if(k in v && (ct>lt || lv==null)){ out=cv; lmt[k]=ct; }
+    else if(lv!=null && lv!==cv){ up.v[k]=lv; up.mt[k]=lt||now; lmt[k]=lt||now; }
+    if(out!==lv){ lsSet(k,out); changed.push(k); } });
+  ACCT_APPLY=false; mtSet(lmt); return {up,changed}; }
+async function acctStart(u,merge){
+  ACCT.user=u; lsSet('ieum-signed','1'); ACCT.status='syncing'; acctUI();
+  try{ const d=await BK.load(u); const {up,changed}=applyCloud(d,merge);
+    if(Object.keys(up.v).length) await BK.save(u,up);
+    ACCT.status='synced'; ACCT.last=Date.now(); afterRemote(changed);
+  }catch(e){ ACCT.status='offline'; }
+  if(ACCT.unwatch) ACCT.unwatch();
+  ACCT.unwatch=BK.watch(u,d=>{ const {changed}=applyCloud(d,false); if(changed.length){ ACCT.last=Date.now(); afterRemote(changed); } });
+  acctUI(); }
+function afterRemote(changed){ if(!changed.length) return;
+  if(changed.includes('lang')){ const l=store.get('lang'); if(l&&l!==state.lang&&UILANGS.some(x=>x[0]===l)){ state.lang=l; } }
+  const a=document.activeElement; if(a&&a.closest&&a.closest('#app')&&a.matches('input,textarea,select')) { syncLang(); return; }
+  render(); }
+async function acctFlush(){ if(!ACCT.user) return; const ks=Object.keys(ACCT.q); ACCT.q={}; if(!ks.length) return;
+  const m=mtGet(), up={v:{},mt:{}}; ks.forEach(k=>{ up.v[k]=lsGet(k); up.mt[k]=m[k]||Date.now(); });
+  ACCT.status='syncing'; acctUI();
+  try{ await BK.save(ACCT.user,up); ACCT.status='synced'; ACCT.last=Date.now(); }catch(e){ ks.forEach(k=>ACCT.q[k]=1); ACCT.status='offline'; }
+  acctUI(); }
+addEventListener('pagehide',()=>{ if(Object.keys(ACCT.q).length) acctFlush(); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&Object.keys(ACCT.q).length) acctFlush(); });
+async function acctBoot(){ if(!lsGet(FBCFG?'ieum-signed':'ieum-pv-session')) return;
+  ACCT.booting=true; try{ const u=await BK.init(); if(u) await acctStart(u,false); else lsSet('ieum-signed',null); }catch(e){ ACCT.status='offline'; }
+  ACCT.booting=false; acctUI(); if(['account','saved','history','reminders','preferences'].includes(curRoute())) render(); }
+async function acctSignedIn(u){ AUTH_MODE='signin'; await acctStart(u,true); toast(u.name?`Signed in as ${u.name}.`:'Signed in.'); render(); }
+async function acctSignOut(){ try{ await acctFlush(); await BK.signOut(); }catch(e){}
+  if(ACCT.unwatch) ACCT.unwatch(); ACCT.user=null; ACCT.unwatch=null; lsSet('ieum-signed',null); AUTH_MODE='signin';
+  /* the data stays readable in this browser only if they choose to keep it; by default a shared computer is cleared */
+  ACCT_APPLY=true; Object.keys(localSnapshot()).forEach(k=>{ if(k!=='lang') lsSet(k,null); }); mtSet({}); ACCT_APPLY=false;
+  acctUI(); toast('Signed out. Your saved items stay in your account.'); render(); }
+function acctUI(){ const b=$('#acctbtn'); if(b){ const u=ACCT.user; b.classList.toggle('on',!!u);
+    b.innerHTML=u?`<span class="ini">${esc((u.name||u.email||'?').trim()[0]||'?').toUpperCase()}</span>`:svg(IC.user);
+    b.setAttribute('aria-label',u?'My account':'Sign in'); b.setAttribute('title',u?'My account':'Sign in'); }
+  const s=$('#syncstat'); if(s) s.innerHTML=syncText(); inkCenter(); }
+/* centre an initial by its actual ink, not its letter box (letters like D carry uneven side space) */
+let INK_CV=null;
+function inkCenter(){ document.querySelectorAll('#acctbtn .ini,.ava>span').forEach(el=>{ try{ const ch=el.textContent; if(!ch) return; const cs=getComputedStyle(el);
+    INK_CV=INK_CV||document.createElement('canvas'); const c=INK_CV.getContext('2d'); c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const m=c.measureText(ch);
+    const opt=/[BDEFKLPRbhkp]/.test(ch)?parseFloat(cs.fontSize)*.04:0; /* letters with a heavy left stem look off-centre even when their ink is centred */
+    const dx=m.width/2-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2+opt; el.style.transform=Math.abs(dx)>.2?`translateX(${dx.toFixed(2)}px)`:''; }catch(e){} }); }
+if(document.fonts) document.fonts.ready.then(()=>inkCenter());
+function syncText(){ if(!ACCT.user) return ''; const st=ACCT.status;
+  if(st==='syncing') return `<span class="sdot busy"></span><span>Syncing…</span>`;
+  if(st==='offline') return `<span class="sdot off"></span><span>Offline — changes will sync when you’re back online</span>`;
+  return `<span class="sdot"></span><span>Synced to your account</span>`; }
+const AUTHERR={'auth/email-already-in-use':'An account with this email already exists. Try signing in instead.','auth/invalid-credential':'The email or password is not correct.',
+  'auth/wrong-password':'The email or password is not correct.','auth/user-not-found':'The email or password is not correct.','auth/invalid-email':'Please enter a valid email address.',
+  'auth/weak-password':'Please use a password with at least 8 characters.','auth/too-many-requests':'Too many attempts. Please wait a few minutes and try again.',
+  'auth/network-request-failed':'You seem to be offline. Check your connection and try again.','network':'You seem to be offline. Check your connection and try again.',
+  'auth/popup-closed-by-user':'Sign-in was cancelled.','auth/popup-blocked':'Your browser blocked the sign-in window. Allow pop-ups and try again.',
+  'auth/operation-not-allowed':'This sign-in method is not turned on yet. Please try another way to sign in.',
+  'auth/unauthorized-domain':'Google sign-in does not work on this address. Please sign in with email instead.',
+  'permission-denied':'We could not save to your account. Please try again later.',
+  'auth/requires-recent-login':'For your security, please sign out, sign in again, then delete your account.'};
+const authMsg=e=>AUTHERR[e&&(e.code||e.message)]||'Something went wrong. Please try again.';
+
+/* ---------- personal data helpers ---------- */
+const IC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',bm:'<path d="M6.5 3.5h11a1 1 0 0 1 1 1V21L12 16.8 5.5 21V4.5a1 1 0 0 1 1-1z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',bell:'<path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  rep:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',out:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  sync:'<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/>',google:''};
+const svg=(p,fill,sz)=>`<svg width="${sz||18}" height="${sz||18}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const G_LOGO='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12a11.9 11.9 0 0 1 8.4 3.3l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8A12 12 0 0 1 24 12a11.9 11.9 0 0 1 8.4 3.3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44a20 20 0 0 0 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36a12 12 0 0 1-11.3-8l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>';
+const BM=()=>store.get('ieum:bm')||[], isBM=r=>BM().some(x=>x.r===r);
+function toggleBM(r){ const l=BM(); const i=l.findIndex(x=>x.r===r); if(i>=0) l.splice(i,1); else l.unshift({r,t:Date.now()}); store.set('ieum:bm',l); return i<0; }
+const ORGS=()=>store.get('ieum:orgs')||[], isOrg=id=>ORGS().some(x=>x.id===id);
+function toggleOrg(o){ const l=ORGS(); const i=l.findIndex(x=>x.id===o.id); if(i>=0) l.splice(i,1); else l.unshift({...o,t:Date.now()}); store.set('ieum:orgs',l); return i<0; }
+const HIST=()=>store.get('ieum:hist')||[], REM=()=>store.get('ieum:rem')||[];
+const MYCATS=()=>{ const c=store.get('ieum:cats'); return Array.isArray(c)?c.filter(x=>CATKEYS.includes(x)):[]; };
+const HIST_TYPES=['guide','hub','find','services','prepare','htype','insurance'];
+function histAdd(r){ if(store.get('ieum:histoff')) return; const l=HIST().filter(x=>x.r!==r); if(l[0]&&l[0].r===r) return; l.unshift({r,t:Date.now()}); store.set('ieum:hist',l.slice(0,60)); }
+function svcOrg(s){ return {id:'s:'+s.name,name:s.name,ko:s.ko||'',num:s.num||'',alt:s.alt||'',address:s.address||'',addrEn:s.addrEn||'',hours:s.hours||'',site:s.site||'',r:'support'}; }
+function linkOrg(l){ return {id:'l:'+(l.href||l.tel||l.call),name:l.label,num:l.tel||l.call||'',site:l.href||'',r:curRoute()}; }
+const orgAttr=o=>esc(encodeURIComponent(JSON.stringify(o)));
+function orgSaveBtn(o,big){ const on=isOrg(o.id);
+  return big?`<button type="button" class="btn btn-ghost osave" data-org="${orgAttr(o)}" aria-pressed="${on}">${svg(IC.bm,on)}<span>${on?'Saved':'Save contact'}</span></button>`
+    :`<button type="button" class="lsave osave" data-org="${orgAttr(o)}" aria-pressed="${on}" aria-label="Save contact" title="Save contact">${svg(IC.bm,on)}</button>`; }
+function whereItem(l){ if(!(l.official&&l.href)&&!l.tel&&!l.call) return linkItem(l); return `<div class="lnkw">${linkItem(l)}${orgSaveBtn(linkOrg(l))}</div>`; }
+function saveBtn(r){ const on=isBM(r); return `<button type="button" class="sharebtn savebtn" data-bm="${r}" aria-pressed="${on}">${svg(IC.bm,on)}<span class="sb-l">${on?'Saved':'Save'}</span></button>`; }
+function progList(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); const m=k.match(/^(j?chk):(.+)$/); if(!m||!P[m[2]]) continue;
+    const d=(store.get(k)||[]).length; if(!d) continue; const p=P[m[2]];
+    const n=m[1]==='chk'?(p.type==='prepare'?20:(p.needs||[]).length):((p.blocks||[]).find(b=>b.prog)||{}).prog||0; if(n) out.push({r:m[2],d:Math.min(d,n),n}); } }catch(e){}
+  return out.sort((a,b)=>(a.d/a.n)-(b.d/b.n)); }
+const dot=r=>`<span class="mdot c-${catOf(r)}"></span>`;
+const catName=r=>(CATS.find(c=>c[0]===catOf(r))||[])[1]||(r.startsWith('support')?'Find support':'');
+
+/* ---------- dates ---------- */
+const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function daysFrom(ds){ const [y,m,d]=ds.split('-').map(Number); const a=new Date(y,m-1,d), t=new Date(); t.setHours(0,0,0,0); return Math.round((a-t)/864e5); }
+function relDay(n){ try{ return new Intl.RelativeTimeFormat(state.lang==='en'?'en':state.lang,{numeric:'auto'}).format(n,'day'); }catch(e){ return n===0?'today':n===1?'tomorrow':n>0?`in ${n} days`:`${-n} days ago`; } }
+function fmtDay(ds){ const [y,m,d]=ds.split('-').map(Number); try{ return new Intl.DateTimeFormat(state.lang,{weekday:'short',day:'numeric',month:'short',year:y!==new Date().getFullYear()?'numeric':undefined}).format(new Date(y,m-1,d)); }catch(e){ return ds; } }
+function fmtTime(ts){ try{ return new Intl.DateTimeFormat(state.lang,{hour:'numeric',minute:'2-digit'}).format(new Date(ts)); }catch(e){ return ''; } }
+function fmtHM(hm){ const [h,m]=hm.split(':').map(Number); const d=new Date(); d.setHours(h,m,0,0); return fmtTime(+d); }
+const capFirst=s=>s?s[0].toUpperCase()+s.slice(1):s;
+
+/* ---------- pages ---------- */
+Object.assign(P,{
+  account:{type:'account',title:'My account',kicker:'My IEUM',mine:true},
+  saved:{type:'saved',title:'Saved',kicker:'My IEUM',mine:true},
+  history:{type:'history',title:'History',kicker:'My IEUM',mine:true},
+  reminders:{type:'reminders',title:'Reminders',kicker:'My IEUM',mine:true},
+  preferences:{type:'preferences',title:'Preferences',kicker:'My IEUM',mine:true}});
+const MYNAV=[['account','My account',IC.user],['saved','Saved',IC.bm],['history','History',IC.clock],['reminders','Reminders',IC.bell],['preferences','Preferences',IC.sliders]];
+function mytabs(r){ return `<nav class="mytabs" aria-label="My IEUM">${MYNAV.map(([k,l,ic])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${svg(ic,0,17)}<span>${l}</span></a>`).join('')}</nav>`; }
+function myhero(r,h1,lede){ return `${crumbs(r)}${mytabs(r)}<div class="hero myhero"><div class="kicker mono">My IEUM</div><h1>${h1}</h1>${lede?`<p class="lede">${lede}</p>`:''}</div>`; }
+function syncNudge(){ if(ACCT.user) return `<p class="syncline" id="syncstat">${syncText()}</p>`;
+  return `<div class="nudge">${svg(IC.sync,0,20)}<p><b>Saved on this device only.</b> <span>Sign in to keep these on your phone and computer.</span></p><a class="btn btn-ghost" href="#account">Sign in ${I.arrow}</a></div>`; }
+function emptyBox(t,d,cta){ return `<div class="myempty"><b>${t}</b><p>${d}</p>${cta||''}</div>`; }
+
+R.saved=(r,p)=>{ const bm=BM().filter(x=>P[x.r]), orgs=ORGS(), pr=progList();
+  return `<div class="wrap my">${myhero(r,'Saved','Guides and contacts you saved, and checklists you have started.')}${syncNudge()}
+  <section class="block"><header><span class="mono lbl">Saved guides</span><span class="progress">${bm.length}</span></header>
+    ${bm.length?`<ul class="mylist">${bm.map(x=>`<li><a href="#${x.r}">${dot(x.r)}<span class="t"><b>${titleOf(x.r)}</b><small>${catName(x.r)}</small></span></a><button type="button" class="iconbtn" data-unbm="${x.r}" aria-label="Remove from saved" title="Remove">${svg(IC.x,0,16)}</button></li>`).join('')}</ul>`
+      :emptyBox('No saved guides yet','Tap <b>Save</b> at the top of any guide to keep it here.',`<a class="btn btn-ghost" href="#home">Browse guides ${I.arrow}</a>`)}</section>
+  <section class="block"><header><span class="mono lbl">Saved organisations</span><span class="progress">${orgs.length}</span></header>
+    ${orgs.length?`<div class="orgcards">${orgs.map(orgCard).join('')}</div>`
+      :emptyBox('No saved contacts yet','Tap the bookmark next to an official office or support organisation to keep its phone number and address here.',`<a class="btn btn-ghost" href="#support">Find support ${I.arrow}</a>`)}</section>
+  <section class="block"><header><span class="mono lbl">Checklists in progress</span><span class="progress">${pr.length}</span></header>
+    ${pr.length?`<ul class="mylist prog">${pr.map(x=>`<li><a href="#${x.r}">${dot(x.r)}<span class="t"><b>${titleOf(x.r)}</b><small><span class="pbar"><i style="width:${Math.round(x.d/x.n*100)}%"></i></span><span>${x.d}/${x.n} done</span></small></span>${I.arrow}</a></li>`).join('')}</ul>`
+      :emptyBox('No checklists started','Guides with a “What you may need” list remember the items you tick.','')}</section>
+  <div style="height:32px"></div></div>`; };
+function orgCard(o){ return `<article class="orgc"><header><h3>${esc(o.name)}${o.ko?`<small class="rom" style="font-style:normal">${esc(o.ko)}</small>`:''}</h3>
+  <button type="button" class="iconbtn" data-unorg="${esc(o.id)}" aria-label="Remove contact" title="Remove">${svg(IC.x,0,16)}</button></header>
+  ${o.address?`<p class="oaddr"><span class="ko" style="user-select:all">${esc(o.address)}</span>${o.addrEn?`<br><small>${esc(o.addrEn)}</small>`:''}</p>`:''}
+  ${o.hours?`<p class="ohrs"><b>Hours</b> ${esc(o.hours)}</p>`:''}
+  <div class="acts">${o.num?`<a class="btn btn-primary" href="tel:${esc(o.num.replace(/-/g,''))}">${I.phone} Call ${esc(o.num)}</a>`:''}${o.site?`<a class="btn btn-ghost" href="${esc(o.site)}" target="_blank" rel="noopener">Website ${I.out}</a>`:''}${o.address?`<a class="btn btn-ghost" href="https://map.naver.com/p/search/${encodeURIComponent(o.address)}" target="_blank" rel="noopener">Directions ${I.out}</a>`:''}</div></article>`; }
+
+R.history=(r,p)=>{ const h=HIST().filter(x=>P[x.r]), off=!!store.get('ieum:histoff'); const groups=[]; let cur=null;
+  h.forEach(x=>{ const k=dayKey(new Date(x.t)); if(!cur||cur.k!==k){ cur={k,items:[]}; groups.push(cur);} cur.items.push(x); });
+  return `<div class="wrap my">${myhero(r,'History','Pages you opened recently, so you can go straight back.')}${syncNudge()}
+  <div class="histbar"><label class="switch"><input type="checkbox" id="histon" ${off?'':'checked'}><span class="sw"></span><span>Remember pages I open</span></label>
+    ${h.length?`<button type="button" class="btn btn-ghost" data-histclear>${svg(IC.trash,0,16)} Clear history</button>`:''}</div>
+  ${groups.length?groups.map(g=>{ const n=daysFrom(g.k); return `<section class="block hday"><header><span class="mono lbl">${n>=-1?capFirst(relDay(n)):fmtDay(g.k)}</span></header>
+    <ul class="mylist">${g.items.map(x=>`<li><a href="#${x.r}">${dot(x.r)}<span class="t"><b>${titleOf(x.r)}</b><small>${catName(x.r)}</small></span><time class="mono">${fmtTime(x.t)}</time></a><button type="button" class="iconbtn" data-unhist="${x.r}" aria-label="Remove from history" title="Remove">${svg(IC.x,0,16)}</button></li>`).join('')}</ul></section>`; }).join('')
+   :`<section class="block">${emptyBox(off?'History is paused':'No history yet',off?'Turn on “Remember pages I open” to keep a list of guides you visit.':'Guides you open will appear here.',`<a class="btn btn-ghost" href="#home">Browse guides ${I.arrow}</a>`)}</section>`}
+  <div style="height:32px"></div></div>`; };
+
+const remSort=(a,b)=>(a.date+(a.time||'99'))<(b.date+(b.time||'99'))?-1:1;
+function remGuides(){ const seen=new Set(), out=[]; [...BM(),...HIST()].forEach(x=>{ if(P[x.r]&&!seen.has(x.r)&&!P[x.r].mine){ seen.add(x.r); out.push(x.r);} }); return out.slice(0,25); }
+R.reminders=(r,p)=>{ const all=REM(), up=all.filter(x=>!x.done&&daysFrom(x.date)>=0).sort(remSort), past=all.filter(x=>x.done||daysFrom(x.date)<0).sort(remSort).reverse();
+  const today=dayKey(new Date()), gs=remGuides(), pre=REM_FROM&&P[REM_FROM]?REM_FROM:''; REM_FROM=null;
+  return `<div class="wrap my">${myhero(r,'Reminders','Keep track of appointments and deadlines, like a visa renewal or the day your contract ends.')}${syncNudge()}
+  <div class="remgrid"><section class="block remform"><header><span class="mono lbl">Add a reminder</span></header>
+    <form id="rem-form" autocomplete="off">
+      <label class="fld"><span>What is it?</span><input name="title" required maxlength="120" placeholder="e.g. Renew residence card at immigration office"></label>
+      <div class="fld2"><label class="fld"><span>Date</span><input name="date" type="date" required min="${today}" value="${today}"></label>
+      <label class="fld"><span>Time <i>(optional)</i></span><input name="time" type="time"></label></div>
+      <label class="fld"><span>Related guide <i>(optional)</i></span><select name="r"><option value="">None</option>${gs.concat(pre&&!gs.includes(pre)?[pre]:[]).map(x=>`<option value="${x}" ${x===pre?'selected':''}>${titleOf(x)}</option>`).join('')}</select></label>
+      <label class="fld"><span>Notes <i>(optional)</i></span><textarea name="note" rows="2" maxlength="500" placeholder="Documents to bring, address, phone number…"></textarea></label>
+      <button class="btn btn-primary" type="submit">${svg(IC.plus,0,16)} Add reminder</button>
+      <p class="small">Reminders show here and on the home page. Use <b>Add to calendar</b> to get an alert on your phone.</p>
+    </form></section>
+  <div><section class="block"><header><span class="mono lbl">Coming up</span><span class="progress">${up.length}</span></header>
+    ${up.length?`<ul class="remlist">${up.map(remItem).join('')}</ul>`:emptyBox('Nothing coming up','Add an appointment or deadline and it will appear here.','')}</section>
+  ${past.length?`<section class="block"><header><span class="mono lbl">Done or past</span><span class="progress">${past.length}</span></header><ul class="remlist past">${past.map(remItem).join('')}</ul></section>`:''}</div></div>
+  <div style="height:32px"></div></div>`; };
+let REM_FROM=null;
+function remItem(x){ const n=daysFrom(x.date), soon=!x.done&&n>=0&&n<=3;
+  return `<li class="rem${x.done?' done':''}${soon?' near':''}"><div class="rdate"><b>${fmtDay(x.date)}</b><span>${x.time?fmtHM(x.time)+' · ':''}${x.done?'Done':capFirst(relDay(n))}</span></div>
+  <div class="rbody"><b class="rt">${esc(x.title)}</b>${x.note?`<p>${esc(x.note).replace(/\n/g,'<br>')}</p>`:''}${x.r&&P[x.r]?`<a class="rlink" href="#${x.r}">${dot(x.r)}${titleOf(x.r)} →</a>`:''}
+  <div class="racts"><button type="button" class="chipbtn" data-remdone="${x.id}">${svg(IC.check,0,15)} ${x.done?'Not done':'Mark done'}</button>
+    <button type="button" class="chipbtn" data-remics="${x.id}">${svg(IC.cal,0,15)} Add to calendar</button>
+    <a class="chipbtn" href="${gcalUrl(x)}" target="_blank" rel="noopener">${svg(IC.out,0,15)} Google Calendar</a>
+    <button type="button" class="chipbtn danger" data-remdel="${x.id}">${svg(IC.trash,0,15)} Delete</button></div></div></li>`; }
+const icsD=(ds,hm)=>ds.replace(/-/g,'')+(hm?'T'+hm.replace(':','')+'00':'');
+function icsEnd(x){ if(x.time){ const [y,m,d]=x.date.split('-').map(Number), [h,mi]=x.time.split(':').map(Number); const e=new Date(y,m-1,d,h+1,mi); return dayKey(e).replace(/-/g,'')+'T'+String(e.getHours()).padStart(2,'0')+String(e.getMinutes()).padStart(2,'0')+'00'; }
+  const [y,m,d]=x.date.split('-').map(Number); return dayKey(new Date(y,m-1,d+1)).replace(/-/g,''); }
+function gcalUrl(x){ const det=[x.note||'',x.r&&P[x.r]?'Guide: '+location.origin+(PATHMODE?href(x.r):location.pathname+'#'+x.r):''].filter(Boolean).join('\n\n');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.title)+'&dates='+icsD(x.date,x.time)+'/'+icsEnd(x)+(x.time?'&ctz=Asia/Seoul':'')+'&details='+encodeURIComponent(det); }
+function icsFile(x){ const e=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'); const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Project IEUM//Reminders//EN','BEGIN:VEVENT','UID:'+x.id+'@projectieum.com','DTSTAMP:'+now,
+    x.time?'DTSTART;TZID=Asia/Seoul:'+icsD(x.date,x.time):'DTSTART;VALUE=DATE:'+icsD(x.date), x.time?'DTEND;TZID=Asia/Seoul:'+icsEnd(x):'DTEND;VALUE=DATE:'+icsEnd(x),
+    'SUMMARY:'+e(x.title)]; if(x.note) L.push('DESCRIPTION:'+e(x.note));
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(x.title),'TRIGGER:'+(x.time?'-PT2H':'-PT15H'),'END:VALARM','END:VEVENT','END:VCALENDAR');
+  const b=new Blob([L.join('\r\n')],{type:'text/calendar'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='ieum-reminder.ics'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); }
+
+function langPicker(){ return `<div class="langgrid" role="group" aria-label="Preferred language">${UILANGS.map(([k,v])=>`<button type="button" data-lang="${k}" aria-pressed="${k===state.lang}">${v}</button>`).join('')}</div>`; }
+function topicPicker(cls){ const my=MYCATS(); return `<div class="topics ${cls||''}" role="group" aria-label="Topics">${CATS.map(([k,l,ic])=>`<button type="button" class="topic c-${k}" data-pick="${k}" aria-pressed="${my.includes(k)}">${I[ic]}<span>${l}</span></button>`).join('')}</div>`; }
+function prefsBlock(){ return `<section class="block prefs"><header><span class="mono lbl">Preferred language</span></header>
+  <p class="small" style="margin:0 0 14px">IEUM opens in this language every time${ACCT.user?' on every device you sign in on':''}.</p>${langPicker()}</section>
+  <section class="block prefs"><header><span class="mono lbl">What do you need help with?</span></header>
+  <p class="small" style="margin:0 0 14px">Choose the topics that matter to you. The home page shows these first. Choose none to see everything.</p>${topicPicker()}</section>`; }
+R.preferences=(r,p)=>`<div class="wrap my">${myhero(r,'Preferences','Choose your language and the topics you need help with.')}${syncNudge()}${prefsBlock()}<div style="height:32px"></div></div>`;
+let AUTH_MODE='signin';
+R.account=(r,p)=>{ const u=ACCT.user;
+  const pv=ACCT.mode==='preview'?`<div class="pvnote"><b>Preview mode</b> Accounts are not connected yet. Anything you create here stays in this browser only.</div>`:'';
+  if(ACCT.booting) return `<div class="wrap my">${myhero(r,'My account','')}<section class="block"><p class="small">Loading your account…</p></section></div>`;
+  if(u){ const n={saved:BM().length+ORGS().length,history:HIST().length,reminders:REM().filter(x=>!x.done&&daysFrom(x.date)>=0).length,prog:progList().length};
+    return `<div class="wrap my">${myhero(r,`Hello${u.name?', '+esc(u.name):''}`,'')}${pv}
+    <div class="whoami"><span class="ava"><span>${esc((u.name||u.email||'?').trim()[0]||'?').toUpperCase()}</span></span><div><b>${esc(u.email)}</b><p class="syncline" id="syncstat">${syncText()}</p></div></div>
+    <div class="mytiles">${[['saved','Saved',IC.bm,n.saved,'guides and contacts'],['reminders','Reminders',IC.bell,n.reminders,'coming up'],['history','History',IC.clock,n.history,'recent pages'],['preferences','Preferences',IC.sliders,UILANGS.find(x=>x[0]===state.lang)[2],'language and topics']].map(([k,l,ic,c,s])=>`<a class="mytile" href="#${k}"><span class="mt-ico">${svg(ic,0,20)}</span><b>${l}</b><span class="mt-n">${c}</span><small>${s}</small></a>`).join('')}</div>
+    <div class="profgrid"><section class="block"><header><span class="mono lbl">Your name</span></header>
+      <form id="name-form" autocomplete="off">
+        <label class="fld"><span>Name</span><input name="name" maxlength="60" autocomplete="name" value="${esc(u.name||'')}" placeholder="How IEUM greets you"></label>
+        <p class="err" id="nameerr" role="alert" hidden></p><button class="btn btn-ghost" type="submit">Save name</button></form></section>
+      <section class="block"><header><span class="mono lbl">${u.pw===false?'Password':'Change password'}</span></header>
+      ${u.pw===false?`<div><p class="small" style="margin-top:0">You sign in with Google, so your password is managed by your Google account.</p></div>`
+      :`<form id="pw-form" autocomplete="off">
+        <label class="fld"><span>Current password</span><span class="pwrow"><input name="cur" type="password" autocomplete="current-password" required><button type="button" class="pwshow" data-pwshow>Show</button></span></label>
+        <label class="fld"><span>New password</span><span class="pwrow"><input name="nw" type="password" autocomplete="new-password" required minlength="8"><button type="button" class="pwshow" data-pwshow>Show</button></span><small class="hint">At least 8 characters</small></label>
+        <label class="fld"><span>Confirm new password</span><span class="pwrow"><input name="nw2" type="password" autocomplete="new-password" required minlength="8"><button type="button" class="pwshow" data-pwshow>Show</button></span></label>
+        <p class="err" id="pwerr" role="alert" hidden></p><button class="btn btn-ghost" type="submit">Change password</button></form>`}</section></div>
+    <section class="block"><header><span class="mono lbl">Account</span></header><div class="acctacts">
+      <button type="button" class="btn btn-ghost" data-signout>Sign out</button>
+      <button type="button" class="btn btn-ghost danger" data-delacct>Delete account</button></div>
+      <div class="delconf" id="delconf" hidden><p><b>Delete your account?</b> This removes your saved guides, contacts, checklists, history and reminders from IEUM. This cannot be undone.</p>
+      <div class="acctacts"><button type="button" class="btn btn-primary dangerfill" data-delyes>Yes, delete my account</button><button type="button" class="btn btn-ghost" data-delno>Cancel</button></div><p class="err" id="delerr" hidden></p></div>
+    </section><div style="height:32px"></div></div>`; }
+  const m=AUTH_MODE;
+  return `<div class="wrap my">${crumbs(r)}${mytabs(r)}${pv}
+  <div class="authwrap"><div class="authintro"><div class="kicker mono">My IEUM</div><h1>${m==='signup'?'Create your free account':m==='reset'?'Reset your password':'Sign in to IEUM'}</h1>
+    <p class="lede">An account is optional. Everything works without one. Signing in keeps your things the same on every device.</p>
+    <ul class="perks">${[[IC.bm,'Saved guides and official contacts'],[IC.list,'Checklist progress in every guide'],[IC.bell,'Reminders for appointments and deadlines'],[IC.clock,'Pages you opened recently'],[I.globe,'Your language and topics']].map(([ic,t])=>`<li><span>${ic.startsWith('<svg')?ic:svg(ic,0,18)}</span>${t}</li>`).join('')}</ul></div>
+  <section class="block authcard">
+    ${m!=='reset'?`<div class="authtabs" role="tablist"><button type="button" role="tab" data-amode="signin" aria-selected="${m==='signin'}">Sign in</button><button type="button" role="tab" data-amode="signup" aria-selected="${m==='signup'}">Create account</button></div>`:''}
+    <form id="auth-form" data-mode="${m}" novalidate>
+      ${m==='signup'?`<label class="fld"><span>Name <i>(optional)</i></span><input name="name" autocomplete="name" maxlength="60"></label>`:''}
+      <label class="fld"><span>Email</span><input name="email" type="email" autocomplete="email" required inputmode="email"></label>
+      ${m!=='reset'?`<label class="fld"><span>Password</span><span class="pwrow"><input name="pw" type="password" autocomplete="${m==='signup'?'new-password':'current-password'}" required minlength="8"><button type="button" class="pwshow" data-pwshow>Show</button></span>${m==='signup'?'<small class="hint">At least 8 characters</small>':''}</label>`:''}
+      ${m==='signup'?`<label class="fld"><span>Confirm password</span><span class="pwrow"><input name="pw2" type="password" autocomplete="new-password" required minlength="8"><button type="button" class="pwshow" data-pwshow>Show</button></span></label>`:''}
+      <p class="err" id="autherr" role="alert" hidden></p><p class="ok" id="authok" role="status" hidden></p>
+      <button class="btn btn-primary wide" type="submit">${m==='signup'?'Create account':m==='reset'?'Send reset link':'Sign in'}</button>
+      ${m==='signin'?`<button type="button" class="linkbtn" data-amode="reset">Forgot your password?</button>`:''}
+      ${m==='reset'?`<button type="button" class="linkbtn" data-amode="signin">← Back to sign in</button>`:''}
+    </form>
+    ${m!=='reset'?`<div class="or"><span>or</span></div><button type="button" class="btn btn-ghost wide gbtn" data-google>${G_LOGO} Continue with Google</button>`:''}
+    ${m==='signup'?`<p class="small">By creating an account you agree that IEUM stores your saved items so they can sync. You can delete your account at any time.</p>`:''}
+  </section></div>
+  <div style="height:40px"></div></div>`; };
+
+/* ---------- home: pick up where you left off + upcoming reminders ---------- */
+function homeMine(){ const h=HIST().filter(x=>P[x.r]).slice(0,4), b=BM().filter(x=>P[x.r]).slice(0,4);
+  const due=REM().filter(x=>!x.done&&daysFrom(x.date)>=0&&daysFrom(x.date)<=7).sort(remSort);
+  let html=due.length?`<a class="remstrip" href="#reminders">${svg(IC.bell,0,20)}<span><b>${esc(due[0].title)}</b><small>${fmtDay(due[0].date)}${due[0].time?' · '+fmtHM(due[0].time):''} · ${capFirst(relDay(daysFrom(due[0].date)))}${due.length>1?` · +${due.length-1}`:''}</small></span>${I.arrow}</a>`:'';
+  if(h.length||b.length) html+=`<div class="mine">${[['Recently viewed','history',h],['Saved guides','saved',b]].filter(x=>x[2].length).map(([t,k,l])=>`<div class="minecol"><div class="minehead"><h2>${t}</h2><a href="#${k}">See all ${I.arrow}</a></div>
+    <ul class="mylist compact">${l.map(x=>`<li><a href="#${x.r}">${dot(x.r)}<span class="t"><b>${titleOf(x.r)}</b></span>${I.arrow}</a></li>`).join('')}</ul></div>`).join('')}</div>`;
+  return html?`<section class="section minesec">${html}</section>`:''; }
+
+/* ---------- report outdated information ---------- */
+function reportLine(r){ return `<p class="repline">${svg(IC.rep,0,16)}<span>Something on this page out of date or wrong?</span> <button type="button" class="linkbtn" data-report="${r}">Report it</button></p>`; }
+const REPKINDS=[['contact','Phone number or address'],['link','A link does not work'],['changed','Rules or steps have changed'],['translation','Translation problem'],['other','Something else']];
+let REP_RET=null, REP_LAST=0;
+function openReport(r){ REP_RET=document.activeElement; let m=$('#rep-modal'); if(m) m.remove();
+  m=document.createElement('div'); m.className='mm'; m.id='rep-modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-labelledby','rep-t');
+  m.innerHTML=`<div class="mm-back" data-repclose></div><div class="mm-panel rep-panel"><div class="mm-head"><b id="rep-t">Report outdated information</b><button type="button" class="mm-x" data-repclose aria-label="Close">${svg(IC.x)}</button></div>
+  <form class="rep-body" id="rep-form" data-r="${esc(r)}"><p class="reppage">${dot(r)}<span>${P[r]?titleOf(r):'Project IEUM'}</span></p>
+    <fieldset class="repkinds"><legend>What looks wrong?</legend>${REPKINDS.map(([k,l],i)=>`<label><input type="radio" name="kind" value="${k}" ${i===0?'checked':''}><span>${l}</span></label>`).join('')}</fieldset>
+    <label class="fld"><span>Tell us what is wrong</span><textarea name="text" rows="4" maxlength="1500" required placeholder="For example: the phone number for this office no longer works."></textarea></label>
+    <label class="fld"><span>Your email <i>(optional, only if you would like a reply)</i></span><input name="email" type="email" maxlength="120" autocomplete="email" value="${ACCT.user?esc(ACCT.user.email):''}"></label>
+    <p class="err" id="reperr" role="alert" hidden></p>
+    <div class="acctacts"><button class="btn btn-primary" type="submit">Send report</button><button type="button" class="btn btn-ghost" data-repclose>Cancel</button></div>
+    <p class="small">Reports go to the Project IEUM team. Please do not include private details such as your ID or card numbers.</p></form></div>`;
+  document.body.appendChild(m); document.documentElement.style.overflow='hidden'; if(I_SHOW!=='en') applyLang(m); m.querySelector('textarea').focus(); }
+function closeReport(){ const m=$('#rep-modal'); if(!m) return; m.remove(); document.documentElement.style.overflow=''; if(REP_RET&&REP_RET.focus) REP_RET.focus(); }
+
+/* ---------- toast ---------- */
+function toast(t){ let el=$('#toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
+  el.textContent=t; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2600); }
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{ const t=e.target; if(!t.closest) return;
+  const bm=t.closest('[data-bm]'); if(bm){ const on=toggleBM(bm.dataset.bm); document.querySelectorAll(`[data-bm="${bm.dataset.bm}"]`).forEach(b=>{ b.setAttribute('aria-pressed',on); b.querySelector('svg').outerHTML=svg(IC.bm,on); b.querySelector('.sb-l').textContent=on?'Saved':'Save'; }); toast(on?'Saved. Find it any time in Saved.':'Removed from Saved.'); return; }
+  const og=t.closest('[data-org]'); if(og){ let o; try{o=JSON.parse(decodeURIComponent(og.dataset.org));}catch(_){return} const on=toggleOrg(o);
+    document.querySelectorAll('.osave').forEach(b=>{ try{ if(JSON.parse(decodeURIComponent(b.dataset.org)).id!==o.id) return; }catch(_){return} b.setAttribute('aria-pressed',on); b.querySelector('svg').outerHTML=svg(IC.bm,on); const s=b.querySelector('span'); if(s) s.textContent=on?'Saved':'Save contact'; });
+    toast(on?'Contact saved to your list.':'Contact removed.'); return; }
+  const ub=t.closest('[data-unbm]'); if(ub){ toggleBM(ub.dataset.unbm); render(); return; }
+  const uo=t.closest('[data-unorg]'); if(uo){ store.set('ieum:orgs',ORGS().filter(x=>x.id!==uo.dataset.unorg)); render(); return; }
+  const uh=t.closest('[data-unhist]'); if(uh){ store.set('ieum:hist',HIST().filter(x=>x.r!==uh.dataset.unhist)); render(); return; }
+  if(t.closest('[data-histclear]')){ store.set('ieum:hist',[]); render(); toast('History cleared.'); return; }
+  const pk=t.closest('[data-pick]'); if(pk){ const my=MYCATS(), k=pk.dataset.pick; store.set('ieum:cats', my.includes(k)?my.filter(x=>x!==k):CATKEYS.filter(x=>x===k||my.includes(x)));
+    if(curRoute()==='home') render(); else document.querySelectorAll(`[data-pick="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',String(!my.includes(k)))); return; }
+  if(t.closest('[data-catsall]')){ store.set('ieum:cats',[]); render(); return; }
+  const am=t.closest('[data-amode]'); if(am){ AUTH_MODE=am.dataset.amode; render(); const f=$('#auth-form input'); if(f) f.focus(); return; }
+  const ps=t.closest('[data-pwshow]'); if(ps){ const i=ps.parentElement.querySelector('input'); const sh=i.type==='password'; i.type=sh?'text':'password'; ps.textContent=sh?'Hide':'Show'; return; }
+  if(t.closest('[data-google]')){ const b=t.closest('[data-google]'); b.disabled=true; try{ const u=await BK.google(); await acctSignedIn(u); }catch(err){ const er=$('#autherr'); if(er){ er.textContent=authMsg(err); er.hidden=false; } } b.disabled=false; return; }
+  if(t.closest('[data-signout]')){ acctSignOut(); return; }
+  if(t.closest('[data-delacct]')){ $('#delconf').hidden=false; return; }
+  if(t.closest('[data-delno]')){ $('#delconf').hidden=true; return; }
+  if(t.closest('[data-delyes]')){ const u=ACCT.user; try{ await BK.del(u); if(ACCT.unwatch) ACCT.unwatch(); ACCT.user=null; lsSet('ieum-signed',null);
+      ACCT_APPLY=true; Object.keys(localSnapshot()).forEach(k=>{ if(k!=='lang') lsSet(k,null); }); mtSet({}); ACCT_APPLY=false; acctUI(); render(); toast('Your account has been deleted.'); }
+    catch(err){ const d=$('#delerr'); d.textContent=authMsg(err); d.hidden=false; } return; }
+  const rp=t.closest('[data-report]'); if(rp){ e.preventDefault(); openReport(rp.dataset.report||curRoute()); return; }
+  if(t.closest('[data-repclose]')){ closeReport(); return; }
+  const rd=t.closest('[data-remdone]'); if(rd){ store.set('ieum:rem',REM().map(x=>x.id===rd.dataset.remdone?{...x,done:!x.done,t:Date.now()}:x)); render(); return; }
+  const rdel=t.closest('[data-remdel]'); if(rdel){ store.set('ieum:rem',REM().filter(x=>x.id!==rdel.dataset.remdel)); render(); toast('Reminder deleted.'); return; }
+  const ri=t.closest('[data-remics]'); if(ri){ const x=REM().find(y=>y.id===ri.dataset.remics); if(x) icsFile(x); return; }
+  const ra=t.closest('[data-remadd]'); if(ra){ REM_FROM=ra.dataset.remadd; }
+});
+document.addEventListener('change',e=>{ if(e.target.id==='histon'){ store.set('ieum:histoff',!e.target.checked); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#rep-modal')) closeReport(); });
+document.addEventListener('submit',async e=>{ const f=e.target;
+  if(f.id==='auth-form'){ e.preventDefault(); const er=$('#autherr'), ok=$('#authok'), mode=f.dataset.mode, fd=new FormData(f);
+    const email=String(fd.get('email')||'').trim(), pw=String(fd.get('pw')||''), name=String(fd.get('name')||'').trim(); er.hidden=true; ok.hidden=true;
+    const fail=m=>{ er.textContent=m; er.hidden=false; if(I_SHOW!=='en') applyLang(er); };
+    if(!/^\S+@\S+\.\S+$/.test(email)) return fail('Please enter a valid email address.');
+    if(mode==='signup'&&pw!==String(fd.get('pw2')||'')) return fail('The passwords do not match.');
+    if(mode!=='reset'&&pw.length<8) return fail(mode==='signup'?'Please use a password with at least 8 characters.':'The email or password is not correct.');
+    const btn=f.querySelector('[type=submit]'); btn.disabled=true;
+    try{ if(mode==='reset'){ await BK.reset(email); ok.textContent='If an account exists for this email, we sent a link to reset your password.'; ok.hidden=false; }
+      else { const u=mode==='signup'?await BK.signUp(name,email,pw):await BK.signIn(email,pw); await acctSignedIn(u); } }
+    catch(err){ fail(authMsg(err)); }
+    btn.disabled=false; return; }
+  if(f.id==='name-form'){ e.preventDefault(); const n=String(new FormData(f).get('name')||'').trim().slice(0,60), er=$('#nameerr'); er.hidden=true; const btn=f.querySelector('[type=submit]'); btn.disabled=true;
+    try{ await BK.updateName(n); ACCT.user={...ACCT.user,name:n}; acctUI(); render(); toast('Name saved.'); }catch(err){ er.textContent=authMsg(err); er.hidden=false; btn.disabled=false; } return; }
+  if(f.id==='pw-form'){ e.preventDefault(); const fd=new FormData(f), cur=String(fd.get('cur')||''), nw=String(fd.get('nw')||''), er=$('#pwerr');
+    const fail=m=>{ er.textContent=m; er.hidden=false; if(I_SHOW!=='en') applyLang(er); }; er.hidden=true;
+    if(!cur) return fail('Please enter your current password.');
+    if(nw.length<8) return fail('Please use a password with at least 8 characters.');
+    if(nw!==String(fd.get('nw2')||'')) return fail('The new passwords do not match.');
+    const btn=f.querySelector('[type=submit]'); btn.disabled=true;
+    try{ await BK.changePw(cur,nw); f.reset(); toast('Password changed.'); }
+    catch(err){ const c=err&&err.code; fail(c==='auth/wrong-password'||c==='auth/invalid-credential'?'Your current password is not correct.':authMsg(err)); }
+    btn.disabled=false; return; }
+  if(f.id==='rem-form'){ e.preventDefault(); const fd=new FormData(f), title=String(fd.get('title')||'').trim(), date=String(fd.get('date')||'');
+    if(!title||!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    store.set('ieum:rem',[...REM(),{id:uid(),title,date,time:String(fd.get('time')||''),r:String(fd.get('r')||''),note:String(fd.get('note')||'').trim(),done:false,t:Date.now()}]);
+    render(); toast('Reminder added.'); return; }
+  if(f.id==='rep-form'){ e.preventDefault(); const fd=new FormData(f), text=String(fd.get('text')||'').trim(), er=$('#reperr');
+    const fail=m=>{ er.textContent=m; er.hidden=false; if(I_SHOW!=='en') applyLang(er); };
+    if(text.length<5) return fail('Please tell us what is wrong.');
+    if(Date.now()-REP_LAST<20000) return fail('Thanks — please wait a moment before sending another report.');
+    const email=String(fd.get('email')||'').trim().slice(0,120); if(email&&!/^\S+@\S+\.\S+$/.test(email)) return fail('Please enter a valid email address, or leave it empty.');
+    const btn=f.querySelector('[type=submit]'); btn.disabled=true; const r=f.dataset.r;
+    try{ await BK.report({page:r,title:P[r]?String(P[r].title):'',url:location.href.slice(0,300),lang:state.lang,kind:String(fd.get('kind')||'other'),text:text.slice(0,1500),email,uid:ACCT.user?ACCT.user.uid:null});
+      REP_LAST=Date.now(); f.innerHTML=`<div class="repdone">${svg(IC.check,0,28)}<h3>Thank you</h3><p>We will check this page and update it. Your report helps everyone who uses IEUM.</p><button type="button" class="btn btn-primary" data-repclose>Close</button></div>`; if(I_SHOW!=='en') applyLang(f); f.querySelector('button').focus(); }
+    catch(err){ btn.disabled=false; fail('We could not send your report. Check your connection and try again.'); } return; }
+});
+
 function isDark(){ const t=document.documentElement.getAttribute('data-theme'); return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches; }
 function syncTheme(){ const d=isDark(); document.documentElement.classList.toggle('is-dark',d); const b=$('#themebtn'); if(b){ b.setAttribute('aria-label', d?'Switch to light mode':'Switch to dark mode'); b.setAttribute('aria-pressed',String(d)); } }
 document.addEventListener('click',e=>{ if(!e.target.closest('#themebtn')) return; const next=isDark()?'light':'dark'; document.documentElement.setAttribute('data-theme',next); try{localStorage.setItem('ieum-theme',next)}catch(_){} syncTheme(); });
@@ -2503,6 +3169,7 @@ syncTheme();
 buildChrome();
 fixLinks(document);
 render();
+acctUI(); acctBoot();
 </script>
 </body>
 </html>
