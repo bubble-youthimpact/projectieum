@@ -16,7 +16,7 @@ document.write('<base href="'+b+'">');})();</script>
 <meta property="og:image" content="assets/logo-mark.png">
 <title>Project IEUM</title>
 <script>try{var t=localStorage.getItem("ieum-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=t1216a"><\/script>');}}catch(e){}</script>
+<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=a1216b"><\/script>');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -999,6 +999,21 @@ form>.btn,form .acctacts{margin-top:8px}
 .minesec{padding-bottom:0}.minesec+.section{padding-top:56px!important}
 .minesec+.section{padding-top:80px!important}
 .flinks{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important}
+/* legal pages */
+.legaldate{color:var(--muted);margin:14px 0 0}
+.legal{max-width:820px}
+.legal section+section{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.legal h2{display:flex;align-items:baseline;gap:12px;font-size:1.2rem;margin:0 0 10px;letter-spacing:-.01em}
+.legal h2 .mono{color:var(--sea);font-size:.75rem}
+.legal p,.legal li{color:var(--ink);line-height:1.7;margin:0}
+.legal ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.legal a{color:var(--sea);font-weight:600}
+.legalnext{margin:6px 0 0}
+.flegal{margin:14px 0 0;font-size:.82rem;display:flex;gap:16px;flex-wrap:wrap}
+.flegal a{color:var(--muted);text-decoration:none;font-weight:600}
+.flegal a:hover{color:var(--sea)}
+.authlegal{margin-top:8px!important}
+.authlegal a{color:var(--sea);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
@@ -1043,6 +1058,7 @@ form>.btn,form .acctacts{margin-top:8px}
     <div id="fcols" class="fcols"></div>
   </div>
   <p class="fdisc" style="margin:24px 0 0;font-size:.78rem;line-height:1.5;color:var(--muted)">Information may change or contain errors. Please confirm important details with the official office — Project IEUM does not take responsibility for decisions based on this guide.</p>
+  <p class="flegal"><a href="#privacy">Privacy policy</a><a href="#terms">Terms of use</a></p>
   <div class="fbottom"><span>Connecting information. Connecting people. Connecting Jeju.</span><span class="mono" style="font-size:.7rem">Information last reviewed · Sep 2026</span></div>
 </div></footer>
 <script src="assets/firebase-config.js"></script>
@@ -2240,7 +2256,7 @@ let GS_IDX=null, GS_LANG=null;
 function gsNorm(t){return (t||'').toLowerCase().normalize('NFKC').replace(/[’'".,:;!?()·\-–—/]+/g,' ').replace(/\s+/g,' ').trim();}
 function gsBuild(){
   const tr=x=>{const t=x&&trStr(x); return t&&t!==x?' '+t:'';};
-  GS_IDX=Object.entries(P).filter(([r,p])=>r!=='home'&&r!=='notfound'&&p.title&&p.type!=='soon'&&!p.mine).map(([r,p])=>{
+  GS_IDX=Object.entries(P).filter(([r,p])=>r!=='home'&&r!=='notfound'&&p.title&&p.type!=='soon'&&!p.mine&&!p.legal).map(([r,p])=>{
     const steps=(p.steps||[]).map(x=>x.t).filter(Boolean), tips=(p.tips||[]).map(x=>x.t).filter(Boolean);
     const f=(arr)=>gsNorm(arr.map(x=>x+tr(x)).join(' '));
     return {r,p,cat:catOf(r),t:f([p.title]),s:f([p.sub||'',p.q||'']),l:f([p.lede||'']),b:f([...steps,...tips])};
@@ -2622,7 +2638,7 @@ let I_SHOW='en'; /* language currently on screen; only changes once its dictiona
 function loadLang(l){
   if(l==='en'||I18N[l]) return Promise.resolve();
   if(I18N_WAIT[l]) return I18N_WAIT[l];
-  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=t1216a'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
+  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=a1216b'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
 }
 const I_PATS=[
  [/^Call (\+?[\d\-*]+)$/, (m,t)=>t.call&&t.call.replace('{0}',m[1])],
@@ -2634,6 +2650,9 @@ const I_PATS=[
  [/^Verified (\w+) (\d{4})$/, (m,t)=>t.verified&&t.verified.replace('{0}',((t.months||{})[m[1]]||m[1])).replace('{1}',m[2])],
  [/^Information last reviewed · (\w+) (\d{4})$/, (m,t)=>t.reviewed&&t.reviewed.replace('{0}',((t.months||{})[m[1]]||m[1])).replace('{1}',m[2])],
  [/^Language: (.+)$/, (m,t)=>t.language&&t.language.replace('{0}',m[1])],
+ [/^(\d+)\/(\d+) done$/, (m,t)=>t.done&&t.done.replace('{0}',m[1]).replace('{1}',m[2])],
+ [/^Hello, (.+)$/, (m,t)=>t.hello&&t.hello.replace('{0}',m[1])],
+ [/^Signed in as (.+)\.$/, (m,t)=>t.signedas&&t.signedas.replace('{0}',m[1])],
  [/^(.+) · Project IEUM$/, (m,t,d)=>d.m[m[1]]?d.m[m[1]]+' · Project IEUM':null],
 ];
 function trStr(s){
@@ -2949,7 +2968,7 @@ R.saved=(r,p)=>{ const bm=BM().filter(x=>P[x.r]), orgs=ORGS(), pr=progList();
   return `<div class="wrap my">${myhero(r,'Saved','Guides and contacts you saved, and checklists you have started.')}${syncNudge()}
   <section class="block"><header><span class="mono lbl">Saved guides</span><span class="progress">${bm.length}</span></header>
     ${bm.length?`<ul class="mylist">${bm.map(x=>`<li><a href="#${x.r}">${dot(x.r)}<span class="t"><b>${titleOf(x.r)}</b><small>${catName(x.r)}</small></span></a><button type="button" class="iconbtn" data-unbm="${x.r}" aria-label="Remove from saved" title="Remove">${svg(IC.x,0,16)}</button></li>`).join('')}</ul>`
-      :emptyBox('No saved guides yet','Tap <b>Save</b> at the top of any guide to keep it here.',`<a class="btn btn-ghost" href="#home">Browse guides ${I.arrow}</a>`)}</section>
+      :emptyBox('No saved guides yet','Tap “Save” at the top of any guide to keep it here.',`<a class="btn btn-ghost" href="#home">Browse guides ${I.arrow}</a>`)}</section>
   <section class="block"><header><span class="mono lbl">Saved organisations</span><span class="progress">${orgs.length}</span></header>
     ${orgs.length?`<div class="orgcards">${orgs.map(orgCard).join('')}</div>`
       :emptyBox('No saved contacts yet','Tap the bookmark next to an official office or support organisation to keep its phone number and address here.',`<a class="btn btn-ghost" href="#support">Find support ${I.arrow}</a>`)}</section>
@@ -2986,7 +3005,7 @@ R.reminders=(r,p)=>{ const all=REM(), up=all.filter(x=>!x.done&&daysFrom(x.date)
       <label class="fld"><span>Related guide <i>(optional)</i></span><select name="r"><option value="">None</option>${gs.concat(pre&&!gs.includes(pre)?[pre]:[]).map(x=>`<option value="${x}" ${x===pre?'selected':''}>${titleOf(x)}</option>`).join('')}</select></label>
       <label class="fld"><span>Notes <i>(optional)</i></span><textarea name="note" rows="2" maxlength="500" placeholder="Documents to bring, address, phone number…"></textarea></label>
       <button class="btn btn-primary" type="submit">${svg(IC.plus,0,16)} Add reminder</button>
-      <p class="small">Reminders show here and on the home page. Use <b>Add to calendar</b> to get an alert on your phone.</p>
+      <p class="small">Reminders show here and on the home page. Use “Add to calendar” to get an alert on your phone.</p>
     </form></section>
   <div><section class="block"><header><span class="mono lbl">Coming up</span><span class="progress">${up.length}</span></header>
     ${up.length?`<ul class="remlist">${up.map(remItem).join('')}</ul>`:emptyBox('Nothing coming up','Add an appointment or deadline and it will appear here.','')}</section>
@@ -2994,8 +3013,8 @@ R.reminders=(r,p)=>{ const all=REM(), up=all.filter(x=>!x.done&&daysFrom(x.date)
   <div style="height:32px"></div></div>`; };
 let REM_FROM=null;
 function remItem(x){ const n=daysFrom(x.date), soon=!x.done&&n>=0&&n<=3;
-  return `<li class="rem${x.done?' done':''}${soon?' near':''}"><div class="rdate"><b>${fmtDay(x.date)}</b><span>${x.time?fmtHM(x.time)+' · ':''}${x.done?'Done':capFirst(relDay(n))}</span></div>
-  <div class="rbody"><b class="rt">${esc(x.title)}</b>${x.note?`<p>${esc(x.note).replace(/\n/g,'<br>')}</p>`:''}${x.r&&P[x.r]?`<a class="rlink" href="#${x.r}">${dot(x.r)}${titleOf(x.r)} →</a>`:''}
+  return `<li class="rem${x.done?' done':''}${soon?' near':''}"><div class="rdate"><b>${fmtDay(x.date)}</b><span>${x.time?`<span>${fmtHM(x.time)}</span> · `:''}<span>${x.done?'Done':capFirst(relDay(n))}</span></span></div>
+  <div class="rbody"><b class="rt">${esc(x.title)}</b>${x.note?`<p>${esc(x.note).replace(/\n/g,'<br>')}</p>`:''}${x.r&&P[x.r]?`<a class="rlink" href="#${x.r}">${dot(x.r)}<span>${titleOf(x.r)}</span><span aria-hidden="true">→</span></a>`:''}
   <div class="racts"><button type="button" class="chipbtn" data-remdone="${x.id}">${svg(IC.check,0,15)} ${x.done?'Not done':'Mark done'}</button>
     <button type="button" class="chipbtn" data-remics="${x.id}">${svg(IC.cal,0,15)} Add to calendar</button>
     <a class="chipbtn" href="${gcalUrl(x)}" target="_blank" rel="noopener">${svg(IC.out,0,15)} Google Calendar</a>
@@ -3063,6 +3082,7 @@ R.account=(r,p)=>{ const u=ACCT.user;
     </form>
     ${m!=='reset'?`<div class="or"><span>or</span></div><button type="button" class="btn btn-ghost wide gbtn" data-google>${G_LOGO} Continue with Google</button>`:''}
     ${m==='signup'?`<p class="small">By creating an account you agree that IEUM stores your saved items so they can sync. You can delete your account at any time.</p>`:''}
+    ${m!=='reset'?`<p class="small authlegal"><a href="#terms">Terms of use</a> · <a href="#privacy">Privacy policy</a></p>`:''}
   </section></div>
   <div style="height:40px"></div></div>`; };
 
@@ -3163,6 +3183,42 @@ document.addEventListener('submit',async e=>{ const f=e.target;
       REP_LAST=Date.now(); f.innerHTML=`<div class="repdone">${svg(IC.check,0,28)}<h3>Thank you</h3><p>We will check this page and update it. Your report helps everyone who uses IEUM.</p><button type="button" class="btn btn-primary" data-repclose>Close</button></div>`; if(I_SHOW!=='en') applyLang(f); f.querySelector('button').focus(); }
     catch(err){ btn.disabled=false; fail('We could not send your report. Check your connection and try again.'); } return; }
 });
+
+/* ---------- privacy policy and terms of use ---------- */
+const LEGAL_CONTACT='bubble.youthimpact@gmail.com', LEGAL_DATE='16 December 2026';
+const LEGAL={
+ privacy:{title:'Privacy policy',lede:'How Project IEUM collects, uses and protects your information.',sections:[
+  ['Who we are','Project IEUM (“IEUM”, “we”, “us”) is a free, multilingual guide that helps foreign residents in Jeju find information and support for housing, healthcare, work and transportation. This policy covers the website at projectieum.com.'],
+  ['Using IEUM without an account','You can use every guide without creating an account. Your saved guides and contacts, checklist progress, reminders, page history, language and topic choices are stored only in your own browser (local storage). They are not sent to us unless you sign in.'],
+  ['Information we collect when you create an account',['<b>Account details:</b> your email address, an optional name, and a securely stored password. If you choose “Continue with Google”, we receive your name, email address and a Google account ID from Google. We never see your Google password.','<b>Things you save in IEUM:</b> saved guides and organisation contacts, checklist progress, reminders and their notes, pages you opened, your preferred language and topics. These are stored so they can sync between your devices.','<b>Technical data:</b> the date and time your data was last updated.']],
+  ['Reports of outdated information','When you report outdated information, we receive the page, the type of problem, your message, the language you were reading in, and — only if you enter it — your email address. If you are signed in, the report is linked to your account ID. Please do not include sensitive personal details in reports.'],
+  ['How we use your information',['To sign you in and keep your saved items in sync across your devices.','To show your reminders and the guides most relevant to you.','To review reports and keep the guides accurate.','To reply to you, only if you gave us your email address in a report.','We do not sell your information, show advertising, or use your information to build profiles about you.']],
+  ['Google user data','If you sign in with Google, we use only your name, email address and account ID, and only to create and identify your IEUM account. We do not request access to your Gmail, contacts, calendar, Drive or any other Google data. Our use of information received from Google follows the Google API Services User Data Policy, including its Limited Use requirements.'],
+  ['Where your information is stored','Accounts and saved data are stored with Google Firebase (Firebase Authentication and Cloud Firestore), which processes data on our behalf on Google’s secure servers. Access to each account’s data is limited to that signed-in account by security rules.'],
+  ['Links to other websites','IEUM links to official government websites, support organisations and services such as Google Calendar. Those websites have their own privacy policies, and we are not responsible for them.'],
+  ['How long we keep information','We keep your account data until you delete your account. Reports are kept for as long as they are useful for improving the guides. Information stored only in your browser stays there until you clear it, sign out, or clear your browser data.'],
+  ['Your choices and rights',['<b>See or change your data:</b> everything you saved is visible on your My account, Saved, History, Reminders and Preferences pages, where you can change or remove it.','<b>Turn off history:</b> switch off “Remember pages I open” on the History page.','<b>Delete your account:</b> use “Delete account” on the My account page. This permanently deletes your account and all synced data.','<b>Other requests:</b> you can contact us to ask about, correct or delete your information.']],
+  ['Children','IEUM is intended for adults living in Jeju. We do not knowingly collect personal information from children under 14. If you believe a child has created an account, please contact us and we will delete it.'],
+  ['Changes to this policy','We may update this policy as IEUM changes. The date at the top shows when it was last updated. If we make important changes, we will show a notice on the website.'],
+  ['Contact us',`Questions about privacy: <a href="mailto:${LEGAL_CONTACT}">${LEGAL_CONTACT}</a>`]]},
+ terms:{title:'Terms of use',lede:'The rules for using Project IEUM. Please read them before you use the website or create an account.',sections:[
+  ['About these terms','These terms apply to your use of Project IEUM (“IEUM”, “we”, “us”) at projectieum.com. By using IEUM, you agree to these terms. If you do not agree, please do not use the website.'],
+  ['What IEUM provides','IEUM provides free, general information to help foreign residents in Jeju understand housing, healthcare, work, administration and transportation, and points to official offices and support organisations. Optional accounts let you save and sync your saved items, checklists, reminders, history and preferences.'],
+  ['IEUM is not professional advice','Information on IEUM is general guidance, not legal, medical, financial or immigration advice. Rules, fees, phone numbers and procedures can change and may contain errors. Always confirm important details with the official office or a qualified professional before making decisions. In an emergency, call 112 (police) or 119 (fire and medical).'],
+  ['Your account',['Accounts are optional and free.','Give accurate information and keep your password safe. You are responsible for activity on your account.','You can delete your account at any time from the My account page.','We may suspend or remove accounts that misuse IEUM.']],
+  ['Acceptable use',['Do not use IEUM for anything illegal or harmful.','Do not try to access other people’s accounts or data, disrupt the website, or get around its security.','Do not send false, abusive or spam reports, and do not include other people’s private information in reports.','Do not copy large parts of IEUM to republish them as your own.']],
+  ['Reminders','Reminders are a convenience only. IEUM does not guarantee that you will be notified. Use “Add to calendar” for alerts on your device, and keep your own record of important deadlines.'],
+  ['Links to other services','IEUM links to official and third-party websites and apps. We do not control them and are not responsible for their content, availability or practices.'],
+  ['Our content','The guides, text and design of IEUM belong to Project IEUM. You may share links to IEUM and use the information for your own personal needs.'],
+  ['Availability and changes','IEUM is provided “as is”. We may change, pause or stop parts of the website at any time. We may also update these terms; the date at the top shows the latest version, and continuing to use IEUM means you accept the updated terms.'],
+  ['Limitation of liability','To the extent allowed by law, Project IEUM is not responsible for any loss or damage resulting from decisions based on information on the website, from errors or outdated information, or from the website being unavailable.'],
+  ['Governing law','These terms are governed by the laws of the Republic of Korea.'],
+  ['Contact us',`Questions about these terms: <a href="mailto:${LEGAL_CONTACT}">${LEGAL_CONTACT}</a>`]]}};
+Object.assign(P,{privacy:{type:'legal',title:'Privacy policy',legal:true},terms:{type:'legal',title:'Terms of use',legal:true}});
+R.legal=(r,p)=>{ const L=LEGAL[r]; const other=r==='privacy'?['terms','Terms of use']:['privacy','Privacy policy'];
+  return `<div class="wrap">${crumbs(r)}<div class="hero"><div class="kicker mono">Legal</div><h1>${L.title}</h1><p class="lede">${L.lede}</p><p class="legaldate mono">Last updated · ${LEGAL_DATE}</p></div>
+  <article class="block legal">${L.sections.map(([h,b],i)=>`<section><h2><span class="mono">${String(i+1).padStart(2,'0')}</span>${h}</h2>${Array.isArray(b)?`<ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p>${b}</p>`}</section>`).join('')}</article>
+  <p class="legalnext"><a class="btn btn-ghost" href="#${other[0]}">${other[1]} ${I.arrow}</a></p><div style="height:24px"></div></div>`; };
 
 function isDark(){ const t=document.documentElement.getAttribute('data-theme'); return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches; }
 function syncTheme(){ const d=isDark(); document.documentElement.classList.toggle('is-dark',d); const b=$('#themebtn'); if(b){ b.setAttribute('aria-label', d?'Switch to light mode':'Switch to dark mode'); b.setAttribute('aria-pressed',String(d)); } }
