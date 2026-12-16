@@ -16,7 +16,7 @@ document.write('<base href="'+b+'">');})();</script>
 <meta property="og:image" content="assets/logo-mark.png">
 <title>Project IEUM</title>
 <script>try{var t=localStorage.getItem("ieum-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=a1216b"><\/script>');}}catch(e){}</script>
+<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=l1216c"><\/script>');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -1015,6 +1015,7 @@ form>.btn,form .acctacts{margin-top:8px}
 .authlegal{margin-top:8px!important}
 .authlegal a{color:var(--sea);font-weight:600;text-decoration:none}
 .authlegal{text-align:center}
+.authlegal{margin-top:20px!important}
 </style>
 </head>
 <body>
@@ -2639,7 +2640,7 @@ let I_SHOW='en'; /* language currently on screen; only changes once its dictiona
 function loadLang(l){
   if(l==='en'||I18N[l]) return Promise.resolve();
   if(I18N_WAIT[l]) return I18N_WAIT[l];
-  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=a1216b'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
+  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=l1216c'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
 }
 const I_PATS=[
  [/^Call (\+?[\d\-*]+)$/, (m,t)=>t.call&&t.call.replace('{0}',m[1])],
