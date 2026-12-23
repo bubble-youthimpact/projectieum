@@ -3158,7 +3158,11 @@ document.addEventListener('submit',async e=>{ const f=e.target;
     catch(err){ fail(authMsg(err)); }
     btn.disabled=false; return; }
   if(f.id==='name-form'){ e.preventDefault(); const n=String(new FormData(f).get('name')||'').trim().slice(0,60), er=$('#nameerr'); er.hidden=true; const btn=f.querySelector('[type=submit]'); btn.disabled=true;
-    try{ await BK.updateName(n); ACCT.user={...ACCT.user,name:n}; acctUI(); render(); toast('Name saved.'); }catch(err){ er.textContent=authMsg(err); er.hidden=false; btn.disabled=false; } return; }
+    try{ await BK.updateName(n); ACCT.user={...ACCT.user,name:n};
+      /* update the greeting and initial in place: re-rendering the whole page made it flash */
+      const h=document.querySelector('.myhero h1'); if(h) h.textContent=n?`Hello, ${n}`:'Hello';
+      const a=document.querySelector('.ava>span'); if(a) a.textContent=((n||ACCT.user.email||'?').trim()[0]||'?').toUpperCase();
+      acctUI(); btn.disabled=false; toast('Name saved.'); }catch(err){ er.textContent=authMsg(err); er.hidden=false; btn.disabled=false; } return; }
   if(f.id==='pw-form'){ e.preventDefault(); const fd=new FormData(f), cur=String(fd.get('cur')||''), nw=String(fd.get('nw')||''), er=$('#pwerr');
     const fail=m=>{ er.textContent=m; er.hidden=false; if(I_SHOW!=='en') applyLang(er); }; er.hidden=true;
     if(!cur) return fail('Please enter your current password.');
