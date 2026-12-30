@@ -13,7 +13,7 @@
 <meta property="og:image" content="assets/logo-mark.png">
 <title>Project IEUM</title>
 <script>try{var t=localStorage.getItem("ieum-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=s1230a"><\/script>');}}catch(e){}</script>
+<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=q1230b"><\/script>');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -1013,6 +1013,24 @@ form>.btn,form .acctacts{margin-top:8px}
 .authlegal a{color:var(--sea);font-weight:600;text-decoration:none}
 .authlegal{text-align:center}
 .authlegal{margin-top:20px!important}
+.gs-group{font:600 .7rem/1 var(--f-mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 14px 6px}
+.gs-snip{display:block;color:var(--muted)}
+.gs-snip mark,.gs-list mark{background:var(--sea-soft);color:var(--ink);border-radius:4px;padding:0 2px}
+.gs-oico{width:28px;height:28px;border-radius:9px;background:var(--sea-soft);color:var(--sea);display:grid;place-items:center}
+.gs-all{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 6px 4px;padding:11px;border-top:1px solid var(--line);font-weight:600;font-size:.9rem;color:var(--sea);text-decoration:none}
+.gs-all:hover{color:var(--ink)}
+.gs-fix{margin:0;padding:10px 14px 2px;font-size:.85rem;color:var(--muted)}
+.gs-page{display:flex;gap:10px;align-items:stretch;margin:0 0 22px;max-width:720px}
+.gs-page .gs-box{flex:1;min-width:0}
+.gs-page .btn{flex:none}
+@media (max-width:560px){.gs-page{flex-direction:column}.gs-page .btn{justify-content:center}}
+.gs-sec .gs-item{border-bottom:1px solid var(--line);border-radius:0;padding:14px 4px}
+.gs-sec .gs-item:last-child{border-bottom:0}
+#gsq2{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 1.05rem/1.4 var(--f-body);padding:12px 0}
+#gsq2::placeholder{color:var(--muted);opacity:.85}
+#gsq2::-webkit-search-cancel-button{display:none}
+.gs-page .gs-box{padding-right:20px}
+.svc.flash{outline:3px solid var(--sea);outline-offset:3px;transition:outline-color .6s}
 </style>
 </head>
 <body>
@@ -2165,7 +2183,7 @@ R.home = () => `
       <div class="gsearch" role="search">
         <label class="vh" for="gsq">Search guides</label>
         <div class="gs-field"><div class="gs-box"><svg class="gs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="gsq" type="search" autocomplete="off" spellcheck="false" placeholder="Search guides, e.g. deposit, wages, hospital" aria-controls="gsres" aria-autocomplete="list">
+          <input id="gsq" type="search" autocomplete="off" spellcheck="false" placeholder="Search anything, e.g. deposit, wages, 1345" aria-controls="gsres" aria-autocomplete="list">
           <button class="gs-clear" type="button" hidden><span class="vh">Clear search</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
         <div id="gsres" class="gs-res" role="listbox" hidden></div></div>
         <div class="gs-try"><span>Popular:</span> ${['Deposit','Unpaid wages','Hospital','Health insurance','Visa'].map(w=>`<button type="button" class="gs-chip" data-q="${w}">${w}</button>`).join('')}</div>
@@ -2252,39 +2270,109 @@ function markGuidebook(){ const has=GUIDEBOOK.some(g=>g[0]===state.lang); const 
   document.querySelectorAll('.gb-l').forEach(a=>{const on=a.dataset.gl===mine; a.classList.toggle('btn-primary',on); a.classList.toggle('btn-ghost',!on);}); }
 /* ---------- guide search ---------- */
 const GS_SYN={salary:['wages','payslip'],wage:['wages'],paid:['wages','paid'],pay:['wages','pay'],money:['wages','deposit'],fired:['told to leave my job','job ended','leave my job'],dismissed:['told to leave my job','leave my job'],quit:['change jobs','leave my job'],boss:['employer'],employer:['employer'],doctor:['medical care','hospital'],sick:['medical care','hospital'],clinic:['medical care','clinic'],ill:['medical care'],emergency:['119','urgent'],pharmacy:['medicine','pharmacy'],medicine:['medicine','medical'],nhis:['insured','insurance'],insurance:['insured','insurance'],rent:['rent'],lease:['contract'],apartment:['home','housing'],house:['home','housing'],room:['home','housing'],flat:['home','housing'],landlord:['landlord'],repair:['repair'],broken:['repair'],visa:['period of stay','residence','change jobs'],arc:['residence card','registration'],immigration:['period of stay','immigration'],accident:['injured','injury','unsafe'],hurt:['injured','injury'],injury:['injured','injury'],harassment:['harassed','unfairly'],bullying:['harassed','unfairly'],interpreter:['interpretation','speak korean'],translator:['interpretation','speak korean'],translate:['interpretation','speak korean'],lawyer:['legal'],legal:['legal'],job:['job'],work:['work'],bus:['bus'],buses:['bus'],subway:['subway'],metro:['subway'],train:['train','cities'],ktx:['train','cities'],taxi:['taxi'],cab:['taxi'],tmoney:['transportation card'],transport:['transportation'],transit:['transportation'],map:['directions','navigation'],directions:['directions'],lost:['lost','left something'],card:['card']};
-let GS_IDX=null, GS_LANG=null;
-function gsNorm(t){return (t||'').toLowerCase().normalize('NFKC').replace(/[’'".,:;!?()·\-–—/]+/g,' ').replace(/\s+/g,' ').trim();}
+Object.assign(GS_SYN,{visa:['stay','residence','immigration'],arc:['residence card'],'residence':['residence card','stay'],passport:['passport'],overtime:['working time','overtime'],accident:['injured','injury','accident'],hurt:['injured','injury'],injury:['injured','injury'],injured:['injured','injury'],harassment:['harassed','unfair'],harassed:['harassed','unfair'],unfair:['unfair','treated'],rent:['rent','wolse','pay'],landlord:['landlord'],lease:['contract','lease'],contract:['contract'],deposit:['deposit','jeonse'],insurance:['insurance','nhis'],nhis:['insurance','nhis'],hospital:['hospital','medical care','clinic'],dentist:['dental','medical care'],interpreter:['interpret','language'],translator:['interpret','language'],translation:['interpret','language'],lawyer:['legal','lawyer'],legal:['legal','lawyer'],court:['legal'],police:['112','police'],bus:['bus'],taxi:['taxi'],car:['rental car','car','driving'],licence:['licence','license','driving'],license:['licence','license','driving'],drive:['driving','licence'],move:['address','moving'],moving:['address','moving'],address:['address'],job:['job','work'],work:['work','job'],unpaid:['not received my wages','unpaid'],deduction:['deducted','deduction'],payslip:['payslip'],tax:['tax','deduct'],phone:['phone','call'],
+  '보증금':['deposit'],'전세':['jeonse'],'월세':['wolse','rent'],'집주인':['landlord'],'계약':['contract'],'계약서':['contract'],'월급':['wages','payslip'],'임금':['wages'],'급여':['wages','payslip'],'체불':['not received my wages','unpaid'],'산재':['injured at work','injury'],'병원':['hospital','medical care'],'의료':['medical care'],'보험':['insurance'],'건강보험':['health insurance'],'비자':['stay','visa'],'체류':['stay'],'외국인등록증':['residence card'],'이사':['address','moving'],'통역':['interpret'],'택시':['taxi'],'버스':['bus'],'렌터카':['rental car'],'교통카드':['transportation card'],'일자리':['job'],'해고':['told to leave my job'],'변호사':['legal','lawyer'],'경찰':['police','112']});
+let GS_IDX=null, GS_ORG=null, GS_LANG=null, GS_VOCAB=null, GS_FOCUS=null;
+function gsNorm(t){return (t||'').toLowerCase().normalize('NFKC').replace(/[’'".,:;!?()·\-–—/|]+/g,' ').replace(/\s+/g,' ').trim();}
+const gsStrip=h=>String(h).replace(/<[^>]+>/g,' ').replace(/&nbsp;|&amp;|&lt;|&gt;|&#39;|&quot;/g,' ').replace(/\s+/g,' ').trim();
+const GS_SKIPK=new Set(['type','cat','href','to','primary','official','icon','w','at','prog','urgent','illus','id','key','mine','legal','numbered','tel','call','img','src']);
+function gsCollect(v,out,d){ if(d>7||v==null) return;
+  if(typeof v==='string'){ const s=gsStrip(v); if(s&&!/^(https?:|tel:|mailto:|#)/.test(s)&&!/^[a-z]+(\.[a-z-]+)+$/.test(s)) out.push(s); return; }
+  if(typeof v==='function'){ try{ const h=v(); if(typeof h==='string') out.push(gsStrip(h)); }catch(e){} return; }
+  if(Array.isArray(v)){ v.forEach(x=>gsCollect(x,out,d+1)); return; }
+  if(typeof v==='object') for(const [k,x] of Object.entries(v)){ if(!GS_SKIPK.has(k)) gsCollect(x,out,d+1); } }
+/* every piece is searched in English and, when available, in the visitor's language; the shown snippet uses the visitor's language */
+function gsShow(s){ const t=trStr(s); return t&&t!==s?t:s; }
+function gsRom(text){ let o=''; for(const k in ROM) if(text.includes(k)) o+=' '+ROM[k].replace(/-/g,''); return o; }
 function gsBuild(){
-  const tr=x=>{const t=x&&trStr(x); return t&&t!==x?' '+t:'';};
-  GS_IDX=Object.entries(P).filter(([r,p])=>r!=='home'&&r!=='notfound'&&p.title&&p.type!=='soon'&&!p.mine&&!p.legal).map(([r,p])=>{
-    const steps=(p.steps||[]).map(x=>x.t).filter(Boolean), tips=(p.tips||[]).map(x=>x.t).filter(Boolean);
-    const f=(arr)=>gsNorm(arr.map(x=>x+tr(x)).join(' '));
-    return {r,p,cat:catOf(r),t:f([p.title]),s:f([p.sub||'',p.q||'']),l:f([p.lede||'']),b:f([...steps,...tips])};
+  const both=s=>{const t=trStr(s); return t&&t!==s?s+' '+t:s;};
+  GS_IDX=Object.entries(P).filter(([r,p])=>r!=='home'&&r!=='notfound'&&p.title&&p.type!=='soon'&&p.type!=='search'&&!p.mine&&!p.legal).map(([r,p])=>{
+    const body=[]; gsCollect(Object.fromEntries(Object.entries(p).filter(([k])=>!['title','sub','q','lede'].includes(k))),body,0);
+    const raw=body.join(' · ');
+    return {r,p,cat:catOf(r),t:gsNorm(both(p.title)),s:gsNorm(both(p.sub||'')+' '+both(p.q||'')),l:gsNorm(both(p.lede||'')),
+      b:gsNorm(body.map(both).join(' ')+gsRom(raw)), pieces:[...(p.lede?[gsShow(p.lede)]:[]),...body.map(gsShow)]};
   });
-  GS_LANG=I_SHOW;
+  GS_ORG=SVC.map(s=>{ const needs=(s.needs||[]).map(k=>NEEDSETS.all[k]||'').filter(Boolean);
+    const info=[s.can,s.who,s.how,s.langText,s.location,s.hours,s.address,s.addrEn,...needs].filter(Boolean).map(x=>gsStrip(x));
+    return {o:s,cat:'support',t:gsNorm(both(s.name)+' '+(s.ko||'')),n:gsNorm([s.num,s.num.replace(/-/g,''),s.alt||''].join(' ')),
+      b:gsNorm(info.map(both).join(' ')+gsRom(info.join(' ')+(s.ko||''))), pieces:info.map(gsShow)}; });
+  const v=new Set(); [...GS_IDX,...GS_ORG].forEach(e=>(e.t+' '+(e.s||'')+' '+(e.l||'')+' '+e.b).split(' ').forEach(w=>{ if(/^[a-z]{4,}$/.test(w)) v.add(w); }));
+  GS_VOCAB=[...v]; GS_LANG=I_SHOW;
 }
+function gsDist(a,b,max){ if(Math.abs(a.length-b.length)>max) return max+1; const m=a.length,n=b.length; let p2=null,p=[...Array(n+1).keys()];
+  for(let i=1;i<=m;i++){ const c=[i]; let lo=i; for(let j=1;j<=n;j++){ let x=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) x=Math.min(x,p2[j-2]+1); c.push(x); if(x<lo) lo=x; }
+    if(lo>max) return max+1; p2=p; p=c; } return p[n]; }
+/* a word that appears nowhere is swapped for the closest real word (typo tolerance) */
+function gsFix(w){ if(!/^[a-z]{4,}$/.test(w)) return null; const all=GS_VOCAB; if(all.some(x=>x.includes(w))) return null;
+  const max=w.length>=7?2:1; let best=null,bd=max+1; for(const x of all){ const d=gsDist(w,x,max); if(d<bd||(d===bd&&best&&x.length<best.length)){bd=d;best=x;} } return bd<=max?best:null; }
 function gsSearch(q){
   if(!GS_IDX||GS_LANG!==I_SHOW) gsBuild();
-  const words=gsNorm(q).split(' ').filter(Boolean); if(!words.length) return [];
-  const alts=words.map(w=>[w,...(GS_SYN[w]||[]).map(gsNorm)]);
-  const has=(hay,w)=>(/^[a-z0-9]{1,3}$/.test(w)?new RegExp('(^| )'+w).test(hay):hay.includes(w));
-  const score=(e,a)=>{let best=0; a.forEach((w,n)=>{const k=n===0?1:Math.max(.3,.62-.06*(n-1));
-      if(has(e.t,w)) best=Math.max(best,10*k); else if(has(e.s,w)) best=Math.max(best,5*k); else if(has(e.l,w)) best=Math.max(best,3*k); else if(has(e.b,w)) best=Math.max(best,1.5*k);}); return best;};
-  const rank=(needAll)=>{const out=[]; for(const e of GS_IDX){ let sc=0, hit=0;
-      for(const a of alts){ const b=score(e,a); if(b){hit++; sc+=b;} else if(needAll){sc=0;break;} }
-      if(sc>0){ if(e.p.type==='guide') sc+=1; if(e.p.type==='hub') sc-=1; sc+=hit*2; out.push([sc,e]); } }
-    return out.sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]);};
-  const all=rank(true); return all.length||words.length===1?all:rank(false);
+  const words=gsNorm(q).split(' ').filter(Boolean); if(!words.length) return {guides:[],orgs:[],words:[]};
+  const fixed=words.map(w=>gsFix(w)||w);
+  const alts=fixed.map((w,i)=>[...new Set([w,words[i],...(GS_SYN[w]||GS_SYN[words[i]]||[]).map(gsNorm)])]);
+  const has=(hay,w)=>(/^[a-z0-9]{1,3}$/.test(w)?new RegExp('(^| )'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(hay):hay.includes(w));
+  const fld=(e,w)=>has(e.t,w)?10:has(e.s||'',w)?5:has(e.l||'',w)?3:(e.n&&(' '+e.n+' ').includes(' '+w+' '))?12:(e.n&&has(e.n,w))?8:has(e.b,w)?1.5:0;
+  const score=(e,a)=>{let best=0; a.forEach((w,n)=>{const k=n===0?1:.6; best=Math.max(best,fld(e,w)*k);}); return best;};
+  const rank=(list,needAll)=>{const out=[]; for(const e of list){ let sc=0,hit=0;
+      for(const a of alts){ const b=score(e,a); if(b){hit++;sc+=b;} else if(needAll){sc=0;break;} }
+      if(sc>0){ if(e.p&&e.p.type==='guide') sc+=1; if(e.p&&e.p.type==='hub') sc-=1; sc+=hit*2; out.push([sc,e]); } }
+    return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]);};
+  let g=rank(GS_IDX,true), o=rank(GS_ORG,true);
+  if(!g.length&&!o.length&&words.length>1){ g=rank(GS_IDX,false); o=rank(GS_ORG,false); }
+  return {guides:g,orgs:o,words:[...new Set(alts.flat())].filter(w=>w.length>1),fixed:fixed.some((w,i)=>w!==words[i])?fixed.join(' '):null};
 }
+/* a short piece of text around the first match, with the matched words marked */
+function gsSnip(e,words){ const low=w=>w.toLowerCase();
+  for(let k=0;k<e.pieces.length;k++){ const L0=low(e.pieces[k]); if(!words.some(x=>L0.includes(x))) continue;
+    /* short pieces (a checklist item, a word) borrow their neighbours so the snippet has context */
+    const pc=e.pieces[k].length<60?e.pieces.slice(Math.max(0,k-1),k+2).join(' · '):e.pieces[k]; const L=low(pc); const w=words.find(x=>L.includes(x));
+    const i=L.indexOf(w), a=Math.max(0,i-50), b=Math.min(pc.length,i+w.length+80);
+    let s=(a>0?'…':'')+pc.slice(a,b)+(b<pc.length?'…':''); s=esc(s);
+    const re=new RegExp('('+words.slice().sort((x,y)=>y.length-x.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+    return s.replace(re,'<mark>$1</mark>'); }
+  return ''; }
 const GS_CAT={housing:'Housing',health:'Healthcare',work:'Work & admin',transportation:'Transportation',support:'Find support'};
+const GS_BLD='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg>';
+function gsGuideItem(e,words,i){ const sn=(e.t&&words.some(w=>e.t.includes(gsNorm(w))))?'':gsSnip(e,words);
+  return `<a role="option" ${i!=null?`id="gso${i}"`:''} class="gs-item c-${e.cat}" href="#${e.r}"><span class="dot"></span><span class="gs-txt"><b>${e.p.title}</b>${sn?`<small class="gs-snip">${sn}</small>`:e.p.sub?`<small>${e.p.sub}</small>`:''}</span><span class="gs-cat">${GS_CAT[e.cat]||''}</span></a>`; }
+function gsOrgItem(e,words,i){ const s=e.o, sn=gsSnip(e,words);
+  return `<a role="option" ${i!=null?`id="gso${i}"`:''} class="gs-item gs-org" href="#support" data-gsorg="${esc(s.name)}"><span class="gs-oico">${GS_BLD}</span><span class="gs-txt"><b>${s.name}</b><small>${s.location?`<span>${esc(s.location)}</span>`:''}${s.location&&s.num?' · ':''}${esc(s.num||'')}</small>${sn?`<small class="gs-snip">${sn}</small>`:''}</span><span class="gs-cat">Organisation</span></a>`; }
 function gsRender(q){
   const box=$('#gsres'), clr=document.querySelector('.gs-clear'); if(!box) return;
   clr.hidden=!q; if(!q.trim()){box.hidden=true; box.innerHTML=''; $('#gsq').setAttribute('aria-expanded','false'); return;}
-  const res=gsSearch(q);
-  box.innerHTML=res.length?res.map((e,i)=>`<a role="option" id="gso${i}" class="gs-item c-${e.cat}" href="#${e.r}"><span class="dot"></span><span class="gs-txt"><b>${e.p.title}</b>${e.p.sub?`<small>${e.p.sub}</small>`:''}</span><span class="gs-cat">${GS_CAT[e.cat]||''}</span></a>`).join('')
-    :`<div class="gs-none"><b>No guides found</b><p>Try another word, or browse the topics below.</p><a class="btn btn-ghost" href="#support">Find a support organisation ${I.arrow}</a></div>`;
+  const res=gsSearch(q), g=res.guides.slice(0,6), o=res.orgs.slice(0,3), total=res.guides.length+res.orgs.length; let i=0;
+  box.innerHTML=total?`${res.fixed?`<p class="gs-fix">Showing results for <b>${esc(res.fixed)}</b></p>`:''}${g.length?`<div class="gs-group">Guides</div>${g.map(e=>gsGuideItem(e,res.words,i++)).join('')}`:''}
+    ${o.length?`<div class="gs-group">Organisations</div>${o.map(e=>gsOrgItem(e,res.words,i++)).join('')}`:''}
+    <a class="gs-all" href="#search" data-gsall>${total>g.length+o.length?`See all ${total} results`:'Open results page'} ${I.arrow}</a>`
+    :`<div class="gs-none"><b>No results found</b><p>Try another word, or browse the topics below.</p><a class="btn btn-ghost" href="#support">Find a support organisation ${I.arrow}</a></div>`;
   box.hidden=false; $('#gsq').setAttribute('aria-expanded','true'); fixLinks(box); gsSel=-1;
 }
+function gsQ(){ let q=''; try{ q=new URLSearchParams(location.search).get('q')||''; }catch(e){} if(!q){ try{ q=sessionStorage.getItem('ieum-q')||''; }catch(e){} } return q; }
+function gsGo(q){ try{ sessionStorage.setItem('ieum-q',q); }catch(e){}
+  if(PATHMODE){ history.pushState(null,'',href('search')+'?q='+encodeURIComponent(q)); render(); scrollTo(0,0); } else { if(curRoute()==='search') render(); else location.hash='search'; } }
+P.search={type:'search',title:'Search results'};
+R.search=(r,p)=>{ const q=gsQ(); const res=q?gsSearch(q):{guides:[],orgs:[],words:[]};
+  return `<div class="wrap">${crumbs(r)}<div class="hero"><div class="kicker mono">Search</div><h1>Search results</h1></div>
+  <form class="gs-page" id="gs-page" role="search"><label class="vh" for="gsq2">Search guides and organisations</label>
+    <div class="gs-box"><svg class="gs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="gsq2" type="search" autocomplete="off" spellcheck="false" value="${esc(q)}" placeholder="Search guides, e.g. deposit, wages, hospital"></div>
+    <button class="btn btn-primary" type="submit">Search</button></form>
+  <div id="gs-out">${gsPage(q,res)}</div><div style="height:32px"></div></div>`; };
+function gsPage(q,res){ if(!q) return `<section class="block"><p class="small" style="margin:0">Type a word above, such as deposit, wages, hospital, 보증금 or 1345.</p></section>`;
+  const n=res.guides.length+res.orgs.length;
+  if(!n) return `<section class="block"><div class="gs-none" style="padding:0"><b>No results found</b><p>Try another word, or browse the topics below.</p><a class="btn btn-ghost" href="#support">Find a support organisation ${I.arrow}</a></div></section>`;
+  return `${res.fixed?`<p class="gs-fix" style="padding:0 0 12px">Showing results for <b>${esc(res.fixed)}</b></p>`:''}
+  ${res.guides.length?`<section class="block gs-sec"><header><span class="mono lbl">Guides</span><span class="progress">${res.guides.length}</span></header><div class="gs-list">${res.guides.map(e=>gsGuideItem(e,res.words)).join('')}</div></section>`:''}
+  ${res.orgs.length?`<section class="block gs-sec"><header><span class="mono lbl">Organisations</span><span class="progress">${res.orgs.length}</span></header><div class="gs-list">${res.orgs.map(e=>gsOrgItem(e,res.words)).join('')}</div></section>`:''}`; }
+document.addEventListener('submit',e=>{ if(e.target.id!=='gs-page') return; e.preventDefault(); const q=$('#gsq2').value.trim(); if(q) gsGo(q); });
+document.addEventListener('input',e=>{ if(e.target.id!=='gsq2') return; clearTimeout(gsGo._t); const q=e.target.value; gsGo._t=setTimeout(()=>{ try{ sessionStorage.setItem('ieum-q',q); }catch(_){} if(PATHMODE) history.replaceState(null,'',href('search')+(q?'?q='+encodeURIComponent(q):'')); const o=$('#gs-out'); if(o){ o.innerHTML=gsPage(q.trim(),q.trim()?gsSearch(q):{guides:[],orgs:[],words:[]}); fixLinks(o); } },200); });
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-gsall]'); if(a){ e.preventDefault(); e.stopPropagation(); const q=($('#gsq')||{}).value||''; gsGo(q.trim()); return; }
+  const o=e.target.closest&&e.target.closest('[data-gsorg]'); if(o) GS_FOCUS=o.dataset.gsorg; },true);
+function gsFocusOrg(){ if(!GS_FOCUS) return; const name=GS_FOCUS; GS_FOCUS=null;
+  const el=[...document.querySelectorAll('#svc-list .svc')].find(a=>a.dataset.svc===name); if(!el) return;
+  setTimeout(()=>{ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),2600); },60); }
+
 let gsSel=-1;
 document.addEventListener('input',e=>{ if(e.target.id==='gsq') gsRender(e.target.value); });
 document.addEventListener('focusin',e=>{ const box=$('#gsres'); if(!box) return;
@@ -2294,7 +2382,7 @@ document.addEventListener('pointerdown',e=>{ const box=$('#gsres'); if(box&&!box
 document.addEventListener('keydown',e=>{ if(e.target.id!=='gsq') return; const items=[...document.querySelectorAll('#gsres .gs-item')];
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){ if(!items.length) return; e.preventDefault(); gsSel=(gsSel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;
     items.forEach((a,i)=>a.classList.toggle('on',i===gsSel)); e.target.setAttribute('aria-activedescendant',items[gsSel].id); items[gsSel].scrollIntoView({block:'nearest'}); }
-  else if(e.key==='Enter'){ const a=items[gsSel>=0?gsSel:0]; if(a){ e.preventDefault(); a.click(); } }
+  else if(e.key==='Enter'){ e.preventDefault(); if(gsSel>=0&&items[gsSel]) items[gsSel].click(); else if(e.target.value.trim()) gsGo(e.target.value.trim()); }
   else if(e.key==='Escape'){ e.target.value=''; gsRender(''); } });
 document.addEventListener('click',e=>{ const c=e.target.closest&&e.target.closest('.gs-chip,.gs-clear'); if(!c) return; const q=$('#gsq');
   q.value=c.classList.contains('gs-chip')?c.textContent.trim():''; gsRender(q.value); q.focus(); });
@@ -2544,12 +2632,13 @@ function drawServices(){
   const pend=document.getElementById('svc-pend'); if(pend) pend.hidden = true;
   $('#svc-count').textContent=`${list.length} verified service${list.length===1?'':'s'} · only verified organisations are listed`;
   const em={t:'No verified services match these filters yet.',d:'Try “All support types”, or call Danuri Helpline on 1577-1366 for multilingual guidance.'}, anyf=n!=='all'||l!=='all'||lo!=='all';
-  $('#svc-list').innerHTML = list.length? list.map(s=>`<article class="svc"><header><h3>${s.name}${s.ko?`<small class="rom" style="font-style:normal;font-size:.85rem;margin-top:2px">${s.ko}</small>`:''}</h3><span class="ver">Verified ${s.verifiedOn}</span></header>
+  $('#svc-list').innerHTML = list.length? list.map(s=>`<article class="svc" data-svc="${esc(s.name)}"><header><h3>${s.name}${s.ko?`<small class="rom" style="font-style:normal;font-size:.85rem;margin-top:2px">${s.ko}</small>`:''}</h3><span class="ver">Verified ${s.verifiedOn}</span></header>
     <dl><div><dt>Can help with</dt><dd>${s.can}</dd></div><div><dt>Languages</dt><dd>${s.langText}</dd></div>
     <div><dt>Who can use it</dt><dd>${s.who}</dd></div><div><dt>Location</dt><dd>${s.location}${s.address?`<br><span class="ko" style="user-select:all">${s.address}</span><br><small style="color:var(--muted)">${s.addrEn}</small>`:''}</dd></div>
     <div><dt>Hours</dt><dd>${s.hours}</dd></div><div><dt>Contact</dt><dd><span class="num">${s.num}</span>${s.alt?`<br><small style="color:var(--muted)">Also: ${s.alt}</small>`:''}</dd></div></dl>${s.how?`<div class="how"><b>How to use it</b> ${s.how}</div>`:''}
     <div class="acts"><a class="btn btn-primary" href="tel:${s.num.replace(/-/g,'')}">${I.phone} Call ${s.num}</a>${s.address?`<a class="btn btn-ghost" href="https://map.naver.com/p/search/${encodeURIComponent(s.address)}" target="_blank" rel="noopener">Directions ${I.out}</a>`:''}${s.site?`<a class="btn btn-ghost" href="${s.site}" target="_blank" rel="noopener">Website ${I.out}</a>`:''}${orgSaveBtn(svcOrg(s),true)}</div></article>`).join('')
     : `<div class="placeholder"><h3>${em.t}</h3><p>${em.d}</p>${anyf?`<button type="button" class="btn btn-ghost" data-clearf>Clear filters</button>`:''}</div>`;
+  gsFocusOrg();
 }
 
 R.notfound = (r,p) => `<div class="wrap"><div class="hero" style="padding-top:56px"><div class="kicker mono">Error 404</div><h1>We can’t find that page.</h1>
@@ -2639,7 +2728,7 @@ let I_SHOW='en'; /* language currently on screen; only changes once its dictiona
 function loadLang(l){
   if(l==='en'||I18N[l]) return Promise.resolve();
   if(I18N_WAIT[l]) return I18N_WAIT[l];
-  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=s1230a'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
+  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=q1230b'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
 }
 const I_PATS=[
  [/^Call (\+?[\d\-*]+)$/, (m,t)=>t.call&&t.call.replace('{0}',m[1])],
@@ -2651,6 +2740,7 @@ const I_PATS=[
  [/^Verified (\w+) (\d{4})$/, (m,t)=>t.verified&&t.verified.replace('{0}',((t.months||{})[m[1]]||m[1])).replace('{1}',m[2])],
  [/^Information last reviewed · (\w+) (\d{4})$/, (m,t)=>t.reviewed&&t.reviewed.replace('{0}',((t.months||{})[m[1]]||m[1])).replace('{1}',m[2])],
  [/^Language: (.+)$/, (m,t)=>t.language&&t.language.replace('{0}',m[1])],
+ [/^See all (\d+) results$/, (m,t)=>t.seeall&&t.seeall.replace('{0}',m[1])],
  [/^(\d+)\/(\d+) done$/, (m,t)=>t.done&&t.done.replace('{0}',m[1]).replace('{1}',m[2])],
  [/^Hello, (.+)$/, (m,t)=>t.hello&&t.hello.replace('{0}',m[1])],
  [/^Signed in as (.+)\.$/, (m,t)=>t.signedas&&t.signedas.replace('{0}',m[1])],
