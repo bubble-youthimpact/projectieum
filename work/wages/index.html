@@ -858,7 +858,7 @@ housing:{...P.housing, items:['housing.find','housing.contract','housing.problem
 
 /* Services directory — ONLY verified organisations (per content rules: never invent organisations). Add more as they are verified. */
 const SVC = [
- {name:'Danuri Helpline', num:'1577-1366', topics:['housing','health','work'], needs:['interpretation','contract','general','housing'], langs:['ko','en','zh','vi'], langText:'13 languages, including Korean, English, Chinese and Vietnamese',
+ {name:'Danuri Helpline', num:'1577-1366', topics:['housing','health','work'], needs:['interpretation','contract','general','housing'], langs:['ko','en','zh','vi','th','fil','mn'], langText:'13 languages, including Korean, English, Chinese and Vietnamese',
   can:'Interpretation and multilingual guidance', who:'People seeking multilingual guidance. Confirm service scope directly.', location:'Phone service (nationwide)', hours:'Confirm on the official website', verifiedOn:'September 2026', site:'https://www.liveinkorea.kr',
   how:'Call and ask for your language. They can also join a call as an interpreter.'},
  {name:'Korea Legal Aid Corporation — Jeju Branch', ko:'대한법률구조공단 제주지부', num:'064-753-9955', alt:'132 (national legal advice line, no area code)', topics:['housing','work'], needs:['contract','legal','housing','deposit'], langs:['ko'], langText:'Korean. Ask about interpretation, or use Danuri (1577-1366)',
@@ -881,7 +881,7 @@ const NEEDSETS = {
   work:{all:'All support types', legal:'Legal help', interpretation:'Interpretation', general:'General support'},
   housing:{all:'All support types', deposit:'Deposit or Jeonse problems', contract:'Contract help', housing:'Disputes with a landlord', legal:'Legal help', welfare:'Financial / welfare', interpretation:'Interpretation'},
 };
-const LANGNAMES = {ko:'한국어', en:'English', zh:'中文', vi:'Tiếng Việt'};
+const LANGNAMES = {ko:'한국어', en:'English', zh:'中文', ta:'தமிழ்', th:'ไทย', vi:'Tiếng Việt', id:'Bahasa Indonesia', fil:'Filipino', mn:'Монгол'};
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -1124,14 +1124,14 @@ R.insurance = (r,p) => `<div class="wrap c-health">${hero(r,{...p,h1:p.title,led
 R.services = (r,p) => {
   const pre=PRESET||{}; PRESET=null;
   const topic=pre.topic||'all', need=pre.need||'all';
-  const langs=[...new Set(SVC.flatMap(x=>x.langs))];
+  const langset=new Set(SVC.flatMap(x=>x.langs)), langs=UILANGS.map(x=>x[0]).filter(k=>langset.has(k)&&LANGNAMES[k]);
   const locs=[...new Set(SVC.map(x=>x.location).filter(Boolean))];
   return `<div class="wrap">${hero(r,p)}
   <div class="topictabs" role="group" aria-label="Topic">${Object.entries(TOPICS).map(([k,v])=>`<button class="chip" data-topic="${k}" aria-pressed="${k===topic}">${v}</button>`).join('')}</div>
   <div class="filters block" style="padding:18px;margin-bottom:12px">
     <label for="f-need">What do you need help with?<select id="f-need" data-pre="${need}"></select></label>
     <label for="f-lang">Language<select id="f-lang"><option value="all">All verified languages</option>${langs.map(k=>`<option value="${k}">${LANGNAMES[k]}</option>`).join('')}</select></label>
-    <label for="f-loc">Location<select id="f-loc"><option value="all">All verified locations</option>${locs.map(k=>`<option>${k}</option>`).join('')}</select></label>
+    <label for="f-loc">Location<select id="f-loc"><option value="all">All verified locations</option>${locs.map(k=>`<option value="${k}">${k}</option>`).join('')}</select></label>
   </div>
   <div class="count" id="svc-count"></div><div id="svc-list"></div>
   <div class="foot-note">In an emergency, call <b>119</b>. For police, call <b>112</b>.</div>
@@ -1149,13 +1149,13 @@ function drawServices(){
   const l=$('#f-lang').value, n=$('#f-need').value, lo=$('#f-loc').value, tp=curTopic();
   const list=SVC.filter(s=>(tp==='all'||s.topics.includes(tp))&&(l==='all'||s.langs.includes(l))&&(n==='all'||s.needs.includes(n))&&(lo==='all'||s.location===lo));
   $('#svc-count').textContent=`${list.length} verified service${list.length===1?'':'s'} · only verified organisations are listed`;
-  const em=(n==='all'&&EMPTY[tp])||(tp==='health'&&EMPTY.health)||{t:'No verified services match these filters yet.',d:'Try “All support types”, or call Danuri Helpline on 1577-1366 for multilingual guidance.'};
+  const em={t:'No verified services match these filters yet.',d:'Try “All support types”, or call Danuri Helpline on 1577-1366 for multilingual guidance.'}, anyf=n!=='all'||l!=='all'||lo!=='all';
   $('#svc-list').innerHTML = list.length? list.map(s=>`<article class="svc"><header><h3>${s.name}${s.ko?`<small class="rom" style="font-style:normal;font-size:.85rem;margin-top:2px">${s.ko}</small>`:''}</h3><span class="ver">Verified ${s.verifiedOn}</span></header>
     <dl><div><dt>Can help with</dt><dd>${s.can}</dd></div><div><dt>Languages</dt><dd>${s.langText}</dd></div>
     <div><dt>Who can use it</dt><dd>${s.who}</dd></div><div><dt>Location</dt><dd>${s.location}${s.address?`<br><span class="ko" style="user-select:all">${s.address}</span><br><small style="color:var(--muted)">${s.addrEn}</small>`:''}</dd></div>
     <div><dt>Hours</dt><dd>${s.hours}</dd></div><div><dt>Contact</dt><dd><span class="num">${s.num}</span>${s.alt?`<br><small style="color:var(--muted)">Also: ${s.alt}</small>`:''}</dd></div></dl>${s.how?`<div class="how"><b>How to use it</b> ${s.how}</div>`:''}
     <div class="acts"><a class="btn btn-primary" href="tel:${s.num.replace(/-/g,'')}">${I.phone} Call ${s.num}</a>${s.address?`<a class="btn btn-ghost" href="https://map.naver.com/p/search/${encodeURIComponent(s.address)}" target="_blank" rel="noopener">Directions ${I.out}</a>`:''}${s.site?`<a class="btn btn-ghost" href="${s.site}" target="_blank" rel="noopener">Website ${I.out}</a>`:''}</div></article>`).join('')
-    : `<div class="placeholder"><h3>${em.t}</h3><p>${em.d}</p>${em.link?`<div style="max-width:420px">${linkItem(em.link)}</div>`:''}</div>`;
+    : `<div class="placeholder"><h3>${em.t}</h3><p>${em.d}</p>${anyf?`<button type="button" class="btn btn-ghost" data-clearf>Clear filters</button>`:''}</div>`;
 }
 
 R.notfound = (r,p) => `<div class="wrap"><div class="hero" style="padding-top:56px"><div class="kicker mono">Error 404</div><h1>We can’t find that page.</h1>
@@ -1276,6 +1276,7 @@ document.addEventListener('change',e=>{
     store.set('chk:'+r,done); const pr=$('#prog'); if(pr) pr.textContent=`${done.length}/${document.querySelectorAll('.checks input').length} ready`;}
   if(e.target.matches('#f-lang,#f-need,#f-loc')) drawServices();
 });
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-clearf]')){ ['f-need','f-lang','f-loc'].forEach(i=>{const s=document.getElementById(i); if(s) s.value='all';}); drawServices(); } });
 function selectEl(el){const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r);}
 function readLog(){return [...document.querySelectorAll('table.log tbody tr')].map((tr,i)=>({d:$('#log-d-'+i).value,w:$('#log-w-'+i).value,e:$('#log-e-'+i).value,t:$('#log-t-'+i).value}));}
 document.addEventListener('input',e=>{if(e.target.closest('table.log')) store.set('log:landlord',readLog());});

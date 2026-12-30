@@ -13,7 +13,7 @@
 <meta property="og:image" content="assets/logo-mark.png">
 <title>Project IEUM</title>
 <script>try{var t=localStorage.getItem("ieum-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=l1216c"><\/script>');}}catch(e){}</script>
+<script>window.__I18N={};window.IEUM_I18N=function(l,d){window.__I18N[l]=d};try{var L=JSON.parse(localStorage.getItem("lang"));if(!L){var N=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<N.length;i++){var b=String(N[i]).toLowerCase(),m=/^(fil|tl)/.test(b)?"fil":b.split("-")[0];if(m==="en")break;if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(m)){L=m;break;}}}if(/^(ko|zh|ta|th|vi|id|fil|mn)$/.test(L)){document.documentElement.lang=L;document.write('<script src="assets/i18n/'+L+'.js?v=s1230a"><\/script>');}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -1758,6 +1758,7 @@ transportation:{type:'hub', cat:'transportation', title:'Transportation', kicker
 
 'transportation.taxi':{type:'guide', cat:'transportation', title:'How do I get or book a taxi in Jeju?', sub:'Find a taxi, book one by app or phone, and pay for your trip.',
   lede:'In the city you can usually find a taxi on the street. In rural areas, book one in advance.',
+  blocks:[{at:'top', label:'Which taxi service suits my situation?', html:()=>rtableInner({head:['Situation','Service to consider'], rows:[['I need a taxi for everyday commuting.','Kakao T, or k.ride if you have a foreign phone number. <a class="tlink" href="https://www.kakaomobility.com/service-kakaot/taxi" target="_blank" rel="noopener">Official website<span aria-hidden="true">↗</span></a>'],['I need a taxi early tomorrow morning.','Book ahead in the Kakao T app (택시 예약), or try Uber, which also requests local taxis in Jeju. Check in the app whether booking ahead is offered for your trip. <a class="tlink" href="https://www.uber.com/global/en/r/cities/jeju-si-jeju-do-kr/" target="_blank" rel="noopener">Uber in Jeju<span aria-hidden="true">↗</span></a>'],['I live in a rural village.','A local call taxi. Ask your employer, accommodation or the eup or myeon office for the local number, and book your return trip before you leave.']]})}],
   steps:[
     {t:'Find a taxi in the city', d:'In Jeju City and central Seogwipo you can wave a taxi down or go to a taxi stand, such as at Jeju Airport, the bus terminals or Jeju Port.'},
     {t:'Book a taxi with an app', d:'This is the easiest way outside the city centre.', cards:[['Kakao T','카카오 T','Book a licensed taxi anywhere in Jeju. Shows the driver, car and plate number. Needs a Kakao account.'],['k.ride','','Kakao’s taxi app for foreign phone numbers. No KakaoTalk sign-up needed. In English, Japanese and Chinese.']]},
@@ -1780,7 +1781,7 @@ transportation:{type:'hub', cat:'transportation', title:'Transportation', kicker
       +`<div class="callout warn">${I.warn}<div><b>Living in Jeju for more than a year?</b><p>An International Driving Permit stops being valid in Korea 1 year after your entry date. To keep driving, exchange your licence for a Korean one at a driver’s licence test centre (운전면허시험장).</p></div></div>`}],
   steps:[
     {t:'Check what the rental company needs', d:'Companies set their own rules for age and driving experience. Check before you book.', checks:['Your licence (and your home licence with an International Driving Permit)','Passport or residence card','A credit card in the driver’s name']},
-    {t:'Book in advance', d:'Compare prices on the rental company’s website or a booking app. Cars can sell out in holidays and summer.'},
+    {t:'Book in advance', d:'Compare prices on the rental company’s website or a booking app. Cars can sell out in holidays and summer. Read recent reviews about the shuttle, extra charges and insurance before you choose.', table:{head:['Rental company','NAVER reviews','Google reviews'], rows:[[{en:'LOTTE Rent-a-Car',ko:'롯데렌터카 제주오토하우스'},'<a class="tlink" href="https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%98%A4%ED%86%A0%ED%95%98%EC%9A%B0%EC%8A%A4" target="_blank" rel="noopener">Reviews on Naver Map<span aria-hidden="true">↗</span></a>','<a class="tlink" href="https://www.google.com/maps/search/Lotte+Rent+a+Car+Jeju+Auto+House/" target="_blank" rel="noopener">Reviews on Google Maps<span aria-hidden="true">↗</span></a>'],[{en:'SK Rent-a-Car',ko:'SK렌터카 제주지점'},'<a class="tlink" href="https://map.naver.com/p/search/SK%EB%A0%8C%ED%84%B0%EC%B9%B4%20%EC%A0%9C%EC%A3%BC%EC%A7%80%EC%A0%90" target="_blank" rel="noopener">Reviews on Naver Map<span aria-hidden="true">↗</span></a>','<a class="tlink" href="https://www.google.com/maps/search/SK+Rent+a+Car+Jeju/" target="_blank" rel="noopener">Reviews on Google Maps<span aria-hidden="true">↗</span></a>'],[{en:'Billycar',ko:'빌리카'},'<a class="tlink" href="https://map.naver.com/p/search/%EB%B9%8C%EB%A6%AC%EC%B9%B4%20%EC%A0%9C%EC%A3%BC" target="_blank" rel="noopener">Reviews on Naver Map<span aria-hidden="true">↗</span></a>','<a class="tlink" href="https://www.google.com/maps/search/Billycar+Jeju/" target="_blank" rel="noopener">Reviews on Google Maps<span aria-hidden="true">↗</span></a>'],[{en:'Jeju Rent-a-Car',ko:'제주렌트카'},'<a class="tlink" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EB%A0%8C%ED%8A%B8%EC%B9%B4%20%EB%B3%B8%EC%82%AC" target="_blank" rel="noopener">Reviews on Naver Map<span aria-hidden="true">↗</span></a>','<a class="tlink" href="https://www.google.com/maps/search/Jeju+Rent+a+Car/" target="_blank" rel="noopener">Reviews on Google Maps<span aria-hidden="true">↗</span></a>'],[{en:'Jeju Airport Rent-a-Car',ko:'제주공항렌트카'},'<a class="tlink" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EA%B3%B5%ED%95%AD%EB%A0%8C%ED%8A%B8%EC%B9%B4" target="_blank" rel="noopener">Reviews on Naver Map<span aria-hidden="true">↗</span></a>','<a class="tlink" href="https://www.google.com/maps/search/JAR+Jeju+Airport+Rent+a+Car/" target="_blank" rel="noopener">Reviews on Google Maps<span aria-hidden="true">↗</span></a>']]}, small:'IEUM does not recommend a particular company. Prices and conditions change, so compare before you book.'},
     {t:'Choose your insurance', d:'Basic insurance does not always cover damage to the rental car. Ask about full cover (완전자차) and how much you would still have to pay (자기부담금).'},
     {t:'Pick up the car', d:'At Jeju Airport, most companies pick you up by shuttle from the rental car area (렌터카하우스) outside arrivals. Check your booking for the exact zone.'},
     {t:'Check the car before you drive', d:'Take photos or a video of any scratches and the fuel or battery level, together with staff.'},
@@ -1907,7 +1908,7 @@ function jlist(r,items){
 function jprogText(r,n){ const d=(store.get('jchk:'+r)||[]).length; return `${d}/${n} done`; }
 
 const SVC = [
- {name:'Danuri Helpline', num:'1577-1366', topics:['general','housing','health','work'], needs:['interpretation','contract','general','housing','treatment','violence','mental'], langs:['ko','en','zh','vi'], langText:'13 languages, including Korean, English, Chinese and Vietnamese',
+ {name:'Danuri Helpline', num:'1577-1366', topics:['general','housing','health','work'], needs:['interpretation','contract','general','housing','treatment','violence','mental'], langs:['ko','en','zh','vi','th','fil','mn'], langText:'13 languages, including Korean, English, Chinese and Vietnamese',
   can:'Interpretation and multilingual guidance', who:'People seeking multilingual guidance. Confirm service scope directly.', location:'Phone service (nationwide)', hours:'Confirm on the official website', verifiedOn:'September 2026', site:'https://www.liveinkorea.kr',
   how:'Call and ask for your language. They can also join a call as an interpreter.'},
  {name:'Korea Legal Aid Corporation — Jeju Branch', ko:'대한법률구조공단 제주지부', num:'064-753-9955', alt:'132 (national legal advice line, no area code)', topics:['housing','work'], needs:['contract','legal','housing','deposit','wages','ended'], langs:['ko'], langText:'Korean. Ask about interpretation, or use Danuri (1577-1366)',
@@ -1926,7 +1927,7 @@ const SVC = [
   can:'Housing welfare counselling · Information on public rental housing and housing support programmes · Help with housing problems', who:'Anyone living in Jeju who is struggling with housing. Ask whether a specific programme is open to foreign residents.', location:'Jeju City', address:'제주시 임항로 77 1층', addrEn:'1F, 77 Imhang-ro, Jeju City (Seogwipo office: 1F, 8646 Iljudong-ro)',
   hours:'Weekdays (call before visiting)', verifiedOn:'November 2026', site:'https://www.jejuhwc.co.kr',
   how:'Call or visit the nearest office (Jeju City or Seogwipo). Counselling is also possible by phone or home visit.'},
- {name:'Village Lawyers for Foreigners', ko:'외국인을 위한 마을변호사', num:'1345', topics:['housing','work'], needs:['legal','deposit','housing','injury','contract'], langs:['ko','en','zh','vi'], langText:'Request through 1345, which offers 20 languages',
+ {name:'Village Lawyers for Foreigners', ko:'외국인을 위한 마을변호사', num:'1345', topics:['housing','work'], needs:['legal','deposit','housing','injury','contract'], langs:['ko','en','zh','vi','th','id','fil','mn'], langText:'Request through 1345, which offers 20 languages',
   can:'Free legal consultation for foreign residents, including lease disputes and workplace injuries', who:'Foreign residents in Korea.', location:'Phone service (nationwide)',
   hours:'Call 1345 on weekdays 09:00–22:00 to request a consultation', verifiedOn:'November 2026', site:'https://www.immigration.go.kr/immigration/1530/subview.do',
   how:'Call 1345, choose your language, and ask for a village-lawyer (마을변호사) consultation.'},
@@ -1990,7 +1991,7 @@ const SVC = [
   can:'Employment Permit System (EPS) services · Workforce skills and qualifications', who:'EPS workers and employers, and people taking skills or qualification tests.', location:'Jeju City', address:'제주시 복지로 19', addrEn:'19 Bokji-ro, Jeju City',
   hours:'Weekdays (call before visiting)', verifiedOn:'November 2026', site:'https://www.eps.go.kr',
   how:'Call with questions about your EPS process or a qualification test before you visit.'},
- {name:'Immigration Contact Center', ko:'외국인종합안내센터', num:'1345', alt:'From abroad: +82-2-1345', topics:['general','work','housing','health'], needs:['immigration','interpretation','treatment','general'], langs:['ko','en','zh','vi'],
+ {name:'Immigration Contact Center', ko:'외국인종합안내센터', num:'1345', alt:'From abroad: +82-2-1345', topics:['general','work','housing','health'], needs:['immigration','interpretation','treatment','general'], langs:['ko','en','zh','vi','th','id','fil','mn'],
   langText:'20 languages, including Korean, English, Chinese and Vietnamese. After 18:00, Korean, English and Chinese only',
   can:'Immigration and residence questions · Daily-life guidance · Three-way interpretation with public offices · Referral for workplace human-rights problems', who:'Foreign residents in Korea.', location:'Phone service (nationwide)',
   hours:'Weekdays 09:00–22:00', verifiedOn:'October 2026', site:'https://www.immigration.go.kr/immigration/1530/subview.do',
@@ -2032,7 +2033,7 @@ const NEEDSETS = {
   work:{all:'All support types', jobs:'Finding a job', contract:'Employment contract', wages:'Unpaid wages', payslip:'Payslip / wage problem', treatment:'Workplace treatment', safety:'Workplace safety', injury:'Workplace injury', ended:'Job ended', immigration:'Immigration / residence', violence:'Violence or abuse', interpretation:'Language support', general:'General worker support'},
   housing:{all:'All support types', deposit:'Deposit or Jeonse problems', contract:'Contract help', housing:'Disputes with a landlord', legal:'Legal help', welfare:'Financial / welfare', violence:'Violence or abuse', interpretation:'Interpretation'},
 };
-const LANGNAMES = {ko:'한국어', en:'English', zh:'中文', vi:'Tiếng Việt'};
+const LANGNAMES = {ko:'한국어', en:'English', zh:'中文', ta:'தமிழ்', th:'ไทย', vi:'Tiếng Việt', id:'Bahasa Indonesia', fil:'Filipino', mn:'Монгол'};
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -2326,6 +2327,7 @@ R.guide = (r,p) => {
     ${s.illus&&ILLUS[s.illus]?`<figure class="extra illo">${ILLUS[s.illus][0]}<figcaption>${ILLUS[s.illus][1]}</figcaption></figure>`:''}
     ${s.dept?deptBlock():''}
     ${s.table?`<div class="extra">${rtableInner(s.table)}</div>`:''}
+    ${s.small&&!s.call?`<p class="small" style="margin-top:10px">${s.small}</p>`:''}
     ${s.contract?`<div class="extra">${contractHTML(s.contract)}</div>`:''}
     ${s.chain?`<div class="extra">${chainHTML(s.chain)}</div>`:''}
     ${s.payslip?`<div class="extra">${payslipHTML()}</div>`:''}
@@ -2514,14 +2516,14 @@ R.insurance = (r,p) => `<div class="wrap c-health">${hero(r,{...p,h1:p.title,led
 R.services = (r,p) => {
   const pre=PRESET||{}; PRESET=null;
   const topic=pre.topic||'all', need=pre.need||'all';
-  const langs=[...new Set(SVC.flatMap(x=>x.langs))];
+  const langset=new Set(SVC.flatMap(x=>x.langs)), langs=UILANGS.map(x=>x[0]).filter(k=>langset.has(k)&&LANGNAMES[k]);
   const locs=[...new Set(SVC.map(x=>x.location).filter(Boolean))];
   return `<div class="wrap">${hero(r,p)}
   <div class="topictabs" role="group" aria-label="Topic">${Object.entries(TOPICS).map(([k,v])=>`<button class="chip" data-topic="${k}" aria-pressed="${k===topic}">${v}</button>`).join('')}</div>
   <div class="filters block" style="padding:18px;margin-bottom:12px">
     <label for="f-need">What do you need help with?<select id="f-need" data-pre="${need}"></select></label>
     <label for="f-lang">Language<select id="f-lang"><option value="all">All verified languages</option>${langs.map(k=>`<option value="${k}">${LANGNAMES[k]}</option>`).join('')}</select></label>
-    <label for="f-loc">Location<select id="f-loc"><option value="all">All verified locations</option>${locs.map(k=>`<option>${k}</option>`).join('')}</select></label>
+    <label for="f-loc">Location<select id="f-loc"><option value="all">All verified locations</option>${locs.map(k=>`<option value="${k}">${k}</option>`).join('')}</select></label>
   </div>
   <div class="count" id="svc-count"></div><div id="svc-list"></div>
   <div class="pending" id="svc-pend" hidden><b>More Jeju worker-support organisations are being verified.</b><p>Migrant-worker support centres in Jeju will be added here once their details are confirmed.</p></div>
@@ -2541,13 +2543,13 @@ function drawServices(){
   const list=SVC.filter(s=>(tp==='all'||s.topics.includes(tp))&&(l==='all'||s.langs.includes(l))&&(n==='all'||s.needs.includes(n))&&(lo==='all'||s.location===lo));
   const pend=document.getElementById('svc-pend'); if(pend) pend.hidden = true;
   $('#svc-count').textContent=`${list.length} verified service${list.length===1?'':'s'} · only verified organisations are listed`;
-  const em=(n==='all'&&EMPTY[tp])||(tp==='health'&&EMPTY.health)||{t:'No verified services match these filters yet.',d:'Try “All support types”, or call Danuri Helpline on 1577-1366 for multilingual guidance.'};
+  const em={t:'No verified services match these filters yet.',d:'Try “All support types”, or call Danuri Helpline on 1577-1366 for multilingual guidance.'}, anyf=n!=='all'||l!=='all'||lo!=='all';
   $('#svc-list').innerHTML = list.length? list.map(s=>`<article class="svc"><header><h3>${s.name}${s.ko?`<small class="rom" style="font-style:normal;font-size:.85rem;margin-top:2px">${s.ko}</small>`:''}</h3><span class="ver">Verified ${s.verifiedOn}</span></header>
     <dl><div><dt>Can help with</dt><dd>${s.can}</dd></div><div><dt>Languages</dt><dd>${s.langText}</dd></div>
     <div><dt>Who can use it</dt><dd>${s.who}</dd></div><div><dt>Location</dt><dd>${s.location}${s.address?`<br><span class="ko" style="user-select:all">${s.address}</span><br><small style="color:var(--muted)">${s.addrEn}</small>`:''}</dd></div>
     <div><dt>Hours</dt><dd>${s.hours}</dd></div><div><dt>Contact</dt><dd><span class="num">${s.num}</span>${s.alt?`<br><small style="color:var(--muted)">Also: ${s.alt}</small>`:''}</dd></div></dl>${s.how?`<div class="how"><b>How to use it</b> ${s.how}</div>`:''}
     <div class="acts"><a class="btn btn-primary" href="tel:${s.num.replace(/-/g,'')}">${I.phone} Call ${s.num}</a>${s.address?`<a class="btn btn-ghost" href="https://map.naver.com/p/search/${encodeURIComponent(s.address)}" target="_blank" rel="noopener">Directions ${I.out}</a>`:''}${s.site?`<a class="btn btn-ghost" href="${s.site}" target="_blank" rel="noopener">Website ${I.out}</a>`:''}${orgSaveBtn(svcOrg(s),true)}</div></article>`).join('')
-    : `<div class="placeholder"><h3>${em.t}</h3><p>${em.d}</p>${em.link?`<div style="max-width:420px">${linkItem(em.link)}</div>`:''}</div>`;
+    : `<div class="placeholder"><h3>${em.t}</h3><p>${em.d}</p>${anyf?`<button type="button" class="btn btn-ghost" data-clearf>Clear filters</button>`:''}</div>`;
 }
 
 R.notfound = (r,p) => `<div class="wrap"><div class="hero" style="padding-top:56px"><div class="kicker mono">Error 404</div><h1>We can’t find that page.</h1>
@@ -2637,7 +2639,7 @@ let I_SHOW='en'; /* language currently on screen; only changes once its dictiona
 function loadLang(l){
   if(l==='en'||I18N[l]) return Promise.resolve();
   if(I18N_WAIT[l]) return I18N_WAIT[l];
-  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=l1216c'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
+  return I18N_WAIT[l]=new Promise(res=>{const sc=document.createElement('script'); sc.src='assets/i18n/'+l+'.js?v=s1230a'; sc.onload=sc.onerror=()=>res(); document.head.appendChild(sc);});
 }
 const I_PATS=[
  [/^Call (\+?[\d\-*]+)$/, (m,t)=>t.call&&t.call.replace('{0}',m[1])],
@@ -2760,6 +2762,7 @@ document.addEventListener('change',e=>{
     store.set('chk:'+r,done); const pr=$('#prog'); if(pr) pr.textContent=`${done.length}/${document.querySelectorAll('.checks:not([data-key]) input').length} ready`;}
   if(e.target.matches('#f-lang,#f-need,#f-loc')) drawServices();
 });
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-clearf]')){ ['f-need','f-lang','f-loc'].forEach(i=>{const s=document.getElementById(i); if(s) s.value='all';}); drawServices(); } });
 function selectEl(el){const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r);}
 function logType(){ return document.querySelector('table.log')?.dataset.type||'landlord'; }
 function readLog(){return [...document.querySelectorAll('table.log tbody tr')].map(tr=>{const o={}; tr.querySelectorAll('input[data-f]').forEach(inp=>o[inp.dataset.f]=inp.value); return o;});}
